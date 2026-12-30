@@ -56,7 +56,14 @@
           <p id="transit-announcement" class="transit-announcement" role="status" aria-live="polite" data-sh-text="readyMessage">Personel taşıyıcısı istasyonda bekliyor.</p>
         </div>
       </div>
-      <div class="under-screen"><span data-sh-text="simulation">Kurgusal simülasyon · gerçek zamanlı grafik</span><span>H-17 / 1998</span></div>
+
+      <ol class="transit-route" aria-label="H-17">
+        <li data-route-step="0" data-route-state="current" aria-current="step"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeMaintenance">Bakım hattı</span></li>
+        <li data-route-step="1" data-route-state="pending"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeExchange">Aktarım salonu</span></li>
+        <li data-route-step="2" data-route-state="pending"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeDock">Arşiv istasyonu</span></li>
+        <li data-route-step="3" data-route-state="pending"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeGate">Erişim kapısı</span></li>
+      </ol>
+      <div class="under-screen"><span data-sh-text="simulation">Kurgusal simülasyon · gerçek zamanlı grafik</span><span id="transit-clock" aria-label="H-17">00:00 / 00:19</span></div>
       <noscript><p class="noscript-note">Bu etkileşimli bölüm JavaScript gerektirir. <a href="cafe.html#sector-h-clue">Internet Café'ye dön.</a></p></noscript>
     </section>
     <section id="facility-terminal" class="terminal-section" hidden aria-labelledby="terminal-heading">
@@ -107,7 +114,7 @@
         <a href="cafe.html#sector-h-clue" class="sh-button" data-sh-text="return">Internet Café'ye dön</a>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM1</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM2</span></footer>
   </main>
 </body>
 </html>

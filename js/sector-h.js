@@ -1,4 +1,4 @@
-/* Sector H pilot — independent UI, language, transit, research navigation. */
+/* Sector H BM2 — independent UI, language, cinematic transit and research navigation. */
 (function () {
   'use strict';
   var root=document.documentElement,canvas=document.getElementById('transit-canvas');
@@ -9,7 +9,8 @@
       transitOnline:'ULAŞIM AĞI ÇEVRİMİÇİ', introLead:'Bir araştırma tesisinin unutulmuş dijital arşivine hoş geldin. Hazeyn.net’in bilimkurgu dünyasındaki özgün, kurgusal sektörü.',
       destination:'VARIŞ',access:'ERİŞİM',visitor:'ZİYARETÇİ',status:'DURUM',ready:'HAZIR',moving:'HAREKETTE',arrived:'VARIŞ TAMAMLANDI',
       begin:'Ulaşımı başlat',direct:'Doğrudan terminale geç',skip:'İntroyu atla',progress:'Ulaşım ilerlemesi',readyMessage:'Personel taşıyıcısı istasyonda bekliyor.',
-      departure:'H-17 // Bakım hattı açıldı.',exchange:'H-17 // Güç aktarım salonu geçiliyor.',docking:'H-17 // Arşiv istasyonuna yaklaşılıyor.',arrival:'H-17 // Varış tamamlandı.',
+      departure:'H-17 // Bakım hattı açıldı.',exchange:'H-17 // Güç aktarım salonu geçiliyor.',docking:'H-17 // Arşiv istasyonuna yaklaşılıyor.',gate:'H-17 // Erişim kapısı açılıyor.',arrival:'H-17 // Varış tamamlandı.',
+      routeMaintenance:'Bakım hattı',routeExchange:'Aktarım salonu',routeDock:'Arşiv istasyonu',routeGate:'Erişim kapısı',
       simulation:'Kurgusal simülasyon · gerçek zamanlı grafik',terminalOnline:'TERMİNAL ÇEVRİMİÇİ',welcome:'Sector H Araştırma Arşivi',
       welcomeDesc:'Personel ulaşımı tamamlandı. Bu tesiste Hamza’nın teknoloji çalışmalarının kurgusal araştırma kayıtlarına erişebilirsin.',
       passTitle:'ZİYARETÇİ KARTI',passAccess:'ARŞİV ERİŞİMİ',map:'Tesis Rehberi',mapNote:'Bir sektör seçerek dosya kaydını aç.',
@@ -25,7 +26,8 @@
       transitOnline:'TRANSIT NETWORK ONLINE',introLead:'Welcome to a forgotten digital research archive. An original fictional sector in the sci-fi world of Hazeyn.net.',
       destination:'DESTINATION',access:'ACCESS',visitor:'VISITOR',status:'STATUS',ready:'READY',moving:'IN TRANSIT',arrived:'ARRIVED',
       begin:'Begin transit',direct:'Go directly to terminal',skip:'Skip intro',progress:'Transit progress',readyMessage:'Personnel carrier waiting at the station.',
-      departure:'H-17 // Maintenance line open.',exchange:'H-17 // Passing the power exchange hall.',docking:'H-17 // Approaching archive station.',arrival:'H-17 // Arrival complete.',
+      departure:'H-17 // Maintenance line open.',exchange:'H-17 // Passing the power exchange hall.',docking:'H-17 // Approaching archive station.',gate:'H-17 // Access gate opening.',arrival:'H-17 // Arrival complete.',
+      routeMaintenance:'Maintenance line',routeExchange:'Exchange hall',routeDock:'Archive station',routeGate:'Access gate',
       simulation:'Fictional simulation · real-time graphics',terminalOnline:'TERMINAL ONLINE',welcome:'Sector H Research Archive',
       welcomeDesc:'Personnel transit complete. Access fictional research records about Hamza’s real technology projects.',
       passTitle:'VISITOR PASS',passAccess:'ARCHIVE ACCESS',map:'Facility Directory',mapNote:'Select a sector to open its records.',
@@ -41,7 +43,8 @@
       transitOnline:'輸送ネットワーク稼働中',introLead:'忘れられた研究施設のデジタルアーカイブへようこそ。Hazeyn.netのSF世界にあるオリジナルの架空セクターです。',
       destination:'行先',access:'アクセス',visitor:'訪問者',status:'状態',ready:'準備完了',moving:'移動中',arrived:'到着済み',
       begin:'移動を開始',direct:'端末へ直接進む',skip:'イントロをスキップ',progress:'移動の進行状況',readyMessage:'人員輸送車が駅で待機しています。',
-      departure:'H-17 // 保守線が開通しました。',exchange:'H-17 // 電力中継ホールを通過中。',docking:'H-17 // アーカイブ駅に接近中。',arrival:'H-17 // 到着完了。',
+      departure:'H-17 // 保守線が開通しました。',exchange:'H-17 // 電力中継ホールを通過中。',docking:'H-17 // アーカイブ駅に接近中。',gate:'H-17 // アクセスゲートが開きます。',arrival:'H-17 // 到着完了。',
+      routeMaintenance:'保守線',routeExchange:'中継ホール',routeDock:'アーカイブ駅',routeGate:'アクセスゲート',
       simulation:'架空のシミュレーション・リアルタイムグラフィックス',terminalOnline:'端末稼働中',welcome:'Sector H 研究アーカイブ',
       welcomeDesc:'人員輸送が完了しました。Hamzaの実際の技術プロジェクトを題材にした架空の研究記録を閲覧できます。',
       passTitle:'訪問者カード',passAccess:'アーカイブ閲覧',map:'施設案内',mapNote:'セクターを選択して記録を開いてください。',
@@ -60,13 +63,26 @@
   var motion=read('hazeyn-motion')!=='off' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var sectors=['a','b','c','x'],visited=new Set(),phase='ready',announcement='readyMessage',status='ready',selected='a';
   try{var saved=JSON.parse(read('hazeyn-sector-h-visits'));if(Array.isArray(saved))saved.filter(function(x){return sectors.includes(x);}).forEach(function(x){visited.add(x);});}catch(error){/* ignore malformed */}
-  var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=14000,contextFailed=false,suspendedAt=0;
+  var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=19000,contextFailed=false,suspendedAt=0;
   function t(key){return translations[lang][key]||translations.tr[key]||key;}
   function label(id,key){$(id).textContent=t(key);}
   function diagnostic(){
     var lines=[t(renderer?'diagWebgl':'diagFallback')];
     if(renderer)lines.push(t('diagVertices')+renderer.vertexCount.toLocaleString(lang));
     lines.push(t('diagSource'));$('diagnostic-result').textContent=lines.join('\n');
+  }
+  function syncRoute(step,complete){
+    root.dataset.transitStep=String(step);
+    document.querySelectorAll('[data-route-step]').forEach(function(li){
+      var index=Number(li.dataset.routeStep);
+      li.dataset.routeState=complete||index<step?'complete':index===step?'current':'pending';
+      if(!complete&&index===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+    });
+  }
+  function syncClock(p){
+    var seconds=Math.min(duration/1000,Math.floor(p*duration/1000));
+    var clock=$('transit-clock'),value='00:'+String(seconds).padStart(2,'0')+' / 00:'+String(duration/1000).padStart(2,'0');
+    if(clock.textContent!==value)clock.textContent=value;
   }
   function syncStatus(){
     label('transit-status',status);label('transit-announcement',announcement);
@@ -116,7 +132,7 @@
   function finish(){
     if(animationFrame)cancelAnimationFrame(animationFrame);
     animationFrame=0;suspendedAt=0;currentProgress=1;status='arrived';announcement='arrival';
-    $('transit-progress').value=100;syncStatus();setPhase('terminal');selectSector(selected);
+    $('transit-progress').value=100;syncClock(1);syncRoute(3,true);syncStatus();setPhase('terminal');selectSector(selected);
     $('terminal-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
   function tick(now){
@@ -124,8 +140,10 @@
     if(!start)start=now;
     var p=Math.min(1,(now-start)/duration);currentProgress=p;
     $('transit-progress').value=Math.round(p*100);
-    var key=p<.36?'departure':p<.69?'exchange':'docking';
-    if(announcement!==key){announcement=key;syncStatus();}
+    var step=p<.36?0:p<.55?1:p<.79?2:3;
+    var key=p>=.95?'arrival':['departure','exchange','docking','gate'][step];
+    syncClock(p);
+    if(announcement!==key){announcement=key;syncRoute(step,false);syncStatus();}
     render(p,false);
     if(p>=1){finish();return;}
     animationFrame=requestAnimationFrame(tick);
@@ -134,13 +152,13 @@
     if(phase!=='ready')return;
     if(!motion){finish();return;}
     start=0;suspendedAt=0;currentProgress=0;status='moving';announcement='departure';
-    setPhase('running');$('transit-progress').value=0;syncStatus();
+    setPhase('running');$('transit-progress').value=0;syncClock(0);syncRoute(0,false);syncStatus();
     $('finish-transit').focus({preventScroll:true});animationFrame=requestAnimationFrame(tick);
   }
   function replay(){
     if(animationFrame)cancelAnimationFrame(animationFrame);
     animationFrame=0;suspendedAt=0;currentProgress=0;status='ready';announcement='readyMessage';
-    setPhase('ready');syncStatus();render(0,true);
+    setPhase('ready');syncRoute(0,false);syncClock(0);syncStatus();render(0,true);
     $('transit-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
   document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.disabled=false;btn.addEventListener('click',function(){lang=btn.dataset.shLang;write('hazeyn-language',lang);translate();});});
@@ -163,5 +181,5 @@
     else if(suspendedAt){if(start)start+=performance.now()-suspendedAt;suspendedAt=0;animationFrame=requestAnimationFrame(tick);}
   });
   if(!motion)root.dataset.sectorMotion='off';
-  translate();initRenderer();
+  syncClock(0);syncRoute(0,false);translate();initRenderer();
 })();
