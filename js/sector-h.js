@@ -70,7 +70,7 @@
   var sectors=['a','b','c','x'],visited=new Set(),phase='ready',announcement='readyMessage',status='ready',selected='a';
   try{var saved=JSON.parse(read('hazeyn-sector-h-visits'));if(Array.isArray(saved))saved.filter(function(x){return sectors.includes(x);}).forEach(function(x){visited.add(x);});}catch(error){/* ignore malformed */}
   var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=19000,contextFailed=false,suspendedAt=0;
-  var labController=null,incidentController=null,audioController=null,audioState=null,paKey='paReady';
+  var labController=null,incidentController=null,exploreController=null,audioController=null,audioState=null,paKey='paReady';
   var PA_CUES=[{from:.0,to:6.8,key:'paDeparture'},{from:6.8,to:10.5,key:'paExchange'},{from:10.5,to:15,key:'paDocking'},{from:15,to:19,key:'paGate'}];
   function renderAudioState(state){
     if(!state)return;
@@ -115,16 +115,17 @@
     root.lang=lang;
     document.querySelectorAll('[data-sh-text]').forEach(function(el){el.textContent=t(el.dataset.shText);});
     document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.shLang===lang));});
-    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);if(labController)labController.translate(lang);if(incidentController)incidentController.translate(lang);
+    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);if(labController)labController.translate(lang);if(incidentController)incidentController.translate(lang);if(exploreController)exploreController.translate(lang);
   }
   function setPhase(next){
     phase=next;root.dataset.sectorPhase=next;
     $('transit-ready-controls').hidden=next!=='ready';
     $('transit-running-controls').hidden=next!=='running';
-    $('transit').hidden=next==='terminal'||next==='incident';
+    $('transit').hidden=next==='terminal'||next==='incident'||next==='explore';
     $('facility-terminal').hidden=next!=='terminal';
     if(labController&&next!=='terminal')labController.select(null);
     if(incidentController)incidentController.setVisible(next==='incident');
+    if(exploreController)exploreController.setVisible(next==='explore');
   }
   function fallback(){
     if(renderer){renderer.dispose();renderer=null;}
@@ -223,6 +224,15 @@
     if(phase!=='incident')return;
     setPhase('terminal');selectSector(selected);$('incident-enter').focus({preventScroll:true});$('incident-invitation').scrollIntoView({block:'nearest',behavior:'instant'});
   }
+  function openExplore(){
+    if(phase!=='terminal'||!exploreController)return;
+    setPhase('explore');$('explore-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+  }
+  function leaveExplore(){
+    if(phase!=='explore')return;
+    setPhase('terminal');selectSector(selected);$('explore-enter').focus({preventScroll:true});$('explore-invitation').scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  if(window.SectorHExplore)exploreController=window.SectorHExplore.create({lang:lang,motion:motion,audioReady:true,onExit:leaveExplore,onEnter:openExplore,getVolume:function(){return audioState?audioState.volume:55;}});
   if(window.SectorHIncident)incidentController=window.SectorHIncident.create({lang:lang,motion:motion,onExit:leaveIncident,onEnter:openIncident,getVolume:function(){return audioState?audioState.volume:55;}});
   if(window.SectorHLabs)labController=window.SectorHLabs.create({lang:lang,motion:motion,onProgress:function(count){if(incidentController)incidentController.setUnlocked(count===4);}});
   if(!motion)root.dataset.sectorMotion='off';

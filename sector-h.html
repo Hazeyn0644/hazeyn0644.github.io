@@ -8,10 +8,13 @@
   <link rel="stylesheet" href="css/sector-h.css">
   <link rel="stylesheet" href="css/sector-h-labs.css">
   <link rel="stylesheet" href="css/sector-h-incident.css">
+  <link rel="stylesheet" href="css/sector-h-explore.css">
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
   <script src="js/sector-h-incident.js" defer></script>
+  <script src="js/sector-h-explore-renderer.js" defer></script>
+  <script src="js/sector-h-explore.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -92,6 +95,11 @@
         <span class="inc-alert-icon" aria-hidden="true">!</span>
         <div><h3 id="incident-invitation-heading" data-inc-text="inviteTitle">Yeni tesis anonsu: H-17</h3><p id="incident-invitation-text" data-inc-text="inviteText">R-17 kaydı oluşturuldu; ancak arşivde beklenmeyen bir yankı belirdi. Kontrol odası yardım bekliyor.</p></div>
         <button type="button" class="sh-button sh-primary" id="incident-enter" data-inc-text="enter">Kontrol odasına geç</button>
+      </section>
+      <section id="explore-invitation" class="explore-invitation" hidden aria-labelledby="explore-invitation-heading">
+        <span class="explore-invite-icon" aria-hidden="true">⦿</span>
+        <div><h3 id="explore-invitation-heading" data-exp-text="inviteTitle">H-17 / Saha keşfi</h3><p id="explore-invite-status" data-exp-text="inviteDesc">Servis katlarını gez, ekipmanı incele ve unutulmuş personel günlüklerini bul.</p></div>
+        <button type="button" class="sh-button sh-primary" id="explore-enter" data-exp-text="enter">Tesisi keşfet</button>
       </section>
       <div class="facility-layout">
         <aside class="facility-map" aria-labelledby="map-heading">
@@ -301,7 +309,68 @@
         </aside>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM5</span></footer>
+    <section id="explore-section" class="explore-section" hidden aria-labelledby="explore-heading" data-renderer="fallback" data-location="dock">
+      <div class="status-strip"><span class="online-light" aria-hidden="true"></span><span data-exp-text="fieldStatus">SAHA ERİŞİMİ AÇIK</span><span class="status-code">H-017 / FIELD SURVEY</span></div>
+      <div class="explore-hero"><div><p class="terminal-kicker">SECTOR H / ENVIRONMENTAL ARCHIVE</p><h2 id="explore-heading" tabindex="-1" data-exp-text="title">Servis Katları</h2><p data-exp-text="intro">İki katı keşfet. Ekipmanların yanında bırakılan dört personel kaydını topla.</p></div><button type="button" class="sh-button" id="explore-exit" data-exp-text="back">Araştırma arşivine dön</button></div>
+      <div class="explore-layout">
+        <section class="explore-view-panel" aria-labelledby="explore-location-heading">
+          <div class="explore-view-title"><div><span id="explore-location-code">D-01 / L-0</span><h3 id="explore-location-heading">Aktarım istasyonu</h3></div><span id="explore-renderer-label">SCHEMATIC</span></div>
+          <div id="explore-viewport" class="explore-viewport" tabindex="0" aria-label="Üç boyutlu tesis görünümü">
+            <div class="explore-fallback" aria-hidden="true"><div class="ef-ceiling"></div><div class="ef-wall ef-left"></div><div class="ef-wall ef-right"></div><div class="ef-floor"></div><div class="ef-portal"><i></i><i></i></div><div class="ef-lamp"></div><div class="ef-equipment"><i></i><i></i><i></i></div><div class="ef-equipment ef-equipment-right"><i></i><i></i><i></i></div></div>
+            <canvas id="explore-canvas" width="800" height="450" aria-hidden="true"></canvas>
+            <div class="explore-scanlines" aria-hidden="true"></div>
+            <div class="explore-hud" aria-hidden="true"><div><span id="explore-hud-code">D-01</span><span id="explore-hud-mode">FIELD / LIVE</span></div><div class="explore-reticle"></div><div><span id="explore-hud-floor">LEVEL 0</span><span id="explore-hud-angle">000°</span></div></div>
+            <div class="explore-transition" id="explore-transition" hidden><b id="explore-transition-label">ACTUATING</b><progress id="explore-travel-progress" max="100" value="0" aria-label="Geçiş ilerlemesi"></progress></div>
+          </div>
+          <div class="explore-controls" role="group" aria-label="Keşif kontrolleri">
+            <button type="button" class="sh-button exp-turn" id="explore-left"><b aria-hidden="true">↶</b><span data-exp-text="left">Sola bak</span></button>
+            <button type="button" class="sh-button" id="explore-prev"><b aria-hidden="true">◀</b><span data-exp-text="prev">Geri</span></button>
+            <button type="button" class="sh-button sh-primary exp-inspect" id="explore-inspect"><b aria-hidden="true">◎</b><span id="explore-inspect-label" data-exp-text="inspect">İncele</span></button>
+            <button type="button" class="sh-button" id="explore-next"><span id="explore-next-label" data-exp-text="next">İlerle</span><b aria-hidden="true">▶</b></button>
+            <button type="button" class="sh-button exp-turn" id="explore-right"><span data-exp-text="right">Sağa bak</span><b aria-hidden="true">↷</b></button>
+          </div>
+          <div class="explore-view-footer"><span data-exp-text="keyHint">Klavye: W/S ilerle/geri · ←/→ bak · E incele (görünüm odaktayken)</span><span id="explore-look-status" role="status"></span></div>
+          <div class="explore-object"><div class="explore-object-icon" aria-hidden="true">▣</div><div><strong id="explore-object-heading"></strong><p id="explore-object-info"></p><p id="explore-feedback" class="explore-feedback" role="status"></p></div></div>
+            <div class="explore-log-reader" id="explore-log-reader" tabindex="-1" aria-live="polite"><b id="explore-log-id">LOG / STANDBY</b><p id="explore-log-content" data-exp-text="logEmpty">İlk personel kaydını bulduğunda burada okuyabilirsin.</p></div>
+          <div class="explore-aux"><button class="sh-button" type="button" id="explore-camera" hidden aria-pressed="false" data-exp-text="cameraOn">Güvenlik kamerasına bağlan</button><button class="sh-button" type="button" id="explore-ambience" hidden aria-pressed="false" data-exp-text="ambienceOn">Ortam sesini aç</button><span id="explore-audio-status" role="status"></span></div>
+        </section>
+        <aside class="explore-side" aria-labelledby="explore-map-heading">
+          <div class="panel-title"><h3 id="explore-map-heading" data-exp-text="map">Tesis planı</h3><span id="explore-map-floor">L-0</span></div>
+          <div class="explore-map">
+            <p class="explore-deck-label"><span>L-0</span><span data-exp-text="lower">Servis katı</span></p>
+            <div class="explore-track">
+              <button type="button" data-exp-node="dock" class="explore-node"><b>D-01</b><span data-exp-text="dockShort">Aktarım</span><i aria-hidden="true"></i></button>
+              <button type="button" data-exp-node="hall" class="explore-node"><b>M-04</b><span data-exp-text="hallShort">Makine</span><i aria-hidden="true"></i></button>
+              <button type="button" data-exp-node="lift0" class="explore-node"><b>L-01</b><span data-exp-text="liftShort">Asansör</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="explore-map-shaft" aria-hidden="true"><span>↕</span></div>
+            <p class="explore-deck-label"><span>L-1</span><span data-exp-text="upper">Gözlem katı</span></p>
+            <div class="explore-track explore-track-upper">
+              <button type="button" data-exp-node="lift1" class="explore-node"><b>L-01</b><span data-exp-text="liftShort">Asansör</span><i aria-hidden="true"></i></button>
+              <button type="button" data-exp-node="gallery" class="explore-node"><b>O-12</b><span data-exp-text="galleryShort">Gözlem</span><i aria-hidden="true"></i></button>
+              <button type="button" data-exp-node="vault" class="explore-node"><b>M-08</b><span data-exp-text="vaultShort">Arşiv</span><i aria-hidden="true"></i></button>
+            </div>
+            <p class="explore-map-hint" data-exp-text="mapHint">Yalnızca bağlı bir durağa geçebilirsin.</p>
+          </div>
+          <div class="panel-title"><h3 data-exp-text="journal">Personel günlükleri</h3><span id="explore-log-count">0 / 4</span></div>
+          <div class="explore-logs">
+            <progress id="explore-log-progress" max="4" value="0" aria-label="Günlük ilerlemesi"></progress>
+            <div class="explore-log-buttons" role="group" aria-label="Personel günlükleri">
+              <button type="button" data-exp-log="dock" disabled><b>01</b><span data-exp-text="log1">Vardiya başlangıcı</span><i>—</i></button>
+              <button type="button" data-exp-log="hall" disabled><b>02</b><span data-exp-text="log2">Soğutma hattı</span><i>—</i></button>
+              <button type="button" data-exp-log="gallery" disabled><b>03</b><span data-exp-text="log3">Gözlem notu</span><i>—</i></button>
+              <button type="button" data-exp-log="vault" disabled><b>04</b><span data-exp-text="log4">Son envanter</span><i>—</i></button>
+            </div>
+            <button class="sh-button sh-primary" type="button" id="explore-report-btn" hidden aria-expanded="false" data-exp-text="reportOpen">Saha kaydını aç</button>
+            <div class="explore-report" id="explore-report" hidden><span>H-017 / SURVEY OK</span><h4 data-exp-text="reportTitle">Tesisin hafızası</h4><p data-exp-text="reportText">Dört kayıt da bulundu. Bir tesisin hafızası makinelerden değil, geride bırakılan izlerden oluşur. H-017 saha araştırması tamamlandı.</p></div>
+            <button type="button" class="explore-reset-btn" id="explore-reset" data-exp-text="reset">Saha kaydını sıfırla</button>
+            <div class="explore-reset-confirm" id="explore-reset-confirm" hidden><p data-exp-text="resetConfirm">Sadece saha keşfi ve günlükler sıfırlansın mı?</p><button class="sh-button" id="explore-reset-yes" type="button" data-exp-text="yes">Evet</button><button class="sh-button" id="explore-reset-no" type="button" data-exp-text="no">Vazgeç</button></div>
+          </div>
+        </aside>
+      </div>
+      <p class="explore-disclaimer" data-exp-text="fiction">Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.</p>
+    </section>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM6</span></footer>
   </main>
 </body>
 </html>
