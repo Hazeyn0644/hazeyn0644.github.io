@@ -1,4 +1,4 @@
-/* Sector H BM3 — independent UI, language, cinematic transit and research navigation. */
+/* Sector H BM4 — independent UI, language, cinematic transit and research navigation. */
 (function () {
   'use strict';
   var root=document.documentElement,canvas=document.getElementById('transit-canvas');
@@ -15,12 +15,12 @@
       routeMaintenance:'Bakım hattı',routeExchange:'Aktarım salonu',routeDock:'Arşiv istasyonu',routeGate:'Erişim kapısı',
       simulation:'Kurgusal simülasyon · gerçek zamanlı grafik',terminalOnline:'TERMİNAL ÇEVRİMİÇİ',welcome:'Sector H Araştırma Arşivi',
       welcomeDesc:'Personel ulaşımı tamamlandı. Bu tesiste Hamza’nın teknoloji çalışmalarının kurgusal araştırma kayıtlarına erişebilirsin.',
-      passTitle:'ZİYARETÇİ KARTI',passAccess:'ARŞİV ERİŞİMİ',map:'Tesis Rehberi',mapNote:'Bir sektör seçerek dosya kaydını aç.',
+      passTitle:'ZİYARETÇİ KARTI',passAccess:'ARŞİV ERİŞİMİ',map:'Tesis Rehberi',mapNote:'Bir sektör seç; araştırma görevlerini tamamlayarak referansları topla.',
       aTitle:'İleri Bilişim',aSub:'İşletim sistemleri',aDesc:'Debian tabanlı KaguraLinux projesi, klasik masaüstü deneyimini modern yazılımla birleştiren araştırma kaydı.',aLink:'KaguraLinux dosyası',webLink:'Hazeyn.net dosyası',
       bTitle:'Donanım Araştırma',bSub:'Retro koleksiyonu',bDesc:'İlk Mac’im olan MacBook6,1, ilk akıllı telefonum Galaxy S3 ve ilk iPhone’um iPhone 4; kişisel donanım tarihimin gerçek cihazları.',
       cTitle:'Veri Arşivi',cSub:'Eski projeler',cDesc:'Eski araştırmaların durumu: Kagurnel’in kaynakları kayıp, KaguLink ertelendi, Retro PC Repair Simulator iptal edildi. Kayıtlar olduğu gibi korunuyor.',
-      xTitle:'Deneysel Laboratuvar',xSub:'Prototipler',xDesc:'H-17 ulaşım demo sisteminin burada kullanılan özgün WebGL grafikleri, harici oyun motoru olmadan oluşturuldu. Grafik işlemine dair küçük bir inceleme yap.',
-      available:'ERİŞİLEBİLİR',archived:'ARŞİVLENDİ',diagnostic:'Grafik teşhisini çalıştır',diagWebgl:'Grafik sistemi: WebGL 1.0',diagFallback:'Grafik sistemi: CSS yedek görüntü',diagVertices:'Model köşe sayısı: ',diagSource:'Varlıklar: özgün geometrik model; harici oyun dosyası yok.',mapComplete:'Tüm araştırma kayıtlarını inceledin. Sector H arşiv turu tamamlandı.',replay:'Ulaşımı tekrar izle',return:'Internet Café’ye dön',
+      xTitle:'Deneysel Laboratuvar',xSub:'Prototipler',xDesc:'R-17 sanal optik sinyal düzeneğini kalibre et. Diğer araştırma sektörlerinden gelen üç referansla örneğin sinyalini eşleştir.',
+      available:'ERİŞİLEBİLİR',archived:'ARŞİVLENDİ',diagnostic:'Grafik teşhisini çalıştır',diagWebgl:'Grafik sistemi: WebGL 1.0',diagFallback:'Grafik sistemi: CSS yedek görüntü',diagVertices:'Model köşe sayısı: ',diagSource:'Varlıklar: özgün geometrik model; harici oyun dosyası yok.',mapComplete:'Dört araştırma sektörünü ziyaret ettin. Araştırma görevleri ayrı olarak takip edilir.',replay:'Ulaşımı tekrar izle',return:'Internet Café’ye dön',
       disclaimer:'Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.'
     },
     en:{
@@ -34,12 +34,12 @@
       routeMaintenance:'Maintenance line',routeExchange:'Exchange hall',routeDock:'Archive station',routeGate:'Access gate',
       simulation:'Fictional simulation · real-time graphics',terminalOnline:'TERMINAL ONLINE',welcome:'Sector H Research Archive',
       welcomeDesc:'Personnel transit complete. Access fictional research records about Hamza’s real technology projects.',
-      passTitle:'VISITOR PASS',passAccess:'ARCHIVE ACCESS',map:'Facility Directory',mapNote:'Select a sector to open its records.',
+      passTitle:'VISITOR PASS',passAccess:'ARCHIVE ACCESS',map:'Facility Directory',mapNote:'Select a sector; complete research tasks to collect references.',
       aTitle:'Advanced Computing',aSub:'Operating systems',aDesc:'KaguraLinux, a Debian-based distribution combining familiar desktop experiences with modern software.',aLink:'KaguraLinux file',webLink:'Hazeyn.net file',
       bTitle:'Hardware Research',bSub:'Retro collection',bDesc:'My first Mac, MacBook6,1; my first smartphone, Galaxy S3; and my first iPhone, iPhone 4. Real devices from my personal hardware history.',
       cTitle:'Data Archive',cSub:'Past projects',cDesc:'Past research: Kagurnel’s source files are lost, KaguLink is postponed, and Retro PC Repair Simulator was cancelled. These records are preserved honestly.',
-      xTitle:'Experimental Lab',xSub:'Prototypes',xDesc:'H-17’s original WebGL transit demonstration was built without an external game engine. Run a small graphics diagnostic.',
-      available:'AVAILABLE',archived:'ARCHIVED',diagnostic:'Run graphics diagnostic',diagWebgl:'Graphics system: WebGL 1.0',diagFallback:'Graphics system: CSS fallback view',diagVertices:'Model vertex count: ',diagSource:'Assets: original geometry; no external game files.',mapComplete:'All research records reviewed. Sector H archive tour complete.',replay:'Replay transit',return:'Return to Internet Café',
+      xTitle:'Experimental Lab',xSub:'Prototypes',xDesc:'Calibrate the virtual R-17 optical signal chamber. Match the sample signal with three references from the other research sectors.',
+      available:'AVAILABLE',archived:'ARCHIVED',diagnostic:'Run graphics diagnostic',diagWebgl:'Graphics system: WebGL 1.0',diagFallback:'Graphics system: CSS fallback view',diagVertices:'Model vertex count: ',diagSource:'Assets: original geometry; no external game files.',mapComplete:'You visited all four research sectors. Research tasks are tracked separately.',replay:'Replay transit',return:'Return to Internet Café',
       disclaimer:'Independent, non-commercial Half-Life fan project. Original Sector H design; not affiliated with Valve or Sierra.'
     },
     ja:{
@@ -53,12 +53,12 @@
       routeMaintenance:'保守線',routeExchange:'中継ホール',routeDock:'アーカイブ駅',routeGate:'アクセスゲート',
       simulation:'架空のシミュレーション・リアルタイムグラフィックス',terminalOnline:'端末稼働中',welcome:'Sector H 研究アーカイブ',
       welcomeDesc:'人員輸送が完了しました。Hamzaの実際の技術プロジェクトを題材にした架空の研究記録を閲覧できます。',
-      passTitle:'訪問者カード',passAccess:'アーカイブ閲覧',map:'施設案内',mapNote:'セクターを選択して記録を開いてください。',
+      passTitle:'訪問者カード',passAccess:'アーカイブ閲覧',map:'施設案内',mapNote:'セクターを選び、研究タスクを完了して参照値を集めてください。',
       aTitle:'先進コンピューティング',aSub:'オペレーティングシステム',aDesc:'KaguraLinuxは、懐かしいデスクトップ体験と現代のソフトウェアを組み合わせたDebianベースのディストリビューションです。',aLink:'KaguraLinux の記録',webLink:'Hazeyn.net の記録',
       bTitle:'ハードウェア研究',bSub:'レトロコレクション',bDesc:'初めてのMacであるMacBook6,1、初めてのスマートフォンGalaxy S3、初めてのiPhoneであるiPhone 4。個人の機器史に残る実機です。',
       cTitle:'データアーカイブ',cSub:'過去のプロジェクト',cDesc:'過去の研究：Kagurnelのソースは消失、KaguLinkは延期、Retro PC Repair Simulatorは中止。記録はそのまま保存されています。',
-      xTitle:'実験ラボ',xSub:'プロトタイプ',xDesc:'H-17のオリジナルWebGL輸送デモは外部ゲームエンジンを使用せずに作成されました。グラフィックス診断を実行できます。',
-      available:'閲覧可能',archived:'保存済み',diagnostic:'グラフィックス診断',diagWebgl:'グラフィックス：WebGL 1.0',diagFallback:'グラフィックス：CSS代替表示',diagVertices:'モデルの頂点数：',diagSource:'素材：独自のジオメトリ。外部ゲームファイルは未使用。',mapComplete:'すべての研究記録を閲覧しました。Sector Hツアー完了。',replay:'移動を再生',return:'Internet Caféへ戻る',
+      xTitle:'実験ラボ',xSub:'プロトタイプ',xDesc:'仮想R-17光信号装置を校正してください。他の研究セクターの3つの参照値でサンプル信号を一致させます。',
+      available:'閲覧可能',archived:'保存済み',diagnostic:'グラフィックス診断',diagWebgl:'グラフィックス：WebGL 1.0',diagFallback:'グラフィックス：CSS代替表示',diagVertices:'モデルの頂点数：',diagSource:'素材：独自のジオメトリ。外部ゲームファイルは未使用。',mapComplete:'4つの研究セクターを訪問しました。研究タスクは別に記録されます。',replay:'移動を再生',return:'Internet Caféへ戻る',
       disclaimer:'独立した非商用のHalf-Lifeファンプロジェクト。Sector Hは独自デザインで、ValveおよびSierraとは関係ありません。'
     }
   };
@@ -70,7 +70,7 @@
   var sectors=['a','b','c','x'],visited=new Set(),phase='ready',announcement='readyMessage',status='ready',selected='a';
   try{var saved=JSON.parse(read('hazeyn-sector-h-visits'));if(Array.isArray(saved))saved.filter(function(x){return sectors.includes(x);}).forEach(function(x){visited.add(x);});}catch(error){/* ignore malformed */}
   var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=19000,contextFailed=false,suspendedAt=0;
-  var audioController=null,audioState=null,paKey='paReady';
+  var labController=null,audioController=null,audioState=null,paKey='paReady';
   var PA_CUES=[{from:.0,to:6.8,key:'paDeparture'},{from:6.8,to:10.5,key:'paExchange'},{from:10.5,to:15,key:'paDocking'},{from:15,to:19,key:'paGate'}];
   function renderAudioState(state){
     if(!state)return;
@@ -115,7 +115,7 @@
     root.lang=lang;
     document.querySelectorAll('[data-sh-text]').forEach(function(el){el.textContent=t(el.dataset.shText);});
     document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.shLang===lang));});
-    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);
+    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);if(labController)labController.translate(lang);
   }
   function setPhase(next){
     phase=next;root.dataset.sectorPhase=next;
@@ -123,6 +123,7 @@
     $('transit-running-controls').hidden=next!=='running';
     $('transit').hidden=next==='terminal';
     $('facility-terminal').hidden=next!=='terminal';
+    if(labController&&next!=='terminal')labController.select(null);
   }
   function fallback(){
     if(renderer){renderer.dispose();renderer=null;}
@@ -149,6 +150,7 @@
     });
     $('visited-count').textContent=visited.size+' / '+sectors.length;
     $('map-complete').hidden=visited.size!==sectors.length;
+    if(labController)labController.select(sector);
   }
   function finish(){
     if(animationFrame)cancelAnimationFrame(animationFrame);
@@ -212,6 +214,7 @@
     $('sector-audio-volume').addEventListener('input',function(){audioController.setVolume(this.value,currentProgress*duration/1000);});
     audioController.report();
   }
+  if(window.SectorHLabs)labController=window.SectorHLabs.create({lang:lang,motion:motion});
   if(!motion)root.dataset.sectorMotion='off';
   syncClock(0);syncRoute(0,false);translate();initRenderer();
 })();

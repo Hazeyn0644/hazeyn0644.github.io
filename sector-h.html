@@ -6,8 +6,10 @@
   <meta name="description" content="Black Mesa — Sector H, Hazeyn.net'in bağımsız Half-Life hayran bölümü.">
   <title>Black Mesa — Sector H | Hazeyn.net</title>
   <link rel="stylesheet" href="css/sector-h.css">
+  <link rel="stylesheet" href="css/sector-h-labs.css">
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
+  <script src="js/sector-h-labs.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -93,40 +95,117 @@
             <button class="sector-select" type="button" data-sector="c" aria-pressed="false"><span class="sector-letter">C</span><span><strong data-sh-text="cTitle">Veri Arşivi</strong><small data-sh-text="cSub">Eski projeler</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
             <button class="sector-select" type="button" data-sector="x" aria-pressed="false"><span class="sector-letter">X</span><span><strong data-sh-text="xTitle">Deneysel Laboratuvar</strong><small data-sh-text="xSub">Prototipler</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
           </div>
-          <p class="map-note" data-sh-text="mapNote">Bir sektör seçerek dosya kaydını aç.</p>
+          <p class="map-note" data-sh-text="mapNote">Bir sektör seç; araştırma görevlerini tamamlayarak referansları topla.</p>
+          <div class="lab-mission" id="lab-mission" hidden>
+            <div class="lab-mission-title"><strong data-lab-text="mission">ARAŞTIRMA GÖREVLERİ</strong><span id="lab-count">0 / 4</span></div>
+            <progress id="lab-progress" max="4" value="0" aria-label="Araştırma görevleri"></progress>
+            <ul class="lab-mission-list">
+              <li data-lab-mission="a"><span class="lab-mission-led" aria-hidden="true"></span><span>A / <span data-lab-text="bootShort">Önyükleme</span></span><span class="lab-mission-result">—</span></li>
+              <li data-lab-mission="b"><span class="lab-mission-led" aria-hidden="true"></span><span>B / <span data-lab-text="hardwareShort">Teşhis</span></span><span class="lab-mission-result">—</span></li>
+              <li data-lab-mission="c"><span class="lab-mission-led" aria-hidden="true"></span><span>C / <span data-lab-text="archiveShort">Arşiv</span></span><span class="lab-mission-result">—</span></li>
+              <li data-lab-mission="x"><span class="lab-mission-led" aria-hidden="true"></span><span>X / <span data-lab-text="experimentShort">Deney</span></span><span class="lab-mission-result">—</span></li>
+            </ul>
+            <div class="lab-reference"><strong data-lab-text="reference">KALİBRASYON PARÇALARI</strong><div class="lab-reference-values"><span id="lab-ref-a">A: —</span><span id="lab-ref-b">B: —</span><span id="lab-ref-c">C: —</span></div></div>
+            <p id="lab-all-complete" class="lab-mission-complete" hidden data-lab-text="allComplete">Araştırma turu tamamlandı. H-017 kaydı onaylandı.</p>
+            <button type="button" class="lab-link-button" id="lab-reset-all" data-lab-text="resetProgress">Görev kaydını sıfırla</button>
+            <div id="lab-reset-confirm" hidden><p data-lab-text="resetConfirm">Dört görev kaydı silinsin mi? Diğer tercihler değişmeyecek.</p><div class="lab-actions"><button type="button" class="sh-button" id="lab-reset-yes" data-lab-text="yes">Evet</button><button type="button" class="sh-button" id="lab-reset-no" data-lab-text="no">Vazgeç</button></div></div>
+          </div>
         </aside>
         <div class="research-record" id="research-record">
           <article class="record-panel" data-record="a">
             <div class="record-header"><span class="record-label">A / COMPUTING</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
             <h3 data-sh-text="aTitle">İleri Bilişim</h3><p data-sh-text="aDesc">Debian tabanlı KaguraLinux projesi, klasik masaüstü deneyimini modern yazılımla birleştiren araştırma kaydı.</p>
+            <section class="lab-unit" id="lab-a" aria-labelledby="lab-a-title">
+              <header class="lab-header"><div><div class="lab-equipment">K-01 / BOOT TRAINER</div><h4 id="lab-a-title" data-lab-text="bootTitle">Sistem Önyükleme Tezgâhı</h4></div><span class="lab-state" id="a-state" data-lab-text="standby">BEKLEMEDE</span></header>
+              <div class="lab-machine boot-machine">
+                <div class="lab-crt"><div class="crt-head"><span>K-01</span><span class="crt-light"></span></div><div class="crt-screen"><pre id="a-console" aria-hidden="true">&gt; K-01
+&gt; _</pre></div><div class="crt-base"><span></span><span></span><span></span></div></div>
+                <div class="boot-chain"><div class="equipment-label" data-lab-text="bootChain">BAŞLATMA ZİNCİRİ</div><ol id="a-slots" aria-label="Başlatma zinciri"><li><span>01</span><b>—</b></li><li><span>02</span><b>—</b></li><li><span>03</span><b>—</b></li><li><span>04</span><b>—</b></li></ol></div>
+              </div>
+              <p class="lab-instruction" data-lab-text="bootInstruction">Kurgusal PC'yi doğru sırayla başlat: donanım denetiminden kullanıcı oturumuna kadar.</p>
+              <div class="lab-choice-grid" id="a-options"><button type="button" class="lab-choice" data-boot="kernel"><span class="choice-code">KRN</span><span data-lab-text="bootKernel">Çekirdek</span></button><button type="button" class="lab-choice" data-boot="session"><span class="choice-code">USR</span><span data-lab-text="bootSession">Kullanıcı oturumu</span></button><button type="button" class="lab-choice" data-boot="post"><span class="choice-code">POST</span><span data-lab-text="bootPost">Donanım denetimi</span></button><button type="button" class="lab-choice" data-boot="loader"><span class="choice-code">LDR</span><span data-lab-text="bootLoader">Önyükleyici</span></button></div>
+              <div class="lab-feedback" id="a-feedback" role="status" data-lab-text="bootReady">Sistemin ilk adımını seç.</div>
+              <div class="lab-actions"><button type="button" class="sh-button lab-reset" id="a-reset" data-lab-text="retry">Yeniden başlat</button></div>
+            </section>
             <a class="record-link" href="projects.html#project-kaguralinux"><span data-sh-text="aLink">KaguraLinux dosyası</span><span aria-hidden="true">↗</span></a>
             <a class="record-link" href="projects.html#project-hazeyn"><span data-sh-text="webLink">Hazeyn.net dosyası</span><span aria-hidden="true">↗</span></a>
           </article>
           <article class="record-panel" data-record="b" hidden>
             <div class="record-header"><span class="record-label">B / HARDWARE</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
             <h3 data-sh-text="bTitle">Donanım Araştırma</h3><p data-sh-text="bDesc">İlk Mac'im olan MacBook6,1, ilk akıllı telefonum Galaxy S3 ve ilk iPhone'um iPhone 4; kişisel donanım tarihimin gerçek cihazları.</p>
+            <section class="lab-unit" id="lab-b" aria-labelledby="lab-b-title">
+              <header class="lab-header"><div><div class="lab-equipment">H-09 / SERVICE BAY</div><h4 id="lab-b-title" data-lab-text="hardwareTitle">Donanım Teşhis İstasyonu</h4></div><span class="lab-state" id="b-state" data-lab-text="standby">BEKLEMEDE</span></header>
+              <div class="lab-machine service-machine">
+                <div class="motherboard" aria-hidden="true"><div class="mb-traces"></div><div class="mb-cpu">CPU</div><div class="mb-ram">RAM</div><div class="mb-io">I/O</div><div class="mb-drive">DISK <i></i></div><div class="mb-leds"><i></i><i></i><i></i></div></div>
+                <div class="service-tests"><div class="equipment-label" data-lab-text="testBench">TEST SONUÇLARI</div><div class="test-row" data-test-result="cpu"><span>CPU</span><b>—</b></div><div class="test-row" data-test-result="ram"><span>RAM</span><b>—</b></div><div class="test-row" data-test-result="disk"><span>DISK</span><b>—</b></div></div>
+              </div>
+              <p class="lab-instruction" data-lab-text="hardwareInstruction">Sanal cihazda açılış hatası var. Üç bileşeni ayrı ayrı test et, ardından arızalı bileşeni seç.</p>
+              <div class="lab-choice-grid three" id="b-tests"><button type="button" class="lab-choice" data-test="cpu">CPU <span data-lab-text="test">testi</span></button><button type="button" class="lab-choice" data-test="ram">RAM <span data-lab-text="test">testi</span></button><button type="button" class="lab-choice" data-test="disk">DISK <span data-lab-text="test">testi</span></button></div>
+              <fieldset class="lab-diagnosis" id="b-diagnosis" disabled><legend data-lab-text="faultQuestion">Arızalı bileşeni belirle</legend><div class="lab-choice-grid three"><button type="button" class="lab-choice" data-fault="cpu">CPU</button><button type="button" class="lab-choice" data-fault="ram">RAM</button><button type="button" class="lab-choice" data-fault="disk">DISK</button></div></fieldset>
+              <div class="lab-feedback" id="b-feedback" role="status" data-lab-text="hardwareReady">Testleri başlat. Bu işlem gerçek cihazına erişmez.</div>
+              <div class="lab-actions"><button type="button" class="sh-button lab-reset" id="b-reset" data-lab-text="retry">Yeniden başlat</button></div>
+            </section>
             <a class="record-link" href="museum.html#retro-macbook"><span>MacBook6,1</span><span aria-hidden="true">↗</span></a><a class="record-link" href="museum.html#retro-s3"><span>Galaxy S3</span><span aria-hidden="true">↗</span></a><a class="record-link" href="museum.html#retro-iphone4"><span>iPhone 4</span><span aria-hidden="true">↗</span></a>
           </article>
           <article class="record-panel" data-record="c" hidden>
             <div class="record-header"><span class="record-label">C / ARCHIVE</span><span class="record-stamp" data-sh-text="archived">ARŞİVLENDİ</span></div>
             <h3 data-sh-text="cTitle">Veri Arşivi</h3><p data-sh-text="cDesc">Eski araştırmaların durumu: Kagurnel'in kaynakları kayıp, KaguLink ertelendi, Retro PC Repair Simulator iptal edildi. Kayıtlar olduğu gibi korunuyor.</p>
+            <section class="lab-unit" id="lab-c" aria-labelledby="lab-c-title">
+              <header class="lab-header"><div><div class="lab-equipment">DAT-03 / CATALOG RECOVERY</div><h4 id="lab-c-title" data-lab-text="archiveTitle">Kayıt Kurtarma Konsolu</h4></div><span class="lab-state" id="c-state" data-lab-text="standby">BEKLEMEDE</span></header>
+              <div class="lab-machine archive-machine">
+                <div class="disk-vault" aria-hidden="true"><div class="reel"><i></i><i></i><i></i></div><div class="disk-plate">DAT / 03</div><div class="disk-lamps"><i></i><i></i><i></i></div></div>
+                <div class="archive-blocks"><div class="equipment-label" data-lab-text="archiveIndex">ARŞİV İNDEKSİ</div><div class="block-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><progress id="c-progress" max="3" value="0" aria-label="Arşiv ilerlemesi"></progress><strong id="c-counter">0 / 3</strong></div>
+              </div>
+              <p class="lab-instruction" data-lab-text="archiveInstruction">Üç gerçek proje kaydının güncel durumunu eşleştir. Sadece katalog indeksi onarılır; kaynak dosyaları geri getirilmez.</p>
+              <div id="c-records" class="catalog-records">
+                <label><span>Kagurnel</span><select data-archive="kagurnel"><option value="" data-lab-text="choose">Durum seç</option><option value="lost" data-lab-text="lost">Kaynaklar kayıp</option><option value="postponed" data-lab-text="postponed">Ertelendi</option><option value="cancelled" data-lab-text="cancelled">İptal edildi</option></select><span class="catalog-mark" aria-hidden="true">—</span></label>
+                <label><span>KaguLink</span><select data-archive="kagulink"><option value="" data-lab-text="choose">Durum seç</option><option value="lost" data-lab-text="lost">Kaynaklar kayıp</option><option value="postponed" data-lab-text="postponed">Ertelendi</option><option value="cancelled" data-lab-text="cancelled">İptal edildi</option></select><span class="catalog-mark" aria-hidden="true">—</span></label>
+                <label><span>Retro PC Repair Simulator</span><select data-archive="repair"><option value="" data-lab-text="choose">Durum seç</option><option value="lost" data-lab-text="lost">Kaynaklar kayıp</option><option value="postponed" data-lab-text="postponed">Ertelendi</option><option value="cancelled" data-lab-text="cancelled">İptal edildi</option></select><span class="catalog-mark" aria-hidden="true">—</span></label>
+              </div>
+              <div class="lab-feedback" id="c-feedback" role="status" data-lab-text="archiveReady">Kayıtları eşleştir ve doğrula.</div>
+              <div class="lab-actions"><button type="button" class="sh-button sh-primary" id="c-verify" data-lab-text="verify">İndeksi doğrula</button><button type="button" class="sh-button lab-reset" id="c-reset" data-lab-text="retry">Yeniden başlat</button></div>
+            </section>
             <a class="record-link" href="projects.html#project-kagurnel"><span>Kagurnel</span><span aria-hidden="true">↗</span></a><a class="record-link" href="projects.html#project-kagulink"><span>KaguLink</span><span aria-hidden="true">↗</span></a><a class="record-link" href="projects.html#project-repair"><span>Retro PC Repair Simulator</span><span aria-hidden="true">↗</span></a>
           </article>
           <article class="record-panel" data-record="x" hidden>
             <div class="record-header"><span class="record-label">X / EXPERIMENTAL</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
-            <h3 data-sh-text="xTitle">Deneysel Laboratuvar</h3><p data-sh-text="xDesc">H-17 ulaşım demo sisteminin burada kullanılan özgün WebGL grafikleri, harici oyun motoru olmadan oluşturuldu. Grafik işlemine dair küçük bir inceleme yap.</p>
+            <h3 data-sh-text="xTitle">Deneysel Laboratuvar</h3><p data-sh-text="xDesc">R-17 sanal optik sinyal düzeneğini kalibre et. Diğer araştırma sektörlerinden gelen üç referansla örneğin sinyalini eşleştir.</p>
+            <section class="lab-unit experiment-unit" id="lab-x" aria-labelledby="lab-x-title" data-experiment="idle">
+              <header class="lab-header"><div><div class="lab-equipment">R-17 / SIGNAL CHAMBER</div><h4 id="lab-x-title" data-lab-text="experimentTitle">Optik Sinyal Rezonans Deneyi</h4></div><span class="lab-state" id="x-state" data-lab-text="standby">BEKLEMEDE</span></header>
+              <div class="chamber-view">
+                <canvas id="x-chamber" width="720" height="330" aria-hidden="true"></canvas>
+                <span class="chamber-tag">CAM / R-17</span><span class="chamber-mode" id="x-mode">STANDBY</span>
+                <div class="chamber-footer"><span>SECTOR H / LAB X</span><span id="x-frame">R-17 : 00</span></div>
+              </div>
+              <div class="lab-instrument-grid">
+                <div class="scope-box"><div class="equipment-label" data-lab-text="opticalTrace">SİNYAL İZİ</div><canvas id="x-scope" width="360" height="100" aria-hidden="true"></canvas><div class="scope-labels"><span>REF</span><span>LIVE</span></div></div>
+                <div class="stability-box"><div class="equipment-label" data-lab-text="stability">SİNYAL UYUMU</div><strong id="x-stability-value">0%</strong><progress id="x-stability" max="100" value="0" aria-label="Sinyal uyumu"></progress><span id="x-stability-note">—</span></div>
+              </div>
+              <p class="lab-instruction" data-lab-text="experimentInstruction">A, B ve C görevlerinden referans değerlerini topla veya kalibrasyon ipucunu aç. Üç sanal kanalı eşleştir, sonra optik taramayı başlat.</p>
+              <div class="channel-controls">
+                <label for="x-channel-a"><span><b>A</b> <span data-lab-text="channelA">Frekans</span></span><input type="range" id="x-channel-a" min="0" max="9" step="1" value="2" data-channel="a"><output for="x-channel-a" id="x-value-a">2</output></label>
+                <label for="x-channel-b"><span><b>B</b> <span data-lab-text="channelB">Faz</span></span><input type="range" id="x-channel-b" min="0" max="9" step="1" value="5" data-channel="b"><output for="x-channel-b" id="x-value-b">5</output></label>
+                <label for="x-channel-c"><span><b>C</b> <span data-lab-text="channelC">Sönüm</span></span><input type="range" id="x-channel-c" min="0" max="9" step="1" value="4" data-channel="c"><output for="x-channel-c" id="x-value-c">4</output></label>
+              </div>
+              <div class="lab-feedback" id="x-feedback" role="status" data-lab-text="experimentReady">Kalibrasyon bekleniyor. Tam uyumda örnek kaydı oluşturabilirsin.</div>
+              <div class="scan-progress" id="x-scan" hidden><label for="x-scan-progress" data-lab-text="scanProgress">Tarama ilerlemesi</label><progress id="x-scan-progress" max="100" value="0"></progress></div>
+              <div class="lab-actions"><button type="button" class="sh-button sh-primary" id="x-start" data-lab-text="scan">Taramayı başlat</button><button type="button" class="sh-button" id="x-abort" hidden data-lab-text="abort">Durdur</button><button type="button" class="sh-button lab-reset" id="x-reset" data-lab-text="retry">Yeniden başlat</button><button type="button" class="lab-link-button" id="x-hint" aria-expanded="false" aria-controls="x-hint-panel" data-lab-text="showHint">Kalibrasyon ipucu</button></div>
+              <div class="lab-hint" id="x-hint-panel" hidden><span data-lab-text="hint">Referans kanalları:</span> <strong>A=6 · B=3 · C=8</strong></div>
+              <div class="lab-report" id="x-report" hidden><div><span>R-17 / SAMPLE</span><strong>H-017-06</strong></div><p data-lab-text="report">Sinyal uyumu doğrulandı. Kurgusal optik örneğin kaydı başarıyla oluşturuldu.</p></div>
+              <p class="lab-disclaimer" data-lab-text="virtualOnly">Tamamen kurgusal, sanal simülasyon. Gerçek deney veya donanım kontrolü değildir.</p>
+            </section>
             <button type="button" id="diagnostic-button" class="sh-button" data-sh-text="diagnostic">Grafik teşhisini çalıştır</button>
             <p id="diagnostic-result" class="diagnostic-result" role="status" hidden></p>
           </article>
         </div>
       </div>
       <div class="terminal-footer">
-        <p id="map-complete" role="status" hidden data-sh-text="mapComplete">Tüm araştırma kayıtlarını inceledin. Sector H arşiv turu tamamlandı.</p>
+        <p id="map-complete" role="status" hidden data-sh-text="mapComplete">Dört araştırma sektörünü ziyaret ettin. Araştırma görevleri ayrı olarak takip edilir.</p>
         <button type="button" id="replay-transit" class="sh-button" data-sh-text="replay">Ulaşımı tekrar izle</button>
         <a href="cafe.html#sector-h-clue" class="sh-button" data-sh-text="return">Internet Café'ye dön</a>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM3</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM4</span></footer>
   </main>
 </body>
 </html>

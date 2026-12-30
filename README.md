@@ -180,13 +180,15 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM3)
+## Sector H — Half-Life Hayran Bölümü (BM4)
 
-`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js` ve `js/sector-h.js` ile çalışır.
+`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js` ve `js/sector-h.js` ile çalışır.
 
 - Özgün, prosedürel düşük poligonlu WebGL modeli; harici oyun dosyası, harita, doku, oyun logosu veya motor bulunmaz. WebGL kullanılamadığında CSS görseliyle giriş çalışır.
 - 19 saniyelik isteğe bağlı transit bölümü; özgün taşıyıcı kabini, hareketli erişim kapısı, dönen türbinler, prosedürel malzemeler ve ışıklar. Rota göstergesi, atlama, hareket tercihi ve hedef terminal.
 - Türkçe, İngilizce ve Japonca, portal dil tercihiyle uyumlu; dört araştırma sektörü ve yerel ziyaret sayacı.
 - Kurgusal kayıtlar gerçek portfolyo sayfalarına bağlanır; Valve veya Sierra ile resmî bağlantı bulunmaz.
 - BM3: 19 saniyelik özgün, yerel MP3 (`assets/audio/sector-h/h17-transit.mp3`), mekanik transit ambiyansı ve bağımsız İngilizce tesis anonsları. TR/EN/JA eşzamanlı altyazılar, kullanıcı onaylı ses açma, ses seviyesi, duraklatma ve atlama. Ses tercihi ana portalın müzik ayarından ayrıdır. Kayıtlar yapay zekâ ile bu bölüm için üretildi, sesler ayrı üretilip mikslenmiştir; oyun sesleri veya müziği kullanılmamıştır.
-- Ayrıntılı tesis oyunları ve daha kapsamlı sinematik varlıklar henüz eklenmemiştir. Geliştirme ana daldan ayrı yürütülür.
+- BM4: Dört özgün, web tabanlı araştırma görevi. A / K-01 sistem önyükleme sıralaması; B / H-09 sanal donanım teşhisi; C / DAT-03 gerçek proje durumlarını doğru eşleştiren katalog indeksleme; X / R-17 sanal optik sinyal kalibrasyonu. X'te diğer görevlerden kazanılan referanslar veya isteğe bağlı ipucu kullanılır. Canvas 2D ile üretilen deney düzeneği ve canlı dalga izleri, uygun sinyalde tamamlanabilir tarama ve sonuç kaydı. Gerçek dosya, donanım veya laboratuvar kontrol edilmez.
+- BM4: Araştırma görevleri ziyaret sayaçlarından ayrı, yalnızca tarayıcıda kaydedilir (`hazeyn-sector-h-research-v1`). Tekil görevler tekrar oynanabilir; bütün kayıtlar onayla sıfırlanabilir. Hareket kapalıyken optik tarama sonucu anında oluşur; X görünmüyorsa animasyon durur. Tüm görev metinleri TR / EN / JA dillerinde çalışır.
+- Geliştirme ana daldan ayrı yürütülür. Sonraki aşama, ek özgün keşifler ve tesis hikâyesidir.
