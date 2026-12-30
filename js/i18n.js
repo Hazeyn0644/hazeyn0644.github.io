@@ -14,6 +14,8 @@
 
   var DICT = {
     tr: {
+      'sector.clue': 'Arşivlenmiş tesis bağlantısı: ',
+      'sector.link': 'transit-h17.htm',
       'diary.title': "Dijital Günlük",
       'diary.intro': "Retro teknoloji, yazılım ve günlük dijital hayatımdan notlar.",
       'diary.open': "Dijital günlüğü oku",
@@ -616,6 +618,8 @@
     },
 
     en: {
+      'sector.clue': 'Archived facility link: ',
+      'sector.link': 'transit-h17.htm',
       'diary.title': "Digital Diary",
       'diary.intro': "Notes on retro technology, software, and everyday digital life.",
       'diary.open': "Read the Digital Diary",
@@ -1205,6 +1209,8 @@
     },
 
     ja: {
+      'sector.clue': '保存された施設リンク：',
+      'sector.link': 'transit-h17.htm',
       'diary.title': "デジタル日記",
       'diary.intro': "レトロ技術、ソフトウェア、デジタルな日常の記録。",
       'diary.open': "日記を読む",

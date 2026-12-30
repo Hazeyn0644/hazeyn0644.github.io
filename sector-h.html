@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr" data-sector-phase="ready" data-sector-renderer="fallback">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Black Mesa — Sector H, Hazeyn.net'in bağımsız Half-Life hayran bölümü.">
+  <title>Black Mesa — Sector H | Hazeyn.net</title>
+  <link rel="stylesheet" href="css/sector-h.css">
+  <script src="js/sector-h-renderer.js" defer></script>
+  <script src="js/sector-h.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#facility-main" data-sh-text="skipMain">İçeriğe atla</a>
+  <header class="facility-header">
+    <a class="facility-brand" href="cafe.html#sector-h-clue" aria-label="Hazeyn.net Internet Café"><span class="facility-mark" aria-hidden="true">H</span><span>HAZEYN<span class="brand-dot">.</span>NET</span></a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <span class="facility-header-title" data-sh-text="fanTitle">Half-Life hayran bölümü</span>
+    <div class="facility-language" role="group" aria-label="Dil / Language / 言語">
+      <button type="button" data-sh-lang="tr" disabled aria-pressed="true">TR</button>
+      <button type="button" data-sh-lang="en" disabled aria-pressed="false">EN</button>
+      <button type="button" data-sh-lang="ja" disabled aria-pressed="false">日本語</button>
+    </div>
+    <a class="facility-exit" href="cafe.html#sector-h-clue"><span aria-hidden="true">↖</span> <span data-sh-text="exit">Portala dön</span></a>
+  </header>
+  <main id="facility-main">
+    <section id="transit" class="transit-section" aria-labelledby="transit-heading">
+      <div class="status-strip"><span class="online-light" aria-hidden="true"></span><span data-sh-text="transitOnline">ULAŞIM AĞI ÇEVRİMİÇİ</span><span class="status-code">H-17 / TRANSIT</span></div>
+      <div class="transit-display">
+        <div class="viewfinder">
+          <div class="fallback-scene" aria-hidden="true"><div class="fallback-roof"></div><div class="fallback-wall fallback-left"></div><div class="fallback-wall fallback-right"></div><div class="fallback-floor"></div><div class="fallback-door"></div><div class="fallback-track track-left"></div><div class="fallback-track track-right"></div><div class="fallback-lamp"></div></div>
+          <canvas id="transit-canvas" width="854" height="480" aria-hidden="true"></canvas>
+          <div class="viewfinder-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="camera-hud"><span>CAM H-17</span><span id="renderer-label">VISUAL / READY</span></div>
+          <div class="window-crosshair" aria-hidden="true"></div>
+          <div class="transit-caption" id="transit-caption" aria-hidden="true">H-17 // SECTOR H</div>
+          <div class="screen-strips" aria-hidden="true"></div>
+        </div>
+        <div class="transit-console">
+          <div class="console-top"><span class="signal-bars" aria-hidden="true">▂▃▅▇</span><span>TRN.H/017</span></div>
+          <h1 id="transit-heading" tabindex="-1">BLACK MESA<span>SECTOR H</span></h1>
+          <p class="intro-lead" data-sh-text="introLead">Bir araştırma tesisinin unutulmuş dijital arşivine hoş geldin. Hazeyn.net'in bilimkurgu dünyasındaki özgün, kurgusal sektörü.</p>
+          <dl class="transit-dl">
+            <div><dt data-sh-text="destination">VARIŞ</dt><dd>SECTOR H</dd></div>
+            <div><dt data-sh-text="access">ERİŞİM</dt><dd data-sh-text="visitor">ZİYARETÇİ</dd></div>
+            <div><dt data-sh-text="status">DURUM</dt><dd id="transit-status" data-sh-text="ready">HAZIR</dd></div>
+          </dl>
+          <div id="transit-ready-controls" class="transit-actions">
+            <button class="sh-button sh-primary" id="begin-transit" type="button" disabled data-sh-text="begin">Ulaşımı başlat</button>
+            <button class="sh-button" id="skip-transit" type="button" disabled data-sh-text="direct">Doğrudan terminale geç</button>
+          </div>
+          <div id="transit-running-controls" class="transit-actions" hidden>
+            <label for="transit-progress" id="progress-label" class="sr-only" data-sh-text="progress">Ulaşım ilerlemesi</label>
+            <progress id="transit-progress" max="100" value="0"></progress>
+            <button class="sh-button" id="finish-transit" type="button" data-sh-text="skip">İntroyu atla</button>
+          </div>
+          <p id="transit-announcement" class="transit-announcement" role="status" aria-live="polite" data-sh-text="readyMessage">Personel taşıyıcısı istasyonda bekliyor.</p>
+        </div>
+      </div>
+      <div class="under-screen"><span data-sh-text="simulation">Kurgusal simülasyon · gerçek zamanlı grafik</span><span>H-17 / 1998</span></div>
+      <noscript><p class="noscript-note">Bu etkileşimli bölüm JavaScript gerektirir. <a href="cafe.html#sector-h-clue">Internet Café'ye dön.</a></p></noscript>
+    </section>
+    <section id="facility-terminal" class="terminal-section" hidden aria-labelledby="terminal-heading">
+      <div class="status-strip"><span class="online-light" aria-hidden="true"></span><span data-sh-text="terminalOnline">TERMİNAL ÇEVRİMİÇİ</span><span class="status-code">H-17 / VISITOR</span></div>
+      <div class="terminal-hero">
+        <div><p class="terminal-kicker">H-17 / RESEARCH DIRECTORY</p><h2 id="terminal-heading" tabindex="-1" data-sh-text="welcome">Sector H Araştırma Arşivi</h2><p data-sh-text="welcomeDesc">Personel ulaşımı tamamlandı. Bu tesiste Hamza'nın teknoloji çalışmalarının kurgusal araştırma kayıtlarına erişebilirsin.</p></div>
+        <div class="visitor-pass"><span class="pass-icon" aria-hidden="true">H</span><div><small data-sh-text="passTitle">ZİYARETÇİ KARTI</small><strong>H-017</strong><span data-sh-text="passAccess">ARŞİV ERİŞİMİ</span></div></div>
+      </div>
+      <div class="facility-layout">
+        <aside class="facility-map" aria-labelledby="map-heading">
+          <div class="panel-title"><h3 id="map-heading" data-sh-text="map">Tesis Rehberi</h3><span id="visited-count" role="status">0 / 4</span></div>
+          <div class="map-track" role="group" aria-labelledby="map-heading">
+            <button class="sector-select" type="button" data-sector="a" aria-pressed="true"><span class="sector-letter">A</span><span><strong data-sh-text="aTitle">İleri Bilişim</strong><small data-sh-text="aSub">İşletim sistemleri</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
+            <button class="sector-select" type="button" data-sector="b" aria-pressed="false"><span class="sector-letter">B</span><span><strong data-sh-text="bTitle">Donanım Araştırma</strong><small data-sh-text="bSub">Retro koleksiyonu</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
+            <button class="sector-select" type="button" data-sector="c" aria-pressed="false"><span class="sector-letter">C</span><span><strong data-sh-text="cTitle">Veri Arşivi</strong><small data-sh-text="cSub">Eski projeler</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
+            <button class="sector-select" type="button" data-sector="x" aria-pressed="false"><span class="sector-letter">X</span><span><strong data-sh-text="xTitle">Deneysel Laboratuvar</strong><small data-sh-text="xSub">Prototipler</small></span><span class="sector-indicator" aria-hidden="true"></span></button>
+          </div>
+          <p class="map-note" data-sh-text="mapNote">Bir sektör seçerek dosya kaydını aç.</p>
+        </aside>
+        <div class="research-record" id="research-record">
+          <article class="record-panel" data-record="a">
+            <div class="record-header"><span class="record-label">A / COMPUTING</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
+            <h3 data-sh-text="aTitle">İleri Bilişim</h3><p data-sh-text="aDesc">Debian tabanlı KaguraLinux projesi, klasik masaüstü deneyimini modern yazılımla birleştiren araştırma kaydı.</p>
+            <a class="record-link" href="projects.html#project-kaguralinux"><span data-sh-text="aLink">KaguraLinux dosyası</span><span aria-hidden="true">↗</span></a>
+            <a class="record-link" href="projects.html#project-hazeyn"><span data-sh-text="webLink">Hazeyn.net dosyası</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="record-panel" data-record="b" hidden>
+            <div class="record-header"><span class="record-label">B / HARDWARE</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
+            <h3 data-sh-text="bTitle">Donanım Araştırma</h3><p data-sh-text="bDesc">İlk Mac'im olan MacBook6,1, ilk akıllı telefonum Galaxy S3 ve ilk iPhone'um iPhone 4; kişisel donanım tarihimin gerçek cihazları.</p>
+            <a class="record-link" href="museum.html#retro-macbook"><span>MacBook6,1</span><span aria-hidden="true">↗</span></a><a class="record-link" href="museum.html#retro-s3"><span>Galaxy S3</span><span aria-hidden="true">↗</span></a><a class="record-link" href="museum.html#retro-iphone4"><span>iPhone 4</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="record-panel" data-record="c" hidden>
+            <div class="record-header"><span class="record-label">C / ARCHIVE</span><span class="record-stamp" data-sh-text="archived">ARŞİVLENDİ</span></div>
+            <h3 data-sh-text="cTitle">Veri Arşivi</h3><p data-sh-text="cDesc">Eski araştırmaların durumu: Kagurnel'in kaynakları kayıp, KaguLink ertelendi, Retro PC Repair Simulator iptal edildi. Kayıtlar olduğu gibi korunuyor.</p>
+            <a class="record-link" href="projects.html#project-kagurnel"><span>Kagurnel</span><span aria-hidden="true">↗</span></a><a class="record-link" href="projects.html#project-kagulink"><span>KaguLink</span><span aria-hidden="true">↗</span></a><a class="record-link" href="projects.html#project-repair"><span>Retro PC Repair Simulator</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="record-panel" data-record="x" hidden>
+            <div class="record-header"><span class="record-label">X / EXPERIMENTAL</span><span class="record-stamp" data-sh-text="available">ERİŞİLEBİLİR</span></div>
+            <h3 data-sh-text="xTitle">Deneysel Laboratuvar</h3><p data-sh-text="xDesc">H-17 ulaşım demo sisteminin burada kullanılan özgün WebGL grafikleri, harici oyun motoru olmadan oluşturuldu. Grafik işlemine dair küçük bir inceleme yap.</p>
+            <button type="button" id="diagnostic-button" class="sh-button" data-sh-text="diagnostic">Grafik teşhisini çalıştır</button>
+            <p id="diagnostic-result" class="diagnostic-result" role="status" hidden></p>
+          </article>
+        </div>
+      </div>
+      <div class="terminal-footer">
+        <p id="map-complete" role="status" hidden data-sh-text="mapComplete">Tüm araştırma kayıtlarını inceledin. Sector H arşiv turu tamamlandı.</p>
+        <button type="button" id="replay-transit" class="sh-button" data-sh-text="replay">Ulaşımı tekrar izle</button>
+        <a href="cafe.html#sector-h-clue" class="sh-button" data-sh-text="return">Internet Café'ye dön</a>
+      </div>
+    </section>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM1</span></footer>
+  </main>
+</body>
+</html>
