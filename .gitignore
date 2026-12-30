@@ -1,0 +1,8 @@
+# Local design and production sources, QA captures and delivery archives.
+/design/
+/.DS_Store
+**/.DS_Store
+*.zip
+*.tar.gz
+*.tmp
+*.log

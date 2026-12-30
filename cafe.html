@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="2007" data-page="cafe">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet Café — Hazeyn.net</title>
+  <meta name="description" content="Japon internet kültürü, Web 1.0/2.0 estetikleri, Frutiger Aero, sevilen animeler, oyunlar ve Kagu-chan köşesi.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/audio.css">
+  <link rel="stylesheet" href="css/easter-eggs.css">
+  <link rel="stylesheet" href="css/workshop.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/personal.css">
+  <link rel="stylesheet" href="css/portal-tools.css">
+  <link rel="stylesheet" href="css/diary.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/themes.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/easter-eggs.js" defer></script>
+  <script src="js/workshop.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/personal.js" defer></script>
+  <script src="js/portal-tools.js" defer></script>
+  <script src="js/diary.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">İçeriğe atla</a>
+
+  <div class="portal-shell">
+    <!-- Üst Başlık / Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html" aria-label="Hazeyn.net Ana Sayfa" data-i18n-aria-label="common.brandAria">
+          <img
+            class="brand-wordmark"
+            src="assets/branding/hazeyn-wordmark-v1.webp"
+            alt="Hazeyn.net"
+            width="2172"
+            height="724"
+          >
+          <span class="brand-wordmark-text" aria-hidden="true">Hazeyn<span class="brand-tld">.net</span></span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle">Personal Internet Portal</span>
+      </div>
+
+      <div class="header-controls">
+        <nav class="lang-switch" aria-label="Dil seçimi" data-i18n-aria-label="common.langNavAria">
+          <button
+            type="button"
+            class="lang-item lang-btn is-active"
+            lang="tr"
+            data-lang-select="tr"
+            aria-pressed="true"
+          >TR</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="en"
+            data-lang-select="en"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >EN</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="ja"
+            data-lang-select="ja"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >日本語</button>
+        </nav>
+
+        <span class="header-divider control-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="motion-btn"
+          aria-pressed="true"
+          title="Animasyonları kapat"
+        >
+          <svg class="icon-svg icon-motion" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3l2.1 5.6L20 10.7l-5.9 2.1L12 18.4l-2.1-5.6L4 10.7l5.9-2.1L12 3z" fill="currentColor"/>
+          </svg>
+          <span class="motion-btn-label" data-i18n="common.motionOn">Animasyon: Açık</span>
+        </button>
+
+        <button
+          type="button"
+          class="sound-btn"
+          aria-controls="sound-panel"
+          aria-expanded="false"
+          disabled
+          aria-label="Ses sistemi (yakında)"
+          data-i18n-aria-label="common.soundAria"
+          title="Ses sistemi sonraki aşamada eklenecek"
+          data-i18n-title="common.soundTitle"
+        >
+          <svg class="icon-svg icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          data-i18n-aria-label="common.menuAria"
+        >
+          <svg class="icon-svg icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-toggle-label" data-i18n="common.menuLabel">Menü</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hazeyn Sound System Paneli (F6.2a) -->
+    <section id="sound-panel" class="sound-panel" aria-labelledby="sound-panel-title" hidden>
+      <div class="sound-panel-header">
+        <div class="sound-panel-title-group">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="sound-panel-title" class="sound-panel-title" data-i18n="sound.panelTitle">Hazeyn Sound System</h2>
+        </div>
+        <button
+          type="button"
+          id="sound-close-btn"
+          class="sound-close-btn"
+          aria-label="Ses panelini kapat"
+          data-i18n-aria-label="sound.closeAria"
+        >×</button>
+      </div>
+
+      <div class="sound-panel-body">
+        <p id="sound-status" class="sound-status-banner" role="status">Müzik ve efektler isteğe bağlıdır. Tercihleriniz bu tarayıcıda saklanır.</p>
+
+        <div class="sound-grid">
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.musicLabel">Ortam Müziği</span>
+              <span id="sound-music-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p id="sound-track-name" class="sound-card-meta">Digital Paradise</p>
+            <p id="sound-track-era" class="sound-card-sub">2007 • MP3</p>
+            <button type="button" id="sound-music-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.sfxLabel">Arayüz Efektleri</span>
+              <span id="sound-sfx-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p class="sound-card-meta" data-i18n="sound.sfxDesc">Glass Click</p>
+            <p class="sound-card-sub" data-i18n="sound.format">MP3</p>
+            <button type="button" id="sound-sfx-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <label for="sound-volume-slider" class="sound-card-label" data-i18n="sound.volumeLabel">Ses Seviyesi</label>
+              <span id="sound-volume-value" class="sound-volume-value">50%</span>
+            </div>
+            <div class="sound-volume-row">
+              <input
+                id="sound-volume-slider"
+                class="sound-volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Ses seviyesi"
+                data-i18n-aria-label="sound.volumeAria"
+              >
+            </div>
+            <button type="button" id="sound-mute-btn" class="sound-mute-btn" aria-pressed="false" data-i18n="sound.mute">Sessize Al</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ana Navigasyon Çubuğu -->
+    <nav id="primary-nav" class="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="common.navAria">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-i18n="common.nav.home">Ana Sayfa</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html" data-i18n="common.nav.about">Hakkımda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="projects.html" data-i18n="common.nav.projects">Projeler</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="museum.html" data-i18n="common.nav.museum">Retro Müze</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link is-active" href="cafe.html" aria-current="page" data-i18n="common.nav.cafe">Internet Café</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html" data-i18n="common.nav.contact">İletişim</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <main id="main-content" class="subpage-main">
+      <section class="subpage-hero" aria-labelledby="cafe-page-title">
+        <div class="subpage-hero-inner">
+          <div class="sprite-icon sprite-cafe cafe-hero-sprite" role="img" aria-label="Kahve fincanı ve kulaklık ikonu"></div>
+          <div class="subpage-hero-copy">
+            <h1 id="cafe-page-title" class="subpage-title">Internet Café</h1>
+            <p class="subpage-subtitle" data-i18n="cafe.subtitle">Bir fincan kahve ve kulaklık eşliğinde dijital kültür, klasik web estetikleri, sevilen animeler, oyunlar ve gelecekteki özgün çalışmalar için rahat bir köşe.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="tech-journal" class="aero-panel diary-panel" aria-labelledby="tech-journal-heading">
+        <div class="diary-masthead" data-season="winter">
+          <div class="diary-masthead-copy">
+            <h2 id="tech-journal-heading" class="diary-heading"><span class="diary-kanji" lang="ja">電脳日記</span><span class="diary-subtitle" data-i18n="diary.title">Dijital Günlük</span></h2>
+            <p data-i18n="diary.intro">Retro teknoloji, yazılım ve günlük dijital hayatımdan notlar.</p>
+          </div>
+          <div class="diary-masthead-icon sprite-icon sprite-cafe" aria-hidden="true"></div>
+          <div class="diary-season-art" aria-hidden="true"><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span><span class="diary-flake"></span></div>
+        </div>
+        <div class="panel-body diary-body">
+          <div class="diary-layout">
+              <div class="diary-widget diary-archive js-only">
+                <h3><span lang="ja" class="diary-jp-extra">アーカイブ</span><span data-i18n="diary.archive">Arşiv</span></h3>
+                <div class="diary-field"><label for="diary-category" data-i18n="diary.category">Kategori</label><select id="diary-category"><option value="all" data-i18n="diary.all">Tümü</option><option value="technology" data-i18n="diary.cat.technology">Teknoloji</option><option value="retro" data-i18n="diary.cat.retro">Retro bilgisayarlar</option><option value="development" data-i18n="diary.cat.development">Yazılım geliştirme</option><option value="culture" data-i18n="diary.cat.culture">Anime ve kültür</option><option value="memories" data-i18n="diary.cat.memories">Hatıralar</option><option value="daily" data-i18n="diary.cat.daily">Günlük yaşam</option></select></div>
+                <div class="diary-field"><label for="diary-month" data-i18n="diary.archive">Arşiv</label><select id="diary-month"><option value="all" data-i18n="diary.all">Tümü</option><option value="2026-12">2026-12</option></select></div>
+                <button class="desk-action diary-reset" type="button" id="diary-reset" data-i18n="diary.reset">Filtreleri temizle</button>
+                <p class="diary-muted" data-i18n="diary.archive.note">Tarihler, yazıların günlüğe eklenme tarihidir.</p>
+              </div>
+            <div class="diary-content">
+              <div class="diary-list-head"><h3 data-i18n="diary.entries">Günlük Yazıları</h3><span id="diary-result-count" class="js-only" role="status"></span></div>
+              <div class="tech-note-list diary-entries">
+                <details id="tech-mac" class="tech-note diary-entry" data-diary-category="retro" data-diary-month="2026-12" open>
+              <summary><span class="diary-entry-icon sprite-icon sprite-crt" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.retro">Retro bilgisayarlar</span></span><strong data-i18n="portal.tech.mac.title">Project eXPerience 2009</strong><span data-i18n="portal.tech.mac.lead">2009 MacBook • Snow Leopard + Windows XP</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary>
+              <div class="tech-note-body"><p data-i18n="portal.tech.mac.body">İlk Mac cihazım olan beyaz MacBook6,1 üzerinde 2009 döneminin masaüstü deneyimini yeniden kuruyorum. 4 GB RAM ve 250 GB HDD ile Mac OS X Snow Leopard ve Windows XP Professional SP3 çift önyükleme düzenini tercih ettim. Boot Camp sürücüleriyle ses ve parlaklık denetimini çalıştırmak, eski yazılım ve donanımın uyumunu anlamamı sağladı.</p><a class="desk-action" href="museum.html#personal-timeline"><span data-i18n="portal.tech.museum">Retro Müze</span> ›</a></div>
+            </details>
+<details id="tech-s3" class="tech-note diary-entry" data-diary-category="memories" data-diary-month="2026-12">
+              <summary><span class="diary-entry-icon sprite-icon sprite-sync" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.memories">Hatıralar</span></span><strong data-i18n="portal.tech.s3.title">İlk Akıllı Telefonum: Galaxy S3</strong><span data-i18n="portal.tech.s3.lead">GT-I9300 • Retro Android</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary>
+              <div class="tech-note-body"><p data-i18n="portal.tech.s3.body">Galaxy S3 ilkokul yıllarımın başından beri benimle. GT-I9300 modelinde orijinal Android 4.3 deneyimini korumak, daha yeni ROM’ların her zaman daha iyi çalışmadığını görmek ve eski mobil teknolojiyi anlamak benim için önemli. LineageOS 14.1 denemelerinde yaşadığım kararsızlık, KaguraDroid fikrinde dönemine uygun bir Android tabanını araştırmama neden oldu.</p><a class="desk-action" href="museum.html#personal-timeline"><span data-i18n="portal.tech.museum">Retro Müze</span> ›</a></div>
+            </details>
+<details id="tech-linux" class="tech-note diary-entry" data-diary-category="development" data-diary-month="2026-12">
+              <summary><span class="diary-entry-icon sprite-icon sprite-terminal" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.development">Yazılım geliştirme</span></span><strong data-i18n="portal.tech.linux.title">KaguraLinux: Geçmişi koruyarak geliştirmek</strong><span data-i18n="portal.tech.linux.lead">Debian • Açık kaynak Linux</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary>
+              <div class="tech-note-body"><p data-i18n="portal.tech.linux.body">KaguraLinux ile klasik masaüstü alışkanlıklarını modern Debian altyapısıyla bir araya getirmeyi amaçlıyorum. Apple Silicon üzerindeki konteyner ve sanal makine çalışma düzeni üzerinden x86_64 sistemlerini derliyor ve deniyorum. Projenin temel fikri, eski donanımlara ve tanıdık arayüzlere güncel yazılımla değer kazandırmak.</p><a class="desk-action" href="projects.html#project-kaguralinux"><span data-i18n="portal.tech.projects">Project Center</span> ›</a></div>
+            </details>
+<details id="tech-kagumi" class="tech-note diary-entry" data-diary-category="culture" data-diary-month="2026-12">
+              <summary><span class="diary-entry-icon sprite-icon sprite-cafe" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.culture">Anime ve kültür</span></span><strong data-i18n="portal.tech.kagumi.title">Kagumi Tachibana: Bir maskotun tasarımı</strong><span data-i18n="portal.tech.kagumi.lead">Özgün karakter • Kagura Regalia</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary>
+              <div class="tech-note-body"><p data-i18n="portal.tech.kagumi.body">Kagumi Tachibana, KaguraLinux için geliştirdiğim özgün maskot karakteri. Kagu Rescue Key, kasetçalar ve teknik sırt çantası gibi aksesuarlar, retro elektronik merakını ve sorun çözme yaklaşımını görünür kılıyor. Hazeyn.net’teki gizli atölye, karakterin bu yönünü etkileşimli mini simülasyonlarla anlatıyor.</p></div>
+            </details>
+<details id="tech-web" class="tech-note diary-entry" data-diary-category="development" data-diary-month="2026-12">
+              <summary><span class="diary-entry-icon sprite-icon sprite-cpu" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.development">Yazılım geliştirme</span></span><strong data-i18n="portal.tech.web.title">Hazeyn.net: İnternetin geçmişinden bugüne</strong><span data-i18n="portal.tech.web.lead">BTO125 • Vanilla Web</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary>
+              <div class="tech-note-body"><p data-i18n="portal.tech.web.body">Hazeyn.net’i kişisel portfolyo ve eski internet portalı fikriyle geliştirdim. 1998, 2007 ve 2014 dönemlerini aynı HTML yapısında, CSS tema kurallarıyla yorumluyorum. JavaScript ile dil, ses, keşif, takvim ve yerel arama işlevlerini yönetiyorum; framework ve harici CDN kullanmadan, teslim boyutunu düşük tutmayı amaçlıyorum.</p><a class="desk-action" href="projects.html#project-hazeyn"><span data-i18n="portal.tech.projects">Project Center</span> ›</a></div>
+            </details>
+<details id="tech-storage" class="tech-note diary-entry" data-diary-category="technology" data-diary-month="2026-12"><summary><span class="diary-entry-icon sprite-icon sprite-cpu" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.technology">Teknoloji</span></span><strong data-i18n="diary.tech.storage.title">HAFIZA: Bilginin Kalıcılığı</strong><span data-i18n="diary.tech.storage.lead">Bilgisayar Donanımları · Depolama</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary><div class="tech-note-body"><p data-i18n="diary.tech.storage.body">Depolama donanımları üzerine hazırladığım HAFIZA çalışması, bilginin fiziksel ortamlarda nasıl kalıcı hale geldiğini keşfetmek için bir fırsattı. Eski sabit disklerden SSD’lere uzanan değişim, bir bilgisayarı yalnızca hız açısından değil, bilginin saklanma biçimi açısından da düşünmeyi sağlıyor. Bu konu hem dersimle hem retro bilgisayar merakımla örtüşüyor.</p><a class="desk-action" href="projects.html#project-hafiza"><span data-i18n="portal.projects.academic">Ders Çalışmaları</span> ›</a></div></details>
+<details id="tech-anime" class="tech-note diary-entry" data-diary-category="culture" data-diary-month="2026-12"><summary><span class="diary-entry-icon sprite-icon sprite-cafe" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.culture">Anime ve kültür</span></span><strong data-i18n="diary.tech.anime.title">2000’lerin Anime Köşesi</strong><span data-i18n="diary.tech.anime.lead">Azumanga Daioh · K-ON! · Clannad</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary><div class="tech-note-body"><p data-i18n="diary.tech.anime.body">Azumanga Daioh, Clannad, Angel Beats! ve K-ON! gibi yapımların sıcak atmosferi Japon internet kültürüne olan ilgimin bir parçası. Bir kişisel sayfada bu duyguyu doğrudan karakter görselleri kullanmadan da yansıtmak mümkün: günlük notlar, küçük sürprizler ve kişisel bağlantılar bunun için yeterli. Hazeyn.net’te anime referanslarının dengeli kalmasını istiyorum.</p></div></details>
+<details id="tech-daily" class="tech-note diary-entry" data-diary-category="daily" data-diary-month="2026-12"><summary><span class="diary-entry-icon sprite-icon sprite-sync" aria-hidden="true"></span><span class="tech-note-copy"><span class="diary-meta"><time datetime="2026-12-30" data-diary-date>2026-12-30</time><span data-i18n="diary.cat.daily">Günlük yaşam</span></span><strong data-i18n="diary.tech.daily.title">Eski Cihazlarla Dijital Hayat</strong><span data-i18n="diary.tech.daily.lead">iPhone 6 · Kişisel dijital arşiv</span></span><span class="tech-note-arrow" aria-hidden="true">+</span></summary><div class="tech-note-body"><p data-i18n="diary.tech.daily.body">iPhone 6’yı 2010’ların Japon internet kültürüne ayrılmış kişisel bir cihaz olarak değerlendirmek hoşuma gidiyor. Yer imleri ve çevrimdışı medya, bir telefonu yalnızca modern uygulamaların toplamı olmaktan çıkarıp küçük bir dijital arşive dönüştürebiliyor. Eski bir cihazı kullanmanın güzelliği, onun dönemine ait deneyimleri de hatırlatması.</p><a class="desk-action" href="museum.html#retro-iphone6"><span data-i18n="common.nav.museum">Retro Müze</span> ›</a></div></details>
+              </div>
+              <p id="diary-empty" class="diary-empty" hidden data-i18n="diary.empty">Bu filtrelerde yazı bulunamadı.</p>
+            </div>
+            <aside class="diary-sidebar">
+              <div class="diary-widget diary-daily">
+                <h3><span lang="ja" class="diary-jp-extra">今日のひとこと</span><span data-i18n="diary.daily">Günün Notu</span></h3>
+                <p id="diary-daily-note">Her eski cihazın anlatacak bir hikâyesi var.</p>
+              </div>
+              <div class="diary-widget">
+                <h3><span lang="ja" class="diary-jp-extra">季節</span><span data-i18n="diary.season">Mevsim Efekti</span></h3>
+                <div class="diary-field js-only"><label class="sr-only" for="diary-season" data-i18n="diary.season">Mevsim Efekti</label><select id="diary-season"><option value="auto" data-i18n="diary.season.auto">Otomatik (yerel tarih)</option><option value="spring" data-i18n="diary.season.spring">İlkbahar · Sakura</option><option value="summer" data-i18n="diary.season.summer">Yaz · Kabarcıklar</option><option value="autumn" data-i18n="diary.season.autumn">Sonbahar · Yapraklar</option><option value="winter" data-i18n="diary.season.winter">Kış · Kar</option><option value="off" data-i18n="diary.season.off">Kapalı</option></select></div>
+                <p id="diary-season-current" class="diary-season-current"></p>
+                <p class="diary-muted" data-i18n="diary.season.note">Hareket kapalıysa dekor sabit kalır.</p>
+              </div>
+              <div class="diary-widget diary-link-widget">
+                <h3><span lang="ja" class="diary-jp-extra">リンク集</span><span data-i18n="diary.links">Bağlantı Koleksiyonu</span></h3>
+                <ul><li><a href="https://kaguralinux.com.tr/" target="_blank" rel="noopener noreferrer">KaguraLinux</a><small data-i18n="diary.link.linux">Linux projem</small></li>
+                  <li><a href="https://github.com/Hazeyn0644" target="_blank" rel="noopener noreferrer">GitHub</a><small data-i18n="diary.link.github">Açık kaynak çalışmaları</small></li>
+                  <li><a href="https://www.technopat.net/sosyal/uye/hazeyn_44.325184/" target="_blank" rel="noopener noreferrer">Technopat Sosyal</a><small data-i18n="diary.link.technopat">Teknik topluluk profilim</small></li></ul>
+                <a class="diary-badge-link" href="#diary-link-badge"><img src="assets/branding/hazeyn-diary-badge.png" width="88" height="31" alt="Hazeyn.net"> <span data-i18n="diary.link.badge">Hazeyn.net Rozeti</span></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dijital Kültür ve Web Estetikleri -->
+      <section class="aero-panel" aria-labelledby="culture-heading">
+        <div class="panel-header">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.5" fill="#61c5ef" stroke="#1769AA" stroke-width="1.6"/>
+            <path d="M4 12h16M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17" fill="none" stroke="#f1f9ff" stroke-width="1.4"/>
+          </svg>
+          <h2 id="culture-heading" class="panel-title" data-i18n="cafe.culture.heading">Dijital Kültür ve Estetikler</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="cafe-topics-grid">
+            <article class="cafe-topic-card">
+              <h3 data-i18n="cafe.culture.1.title">Japon İnternet Kültürü</h3>
+              <p data-i18n="cafe.culture.1.desc">Kişisel web sitelerinin, forumların, sade arşiv sayfalarının ve topluluk odaklı paylaşım kültürünün yarattığı özgün atmosfer.</p>
+            </article>
+            <article class="cafe-topic-card">
+              <h3 data-i18n="cafe.culture.2.title">Web 1.0 ve Web 2.0 Estetikleri</h3>
+              <p data-i18n="cafe.culture.2.desc">1990'ların doğrudan HTML sayfalarından 2000'lerin parlak butonlarına ve kullanıcı portallarına uzanan görsel dönüşüm.</p>
+            </article>
+            <article class="cafe-topic-card">
+              <h3 data-i18n="cafe.culture.3.title">Frutiger Aero ve Retro Teknoloji</h3>
+              <p data-i18n="cafe.culture.3.desc">Cam yüzeyler, gökyüzü ve doğa temaları, su damlaları ve iyimser teknoloji hissiyatını modern web standartlarıyla yaşatma fikri.</p>
+            </article>
+          </div>
+          <p class="retro-clue-row">
+            <span data-i18n="egg.clue.text">Eski bir yer imi kalıntısı: </span>
+            <a class="retro-clue-link" href="404.html" data-i18n="egg.clue.link">missing-sector-404.htm</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Anime Köşesi -->
+      <section class="aero-panel" aria-labelledby="anime-heading">
+        <div class="panel-header panel-header-green">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 3z" fill="#8bcb49" stroke="#4f8e21" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <h2 id="anime-heading" class="panel-title" data-i18n="cafe.anime.heading">Anime Seçkisi</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="media-grid">
+            <article class="media-card">
+              <h3>Azumanga Daioh</h3>
+              <p data-i18n="cafe.anime.1.desc">2000'ler başı internet kültürünün en neşeli günlük yaşam klasiklerinden biri.</p>
+            </article>
+            <article class="media-card">
+              <h3>Clannad</h3>
+              <p data-i18n="cafe.anime.2.desc">Duygusal anlatımı ve unutulmaz atmosferiyle öne çıkan klasik hikâye.</p>
+            </article>
+            <article class="media-card">
+              <h3>Angel Beats!</h3>
+              <p data-i18n="cafe.anime.3.desc">Gençlik, arkadaşlık ve müzik temasını güçlü bir tempo ile birleştiren yapım.</p>
+            </article>
+            <article class="media-card">
+              <h3>K-ON!</h3>
+              <p data-i18n="cafe.anime.4.desc">Sıcak okul kulübü atmosferi ve keyifli müzik kültürüyle sevilen seri.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Oyun Köşesi -->
+      <section class="aero-panel" aria-labelledby="games-heading">
+        <div class="panel-header">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="8" width="18" height="9" rx="4.5" fill="#d9ecfa" stroke="#1769AA" stroke-width="1.6"/>
+            <path d="M8 11v3M6.5 12.5h3" stroke="#1769AA" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="15.5" cy="11.5" r="1" fill="#8bcb49"/>
+            <circle cx="17.5" cy="13.5" r="1" fill="#1769AA"/>
+          </svg>
+          <h2 id="games-heading" class="panel-title" data-i18n="cafe.games.heading">Oyun Köşesi</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="media-grid media-grid-3">
+            <article class="media-card media-card-blue">
+              <h3>Half-Life</h3>
+              <p data-i18n="cafe.games.1.desc">PC oyunculuğu tarihinde anlatım ve bölüm tasarımı açısından temel taşlardan biri.</p>
+            </article>
+            <article class="media-card media-card-blue">
+              <h3>Minecraft</h3>
+              <p data-i18n="cafe.games.2.desc">Yaratıcılığı, keşfi ve özgür yapı kurma kültürünü birleştiren zamansız sandbox oyunu.</p>
+            </article>
+            <article class="media-card media-card-blue">
+              <h3>Hearts of Iron IV</h3>
+              <p data-i18n="cafe.games.3.desc">Strateji, harita okuma ve alternatif tarih kurgularıyla derinlik sunan büyük strateji oyunu.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kagu-chan Köşesi -->
+      <section class="aero-panel" aria-labelledby="kaguchan-heading">
+        <div class="panel-header panel-header-green">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.5" fill="#e1f5ca" stroke="#4f8e21" stroke-width="1.6"/>
+            <circle cx="9.2" cy="10.8" r="1.2" fill="#2f6912"/>
+            <circle cx="14.8" cy="10.8" r="1.2" fill="#2f6912"/>
+            <path d="M8.8 14.5a3.8 3.8 0 0 0 6.4 0" fill="none" stroke="#2f6912" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <h2 id="kaguchan-heading" class="panel-title" data-i18n="cafe.kaguchan.heading">Kagu-chan Köşesi</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="kaguchan-corner">
+            <div class="kaguchan-badge" aria-hidden="true">K</div>
+            <div class="kaguchan-copy">
+              <h3 data-i18n="cafe.kaguchan.title">Kagu Rescue Kit</h3>
+              <p data-i18n="cafe.kaguchan.desc">Eski bilgisayarları tanıma ve kurgusal onarım senaryolarını deneme için hazırlanmış küçük retro teşhis köşesi.</p>
+            </div>
+          </div>
+
+          <div class="rescue-terminal" role="region" aria-labelledby="terminal-title">
+            <div class="terminal-bar">
+              <span id="terminal-title" data-i18n="egg.term.title">Kagu Rescue Terminal</span>
+              <span class="terminal-badge" data-i18n="egg.term.badge">Çevrimdışı Kit</span>
+            </div>
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <div class="terminal-quick-bar" role="group" aria-label="Hızlı terminal komutları" data-i18n-aria-label="egg.term.quickAria">
+              <button type="button" class="terminal-cmd-btn" data-cmd="help">help</button>
+              <button type="button" class="terminal-cmd-btn" data-cmd="scan">scan</button>
+              <button type="button" class="terminal-cmd-btn" data-cmd="restore">restore</button>
+              <button type="button" class="terminal-cmd-btn" data-cmd="about">about</button>
+              <button type="button" class="terminal-cmd-btn" data-cmd="clear">clear</button>
+            </div>
+            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+              <label for="terminal-input" class="sr-only" data-i18n="egg.term.inputLabel">Terminal komutu</label>
+              <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+              <input
+                id="terminal-input"
+                class="terminal-input"
+                type="text"
+                placeholder="help, scan, restore, about, clear"
+                data-i18n-placeholder="egg.term.placeholder"
+                aria-label="Terminal komutu"
+                data-i18n-aria-label="egg.term.inputLabel"
+              >
+              <button type="submit" class="terminal-submit-btn" data-i18n="egg.term.run">Çalıştır</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keşif Günlüğü (İlk keşiften sonra görünür) -->
+      <section id="discovery-log" class="aero-panel discovery-log-panel" aria-labelledby="discovery-log-heading" hidden>
+        <div class="panel-header">
+          <span class="sprite-icon sprite-link panel-sprite" aria-hidden="true"></span>
+          <h2 id="discovery-log-heading" class="panel-title" data-i18n="egg.log.heading">Keşif Günlüğü</h2>
+        </div>
+        <div class="panel-body">
+          <div class="discovery-log-top">
+            <p id="discovery-progress" class="discovery-progress" aria-live="polite">Bulunan keşifler: 0 / 3</p>
+            <div class="discovery-reset-row">
+              <button type="button" id="discovery-reset-btn" class="ws-btn ws-btn-danger" data-i18n="egg.log.resetBtn">Keşifleri Sıfırla</button>
+              <div id="discovery-reset-confirm" class="discovery-reset-confirm" role="group" aria-label="Keşif sıfırlama onayı" hidden>
+                <span data-i18n="egg.log.resetConfirm">Ana ve bonus keşifler sıfırlansın mı? Diğer ayarlar korunur.</span>
+                <button type="button" id="discovery-reset-yes" class="ws-btn ws-btn-danger" data-i18n="egg.log.resetYes">Evet, sıfırla</button>
+                <button type="button" id="discovery-reset-no" class="ws-btn" data-i18n="egg.log.resetNo">Vazgeç</button>
+              </div>
+            </div>
+          </div>
+          <div class="discovery-log-grid">
+            <article id="badge-floppy" class="discovery-badge-card">
+              <h3 data-i18n="egg.floppy.title">Kayıp Disket</h3>
+              <p class="discovery-card-text" data-i18n="egg.log.floppyHint">İpucu: 404 sayfasındaki retro bilgisayara dikkatli bak.</p>
+              <span class="status-badge status-archived discovery-state" data-i18n="egg.log.locked">Gizli</span>
+            </article>
+            <article id="badge-time" class="discovery-badge-card">
+              <h3 data-i18n="egg.time.title">Zaman Yolcusu</h3>
+              <p class="discovery-card-text" data-i18n="egg.log.timeHint">İpucu: Web Zaman Makinesi ile tüm dönemleri dolaş.</p>
+              <span class="status-badge status-archived discovery-state" data-i18n="egg.log.locked">Gizli</span>
+            </article>
+            <article id="badge-rescue" class="discovery-badge-card">
+              <h3 data-i18n="egg.rescue.title">Kagu Rescue</h3>
+              <p class="discovery-card-text" data-i18n="egg.log.rescueHint">İpucu: Kagu Rescue Terminal içinde scan ve restore dene.</p>
+              <span class="status-badge status-archived discovery-state" data-i18n="egg.log.locked">Gizli</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gizli Atölye (3/3 keşif tamamlanınca açılır) -->
+      <section id="kagumis-workshop" class="aero-panel workshop-panel" aria-labelledby="workshop-heading" hidden>
+        <div class="panel-header panel-header-green">
+          <span class="sprite-icon sprite-cpu panel-sprite" aria-hidden="true"></span>
+          <h2 id="workshop-heading" class="panel-title" data-i18n="egg.workshop.heading">Kagumi's Workshop</h2>
+        </div>
+        <div class="panel-body">
+          <div class="workshop-banner">
+            <img
+              id="workshop-banner-img"
+              class="workshop-banner-img"
+              data-src="assets/images/kagumis-workshop-v1.webp"
+              alt="Kagumi's Workshop retro elektronik çalışma masası"
+              data-i18n-alt="ws.bannerAlt"
+              width="2172"
+              height="724"
+            >
+          </div>
+
+          <div class="kagumi-panel" role="region" aria-label="Kagumi Tachibana">
+            <div
+              id="kagumi-portrait"
+              class="kagumi-portrait"
+              data-expression="neutral"
+              role="img"
+              aria-label="Kagumi Tachibana portresi"
+              data-i18n-aria-label="ws.kagumi.portraitAria"
+            ></div>
+            <div class="kagumi-dialogue-box">
+              <div class="kagumi-header">
+                <span class="kagumi-name" data-i18n="ws.kagumi.name">Kagumi Tachibana</span>
+                <span class="kagumi-role" data-i18n="ws.kagumi.role">Atölye Rehberi</span>
+              </div>
+              <p id="kagumi-dialogue" class="kagumi-dialogue" role="status" aria-live="polite" data-i18n="ws.kagumi.welcome">“Demek atölyemi buldun. Pekâlâ… Şu eski bilgisayarı birlikte çalıştıralım.”</p>
+            </div>
+          </div>
+
+          <p class="workshop-intro" data-i18n="egg.workshop.intro">Tebrikler! Üç keşfi de tamamlayarak retro elektronik atölyesinin kilidini açtın.</p>
+
+          <div class="workshop-bench-grid">
+            <!-- 1. BIOS Diagnostic Center -->
+            <article class="workshop-module">
+              <div class="workshop-module-head">
+                <span class="sprite-icon sprite-terminal workshop-sprite" aria-hidden="true"></span>
+                <span class="workshop-led" aria-hidden="true"></span>
+              </div>
+              <h3 data-i18n="ws.bios.title">BIOS Diagnostic Center</h3>
+              <div id="bios-screen" class="bios-screen" data-bios-step="0" role="status" aria-live="polite">
+                <div class="bios-progress-track" aria-hidden="true">
+                  <div class="bios-progress-fill"></div>
+                </div>
+                <ul class="bios-checklist">
+                  <li class="bios-item"><span data-i18n="ws.bios.ram">Bellek (RAM)</span><span id="bios-ram-state">--</span></li>
+                  <li class="bios-item"><span data-i18n="ws.bios.vga">Görüntü (VGA)</span><span id="bios-vga-state">--</span></li>
+                  <li class="bios-item"><span data-i18n="ws.bios.drv">Depolama / Disket</span><span id="bios-drv-state">--</span></li>
+                </ul>
+                <p id="bios-status" class="bios-status-text" data-i18n="ws.bios.idle">Başlatmaya hazır.</p>
+              </div>
+              <div class="workshop-module-actions">
+                <button type="button" id="bios-start-btn" class="ws-btn ws-btn-primary" data-i18n="ws.bios.start">Başlat</button>
+                <button type="button" id="bios-reset-btn" class="ws-btn" data-i18n="ws.bios.reset">Sıfırla</button>
+              </div>
+            </article>
+
+            <!-- 2. Hardware Lab -->
+            <article class="workshop-module">
+              <div class="workshop-module-head">
+                <span class="sprite-icon sprite-cpu workshop-sprite" aria-hidden="true"></span>
+                <span class="workshop-led" aria-hidden="true"></span>
+              </div>
+              <h3 data-i18n="ws.hw.title">Hardware Lab</h3>
+              <div class="hw-lab-box">
+                <div class="hw-score-row">
+                  <span id="hw-score">Puan: 0 / 4</span>
+                  <span id="hw-step">1 / 4</span>
+                </div>
+                <p id="hw-question" class="hw-question"></p>
+                <div id="hw-options" class="hw-options"></div>
+                <p id="hw-feedback" class="hw-feedback" role="status" aria-live="polite"></p>
+              </div>
+              <div class="workshop-module-actions">
+                <button type="button" id="hw-next-btn" class="ws-btn ws-btn-primary" hidden data-i18n="ws.hw.nextBtn">Sonraki</button>
+                <button type="button" id="hw-replay-btn" class="ws-btn ws-btn-primary" hidden data-i18n="ws.hw.replayBtn">Tekrar Oyna</button>
+              </div>
+            </article>
+
+            <!-- 3. CRT Calibration Center -->
+            <article class="workshop-module">
+              <div class="workshop-module-head">
+                <span class="sprite-icon sprite-crt workshop-sprite" aria-hidden="true"></span>
+                <span class="workshop-led" aria-hidden="true"></span>
+              </div>
+              <h3 data-i18n="ws.crt.title">CRT Calibration Center</h3>
+              <div class="crt-bezel">
+                <div
+                  id="crt-screen"
+                  class="crt-screen"
+                  data-brightness="normal"
+                  data-scanlines="on"
+                  data-mode="color"
+                  role="img"
+                  aria-label="CRT Calibration Center"
+                >
+                  <span class="crt-bar crt-bar-1"></span>
+                  <span class="crt-bar crt-bar-2"></span>
+                  <span class="crt-bar crt-bar-3"></span>
+                  <span class="crt-bar crt-bar-4"></span>
+                  <span class="crt-bar crt-bar-5"></span>
+                  <span class="crt-bar crt-bar-6"></span>
+                  <span class="crt-bar crt-bar-7"></span>
+                </div>
+              </div>
+              <div id="crt-controls" class="crt-controls">
+                <div class="crt-control-group">
+                  <span class="crt-control-label" data-i18n="ws.crt.brightness">Parlaklık:</span>
+                  <button type="button" class="ws-btn" data-crt-brightness="low" aria-pressed="false" data-i18n="ws.crt.low">Düşük</button>
+                  <button type="button" class="ws-btn is-selected" data-crt-brightness="normal" aria-pressed="true" data-i18n="ws.crt.normal">Normal</button>
+                  <button type="button" class="ws-btn" data-crt-brightness="high" aria-pressed="false" data-i18n="ws.crt.high">Yüksek</button>
+                </div>
+                <div class="crt-control-group">
+                  <span class="crt-control-label" data-i18n="ws.crt.scanlines">Tarama:</span>
+                  <button type="button" class="ws-btn is-selected" data-crt-scanlines="on" aria-pressed="true" data-i18n="ws.crt.on">Açık</button>
+                  <button type="button" class="ws-btn" data-crt-scanlines="off" aria-pressed="false" data-i18n="ws.crt.off">Kapalı</button>
+                </div>
+                <div class="crt-control-group">
+                  <span class="crt-control-label" data-i18n="ws.crt.mode">Mod:</span>
+                  <button type="button" class="ws-btn is-selected" data-crt-mode="color" aria-pressed="true" data-i18n="ws.crt.color">Renkli</button>
+                  <button type="button" class="ws-btn" data-crt-mode="mono" aria-pressed="false" data-i18n="ws.crt.mono">Monokrom</button>
+                </div>
+              </div>
+              <div class="workshop-module-actions">
+                <button type="button" id="crt-reset-btn" class="ws-btn" data-i18n="ws.crt.reset">Varsayılanlar</button>
+              </div>
+            </article>
+          </div>
+<section class="accessory-collection" aria-labelledby="accessory-heading">
+    <h3 data-i18n="personal.asset.title" id="accessory-heading">Kagumi&#x27;nin Aksesuarları</h3>
+    <div class="accessory-grid">
+    <button type="button" class="accessory-item" data-accessory="crest" aria-pressed="true"><span class="accessory-glyph accessory-crest" aria-hidden="true">✦</span><span data-i18n="personal.asset.crest">Kagura Crest</span>
+    </button>
+    <button type="button" class="accessory-item" data-accessory="cassette" aria-pressed="false"><span class="accessory-glyph accessory-cassette" aria-hidden="true">▥</span><span data-i18n="personal.asset.cassette">Kasetçalar</span>
+    </button>
+    <button type="button" class="accessory-item" data-accessory="watch" aria-pressed="false"><span class="accessory-glyph accessory-watch" aria-hidden="true">▣</span><span data-i18n="personal.asset.watch">Kagumon</span>
+    </button>
+    <button type="button" class="accessory-item" data-accessory="key" aria-pressed="false"><span class="accessory-glyph accessory-key" aria-hidden="true">⚿</span><span data-i18n="personal.asset.key">Kagu Rescue Key</span>
+    </button>
+    <button type="button" class="accessory-item" data-accessory="cd" aria-pressed="false"><span class="accessory-glyph accessory-cd" aria-hidden="true">◉</span><span data-i18n="personal.asset.cd">CD Charm</span>
+    </button>
+    <button type="button" class="accessory-item" data-accessory="bag" aria-pressed="false"><span class="accessory-glyph accessory-bag" aria-hidden="true">▧</span><span data-i18n="personal.asset.bag">Teknik sırt çantası</span>
+    </button>
+    </div>
+    <div class="accessory-detail" role="status"><strong id="accessory-name">Kagura Crest</strong>
+    <p id="accessory-desc" data-i18n="personal.asset.crest.desc">Kagumi’nin saçındaki ve giysisindeki alev simgeli amblem.</p>
+    <p id="cd-secret-message" hidden><span data-i18n="personal.asset.cdSecret">Diskteki gizli not: Eski teknolojileri koruyanlar geleceği de inşa eder.</span>
+    </p>
+    </div>
+    </section>
+<section id="kagumi-repair-diary" class="repair-diary" aria-labelledby="repair-diary-heading">
+  <div class="repair-diary-head"><span class="repair-diary-kanji" lang="ja">修理日記</span><div><h3 id="repair-diary-heading" data-i18n="diary.repair.title">Kagumi’nin Tamir Günlüğü</h3><p data-i18n="diary.repair.note">Atölyedeki kurgusal tamir notları.</p></div></div>
+  <div class="repair-diary-list"><details><summary data-i18n="diary.repair.1.title">01 / Yeniden açılış</summary><p data-i18n="diary.repair.1.body">Eski bilgisayar sonunda açıldı. Önce belleği, sonra görüntüyü ve depolamayı kontrol ettim. Bazen her şeyi değiştirmek yerine sorunun nerede başladığını anlamak yeterli.</p><small>— Kagumi Tachibana</small></details><details><summary data-i18n="diary.repair.2.title">02 / Kasetlerin hatırası</summary><p data-i18n="diary.repair.2.body">Babamın kaset koleksiyonu bana sesin de bir hatıra taşıyabileceğini hatırlatıyor. Kasetçalarımı saklamak için çantamda her zaman küçük bir yer var.</p><small>— Kagumi Tachibana</small></details><details><summary data-i18n="diary.repair.3.title">03 / Ekranın rengi</summary><p data-i18n="diary.repair.3.body">CRT’de renk çubuklarını yeniden kontrol ettim. Parlaklığı biraz azaltınca görüntü daha dengeli göründü. Küçük ayarlar bazen bütün deneyimi değiştirir.</p><small>— Kagumi Tachibana</small></details></div>
+</section>
+        </div>
+      </section>
+<section id="personal-gallery" class="aero-panel personal-panel " aria-labelledby="personal-gallery-heading">
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 data-i18n="personal.gallery.title" id="personal-gallery-heading" class="panel-title">Web Estetikleri Galerisi</h2>
+    </div>
+    <div class="panel-body">
+    <div class="personal-grid-3">
+    <article class="gallery-card">
+    <div class="gallery-thumb gallery-1998"><span class="sprite-icon sprite-crt gallery-crt" aria-hidden="true"></span>
+    </div>
+    <h3>1998 • Web 1.0</h3>
+    <p data-i18n="personal.gallery.98">Kişisel sayfalar, piksel simgeler ve gümüş renkli masaüstleri.</p>
+    <button type="button" class="desk-action js-only" data-theme-select="1998" aria-pressed="false" data-i18n="personal.gallery.visit">Bu dönemi dene</button>
+    </article>
+    <article class="gallery-card">
+    <div class="gallery-thumb gallery-2007"><img src="assets/images/aero-hero.webp" alt="" loading="lazy" width="2172" height="724">
+    </div>
+    <h3>2007 • Aero</h3>
+    <p data-i18n="personal.gallery.07">Doğa, cam, su ve iyimser teknoloji.</p>
+    <button type="button" class="desk-action js-only" data-theme-select="2007" aria-pressed="false" data-i18n="personal.gallery.visit">Bu dönemi dene</button>
+    </article>
+    <article class="gallery-card">
+    <div class="gallery-thumb gallery-2014"><img src="assets/images/digital-hero-2014.webp" alt="" loading="lazy" width="2172" height="724">
+    </div>
+    <h3>2014 • Digital</h3>
+    <p data-i18n="personal.gallery.14">Düz kutucuklar, şehir kültürü ve elektronik renkler.</p>
+    <button type="button" class="desk-action js-only" data-theme-select="2014" aria-pressed="false" data-i18n="personal.gallery.visit">Bu dönemi dene</button>
+    </article>
+    </div>
+    </div>
+    </section>
+    <section id="personal-guestbook" class="aero-panel personal-panel " aria-labelledby="personal-guestbook-heading">
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 data-i18n="personal.guestbook.title" id="personal-guestbook-heading" class="panel-title">Ziyaretçi Defteri</h2>
+    </div>
+    <div class="panel-body">
+    <p data-i18n="personal.guestbook.note" class="personal-note">Bu defter yerel bir demodur: kayıtlar sadece bu tarayıcıda saklanır ve kimseye gönderilmez.</p>
+<form id="personal-guest-form" class="personal-form js-only" autocomplete="off">
+    <label for="guest-alias"><span data-i18n="personal.guestbook.alias">Takma ad</span>
+    </label>
+    <input id="guest-alias" name="alias" type="text" maxlength="30" required>
+    <label for="guest-message"><span data-i18n="personal.guestbook.message">Mesaj</span>
+    </label>
+    <textarea id="guest-message" name="message" maxlength="240" rows="3" required>
+    </textarea>
+    <div class="desk-actions">
+    <button type="submit" class="desk-action" data-i18n="personal.guestbook.post">Deftere yaz</button>
+    <button type="button" class="desk-action" id="guest-clear" hidden data-i18n="personal.guestbook.clear">Kayıtları temizle</button>
+    </div>
+    <p id="guest-status" role="status">
+    </p>
+    </form>
+    <div id="guest-entries" class="guest-entries">
+    </div>
+    </div>
+    </section>
+    <section id="personal-badges" class="aero-panel personal-panel " aria-labelledby="personal-badges-heading">
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 data-i18n="personal.badges.title" id="personal-badges-heading" class="panel-title">Web Rozetleri</h2>
+    </div>
+    <div class="panel-body">
+ <div class="retro-badges"><span class="retro-badge badge-1998">HAZEYN.NET<br><small>WEB 1.0</small></span><span class="retro-badge badge-2007">Hazeyn.net<br><small>AERO</small></span><span class="retro-badge badge-2014">hazeyn.net<br><small>DIGITAL</small></span></div>
+ <p data-i18n="personal.badges.note" class="personal-note">88×31 piksel rozetini oluştur; PNG olarak kendi cihazına kaydet.</p>
+ <form id="badge-form" class="personal-form js-only">
+    <label for="badge-label"><span data-i18n="personal.badges.label">Rozet metni</span>
+    </label>
+    <input id="badge-label" type="text" maxlength="12" value="HAZEYN.NET" required>
+    <label for="badge-era"><span data-i18n="personal.badges.palette">Renk paleti</span>
+    </label>
+    <select id="badge-era"><option value="1998">1998</option><option value="2007" selected>2007</option><option value="2014">2014</option>
+    </select>
+    <div class="badge-preview-wrap">
+    <canvas id="badge-canvas" width="88" height="31" role="img" aria-label="Rozet önizlemesi" data-i18n-aria-label="personal.badges.preview">
+    </canvas>
+    </div>
+    <button class="desk-action" type="submit" data-i18n="personal.badges.download">PNG olarak kaydet</button>
+    </form>
+<div class="diary-link-share" id="diary-link-badge">
+  <h3 data-i18n="diary.link.badge">Hazeyn.net Rozeti</h3>
+  <div class="diary-link-share-row"><img src="assets/branding/hazeyn-diary-badge.png" width="88" height="31" alt="Hazeyn.net"> <p data-i18n="diary.link.intro">İnternette kendi sayfan varsa bu rozeti kullanarak portalıma bağlantı verebilirsin.</p></div>
+  <a class="desk-action" href="assets/branding/hazeyn-diary-badge.png" download="hazeyn-diary-badge.png" data-i18n="diary.link.download">88×31 rozeti kaydet</a>
+  <div class="diary-embed js-only"><label for="diary-embed-code" data-i18n="diary.link.code">Bağlantı HTML kodu</label><textarea id="diary-embed-code" rows="3" readonly spellcheck="false"></textarea>
+    <p id="diary-embed-note" class="diary-muted"></p><button class="desk-action" id="diary-copy-code" type="button" data-i18n="diary.link.copy">Kodu kopyala</button><p id="diary-copy-status" role="status"></p>
+  </div>
+</div>
+    </div>
+    </section>
+    <section id="personal-journal" class="aero-panel personal-panel " aria-labelledby="personal-journal-heading">
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 id="personal-journal-heading" class="panel-title"><span lang="ja" class="diary-jp-extra">更新履歴</span> <span data-i18n="personal.journal.title">Geliştirme Günlüğü</span></h2>
+    </div>
+    <div class="panel-body">
+    <ol class="journal-list">
+    <li><strong data-i18n="personal.journal.one">Temel portal</strong>
+    <p data-i18n="personal.journal.one.desc">Yedi bağımsız sayfa, özgün logo ve Frutiger Aero görsel kimliği.</p>
+    </li>
+    <li><strong data-i18n="personal.journal.two">Web Zaman Makinesi</strong>
+    <p data-i18n="personal.journal.two.desc">Üç dönem, üç dil ve keşif sistemi.</p>
+    </li>
+    <li><strong data-i18n="personal.journal.three">Ses ve optimizasyon</strong>
+    <p data-i18n="personal.journal.three.desc">Özgün ambient müzikler, WebP görseller ve kesintisiz portal gezinmesi.</p>
+    </li>
+    <li><strong data-i18n="personal.journal.four">Personal Web</strong>
+    <p data-i18n="personal.journal.four.desc">Masaüstü araçları, kişisel arşiv, rozetler ve yeni keşifler.</p>
+    </li>
+    <li><strong data-i18n="diary.journal.f11">Hazeyn Portal Tools</strong><p data-i18n="diary.journal.f11.desc">Yerel arama, ekran koruyucuları, dijital pasaport ve sosyal bağlantılar.</p></li>
+    <li><strong data-i18n="diary.journal.f12">Dijital Günlük</strong><p data-i18n="diary.journal.f12.desc">Japon blog estetiği, yazı arşivi, mevsim efektleri ve kişisel bağlantılar.</p></li>
+    </ol>
+    </div>
+    </section>
+    <section id="bonus-log" class="aero-panel personal-panel js-only" aria-labelledby="bonus-log-heading">
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 data-i18n="personal.bonus.title" id="bonus-log-heading" class="panel-title">Bonus Keşifler</h2>
+    </div>
+    <div class="panel-body">
+    <div class="bonus-summary"><strong data-bonus-count>0 / 5</strong>
+    <p data-i18n="personal.bonus.intro">Beş ek keşfi tamamlayarak Webmaster’s Room’u aç.</p>
+    </div>
+    <div class="bonus-grid">
+    <article class="bonus-card" data-bonus-card="tosbik">
+    <h3 data-i18n="personal.bonus.tosbik">Tosbik</h3>
+    <p data-i18n="personal.bonus.tosbik.hint">Ana sayfanın köşesinde küçük bir kabuk saklanıyor.</p><span class="status-badge status-archived" data-bonus-state><span data-i18n="personal.bonus.locked">Gizli</span></span>
+    </article>
+    <article class="bonus-card" data-bonus-card="cd">
+    <h3 data-i18n="personal.bonus.cd">Kagumi’nin Gizli CD’si</h3>
+    <p data-i18n="personal.bonus.cd.hint">Atölyedeki aksesuarları incele.</p><span class="status-badge status-archived" data-bonus-state><span data-i18n="personal.bonus.locked">Gizli</span></span>
+    </article>
+    <article class="bonus-card" data-bonus-card="system">
+    <h3 data-i18n="personal.bonus.system">Sistem Bilgisi</h3>
+    <p data-i18n="personal.bonus.system.hint">Logo bazen bir bağlantıdan fazlasıdır.</p><span class="status-badge status-archived" data-bonus-state><span data-i18n="personal.bonus.locked">Gizli</span></span>
+    </article>
+    <article class="bonus-card" data-bonus-card="recovery">
+    <h3 data-i18n="personal.bonus.recovery">Kagura Recovery Disk</h3>
+    <p data-i18n="personal.bonus.recovery.hint">Kagu Rescue Kit hakkında daha fazla bilgi edin.</p><span class="status-badge status-archived" data-bonus-state><span data-i18n="personal.bonus.locked">Gizli</span></span>
+    </article>
+    <article class="bonus-card" data-bonus-card="konami">
+    <h3 data-i18n="personal.bonus.konami">Retro Code</h3>
+    <p data-i18n="personal.bonus.konami.hint">Eski oyunların efsanevi yön kombinasyonunu hatırla.</p><span class="status-badge status-archived" data-bonus-state><span data-i18n="personal.bonus.locked">Gizli</span></span>
+    </article>
+    </div>
+    <div class="code-pad"><span><span data-i18n="personal.bonus.codepad">Retro Kod Tuşları</span></span>
+    <div class="desk-actions">
+    <button type="button" class="desk-action code-key" data-code-key="ArrowUp" aria-label="Yukarı" data-i18n-aria-label="personal.code.up">↑</button>
+    <button type="button" class="desk-action code-key" data-code-key="ArrowDown" aria-label="Aşağı" data-i18n-aria-label="personal.code.down">↓</button>
+    <button type="button" class="desk-action code-key" data-code-key="ArrowLeft" aria-label="Sol" data-i18n-aria-label="personal.code.left">←</button>
+    <button type="button" class="desk-action code-key" data-code-key="ArrowRight" aria-label="Sağ" data-i18n-aria-label="personal.code.right">→</button>
+    <button type="button" class="desk-action code-key" data-code-key="b" aria-label="B" data-i18n-aria-label="personal.code.b">B</button>
+    <button type="button" class="desk-action code-key" data-code-key="a" aria-label="A" data-i18n-aria-label="personal.code.a">A</button>
+    </div>
+    </div>
+    </div>
+    </section>
+    <section id="webmaster-room" class="aero-panel personal-panel js-only" aria-labelledby="webmaster-room-heading" hidden>
+    <div class="panel-header"><span class="sprite-icon sprite-crt panel-sprite" aria-hidden="true"></span>
+    <h2 data-i18n="personal.room.title" id="webmaster-room-heading" class="panel-title">Webmaster’s Room</h2>
+    </div>
+    <div class="panel-body">
+    <div class="webmaster-card">
+    <div class="webmaster-emblem" aria-hidden="true">H</div>
+    <div>
+    <h3 data-i18n="personal.room.welcome">Portalın arka odasına hoş geldin!</h3>
+    <p data-i18n="personal.room.text">Hazeyn.net, kişisel web kültürünü, yazılım merakımı ve retro teknolojiyi bir arada yaşatmak için tasarlandı. Bu oda tüm gizli keşifleri tamamlayan ziyaretçilere ayrıldı.</p>
+    </div>
+    </div>
+    <a class="desk-action" href="cafe.html#personal-journal" data-i18n="personal.journal.title">Geliştirme Günlüğü</a>
+    </div>
+    </section>
+    </main>
+
+    <!-- Alt Bilgi / Footer -->
+    <footer class="site-footer">
+      <p class="footer-text">© 2026 Hazeyn.net</p>
+    </footer>
+  </div>
+
+    <aside id="hazeyn-control-center" class="desk-bar js-only" aria-label="Hazeyn Kontrol Merkezi" data-i18n-aria-label="personal.dockAria">
+      <div class="desk-launcher-wrap">
+        <button type="button" id="desk-launcher" class="desk-launcher" aria-controls="desk-launch-menu" aria-expanded="false" aria-label="Araçlar menüsünü aç veya kapat" data-i18n-aria-label="personal.launcher">
+          <span class="desk-monogram" aria-hidden="true">H</span><span class="desk-launcher-name" data-i18n="personal.tools">Araçlar</span>
+        </button>
+        <nav id="desk-launch-menu" class="desk-launch-menu" aria-label="Araçlar ve özel bölümler" data-i18n-aria-label="personal.launcherNav" hidden>
+          <div class="desk-menu-title" data-i18n="personal.launcherNav">Araçlar ve özel bölümler</div>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="search"><span data-i18n="portal.search.title">Hazeyn Search</span><kbd>Ctrl / ⌘ K</kbd></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="saver"><span data-i18n="portal.saver.title">Ekran Koruyucusu</span></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="passport"><span data-i18n="portal.pass.title">Dijital Ziyaretçi Pasaportu</span></button>
+          <a href="cafe.html#tech-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="diary.title">Dijital Günlük</span></a>
+          <a href="index.html#desktop-widgets"><span aria-hidden="true" class="desk-glyph">◷</span><span data-i18n="personal.widget.title">Masaüstü Araçları</span></a>
+          <a href="cafe.html#personal-gallery"><span aria-hidden="true" class="desk-glyph">▧</span><span data-i18n="personal.gallery.title">Web Estetikleri Galerisi</span></a>
+          <a href="cafe.html#personal-guestbook"><span aria-hidden="true" class="desk-glyph">✎</span><span data-i18n="personal.guestbook.title">Ziyaretçi Defteri</span></a>
+          <a href="cafe.html#personal-badges"><span aria-hidden="true" class="desk-glyph">▰</span><span data-i18n="personal.badges.title">Web Rozetleri</span></a>
+          <a href="cafe.html#personal-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="personal.journal.title">Geliştirme Günlüğü</span></a>
+          <a href="cafe.html#bonus-log"><span aria-hidden="true" class="desk-glyph">✦</span><span data-i18n="personal.bonus.title">Bonus Keşifler</span></a>
+          <button type="button" class="desk-action" data-open-system hidden data-i18n="personal.system.title">Sistem Bilgisi</button>
+        </nav>
+      </div>
+      <div class="desk-context">
+        <span class="desk-page-name" data-desk-page>Internet Café</span>
+      </div>
+      <div class="desk-tray">
+        <select id="desk-era-select" class="desk-era-select" aria-label="Dönem teması" data-i18n-aria-label="common.eraGroupAria">
+          <option value="1998">1998</option>
+          <option value="2007" selected>2007</option>
+          <option value="2014">2014</option>
+        </select>
+        <button type="button" class="desk-action desk-up" data-desk-top aria-label="Sayfanın başına dön" data-i18n-aria-label="personal.top" data-i18n-title="personal.top"><span aria-hidden="true">↑</span></button>
+        <time class="desk-time" data-local-time>--:--</time>
+      </div>
+    </aside>
+    <dialog id="desk-system-dialog" class="desk-dialog" aria-labelledby="desk-system-title">
+      <div class="desk-dialog-title"><h2 id="desk-system-title" data-i18n="personal.system.title">Sistem Bilgisi</h2><button type="button" class="desk-action" data-system-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <div class="desk-system-brand"><strong>H</strong><div><b>Hazeyn.net</b><p>Personal Internet Portal</p></div></div>
+        <dl class="desk-system-grid">
+          <div><dt><span data-i18n="personal.system.pages">Bağımsız HTML sayfası</span></dt><dd>7</dd></div>
+          <div><dt><span data-i18n="personal.system.themes">Dönem teması</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.languages">Desteklenen dil</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.audio">Özgün ses kaydı</span></dt><dd>4</dd></div>
+          <div><dt><span data-i18n="personal.system.stack">Teknolojiler</span></dt><dd>HTML5 · CSS3 · JS</dd></div>
+          <div><dt><span data-i18n="personal.system.active">Etkin dönem</span></dt><dd data-current-era>2007</dd></div>
+        </dl>
+        <p><span data-i18n="personal.system.note">Tamamen statik, özgün ve çevrimdışı çalışabilen kişisel portal.</span></p>
+      </div>
+    </dialog>
+    <dialog id="portal-search-dialog" class="desk-dialog portal-tool-dialog" aria-labelledby="portal-search-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.search.title" id="portal-search-title">Hazeyn Search</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <label for="portal-search-input"><span data-i18n="portal.search.label">Sitede ara</span></label>
+        <input id="portal-search-input" type="search" maxlength="100" autocomplete="off" placeholder="Proje, cihaz veya konu ara…" data-i18n-placeholder="portal.search.placeholder">
+        <p class="portal-help" data-i18n="portal.search.help">Yerel arama · İnternete sorgu gönderilmez.</p>
+        <p id="portal-search-status" role="status"></p>
+        <ul id="portal-search-results" class="portal-search-results"></ul>
+      </div>
+    </dialog>
+    <dialog id="portal-passport-dialog" class="desk-dialog portal-tool-dialog passport-dialog" aria-labelledby="portal-pass-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.pass.title" id="portal-pass-title">Dijital Ziyaretçi Pasaportu</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <p class="portal-help" data-i18n="portal.pass.note">Dönemleri ziyaret ettikçe damgalar açılır. Ana ve bonus keşiflerin aynı kayıttan okunur.</p>
+        <label for="passport-nickname"><span data-i18n="portal.pass.name">Takma ad (isteğe bağlı)</span></label>
+        <input id="passport-nickname" type="text" maxlength="24" autocomplete="off">
+        <div class="passport-stamps" role="group" aria-label="1998, 2007, 2014">
+          <div class="passport-stamp" data-pass-era="1998"><strong>1998</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2007"><strong>2007</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2014"><strong>2014</strong><span data-pass-state></span></div>
+        </div>
+        <div class="passport-counts"><p><span data-i18n="personal.widget.discoveries">Ana keşifler</span>: <b id="passport-main-count">0 / 3</b></p><p><span data-i18n="personal.widget.bonus">Bonus keşifler</span>: <b id="passport-bonus-count">0 / 5</b></p></div>
+        <canvas id="passport-preview" width="720" height="440" role="img" aria-label="Pasaport önizlemesi" data-i18n-aria-label="portal.pass.preview"></canvas>
+        <p id="passport-status" role="status"></p>
+        <button type="button" class="desk-action" id="passport-save" data-i18n="portal.pass.download">Pasaportu PNG olarak kaydet</button>
+      </div>
+    </dialog>
+    <dialog id="portal-saver-dialog" class="portal-saver-dialog" aria-labelledby="portal-saver-title">
+      <canvas id="portal-saver-canvas" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="portal-saver-controls">
+        <div><h2 id="portal-saver-title" data-i18n="portal.saver.title">Ekran Koruyucusu</h2><p id="portal-saver-name"></p><p class="saver-note" data-i18n="portal.saver.note">Etkin dönemin özgün görseli. Hareket kapalıysa sabit bir kare gösterilir.</p></div>
+        <div class="desk-actions"><button type="button" class="desk-action" id="portal-saver-fullscreen" hidden data-i18n="portal.saver.fullscreen">Tam ekran</button><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      </div>
+    </dialog>
+    <div id="bonus-toast" class="discovery-toast" role="status" aria-live="polite" hidden></div>
+    <div id="konami-visual" class="konami-visual" aria-hidden="true" hidden><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>
+
+</body>
+</html>

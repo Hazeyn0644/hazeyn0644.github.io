@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="2007" data-page="projects">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Center — Hazeyn.net</title>
+  <meta name="description" content="Hamza Baybars Boyraz'ın aktif projeleri ve proje arşivi: KaguraLinux, Kagurnel, KaguLink, KaguraDroid ve Retro PC Repair Simulator.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/audio.css">
+  <link rel="stylesheet" href="css/easter-eggs.css">
+  <link rel="stylesheet" href="css/workshop.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/personal.css">
+  <link rel="stylesheet" href="css/portal-tools.css">
+  <link rel="stylesheet" href="css/diary.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/themes.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/easter-eggs.js" defer></script>
+  <script src="js/workshop.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/personal.js" defer></script>
+  <script src="js/portal-tools.js" defer></script>
+  <script src="js/diary.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">İçeriğe atla</a>
+
+  <div class="portal-shell">
+    <!-- Üst Başlık / Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html" aria-label="Hazeyn.net Ana Sayfa" data-i18n-aria-label="common.brandAria">
+          <img
+            class="brand-wordmark"
+            src="assets/branding/hazeyn-wordmark-v1.webp"
+            alt="Hazeyn.net"
+            width="2172"
+            height="724"
+          >
+          <span class="brand-wordmark-text" aria-hidden="true">Hazeyn<span class="brand-tld">.net</span></span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle">Personal Internet Portal</span>
+      </div>
+
+      <div class="header-controls">
+        <nav class="lang-switch" aria-label="Dil seçimi" data-i18n-aria-label="common.langNavAria">
+          <button
+            type="button"
+            class="lang-item lang-btn is-active"
+            lang="tr"
+            data-lang-select="tr"
+            aria-pressed="true"
+          >TR</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="en"
+            data-lang-select="en"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >EN</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="ja"
+            data-lang-select="ja"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >日本語</button>
+        </nav>
+
+        <span class="header-divider control-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="motion-btn"
+          aria-pressed="true"
+          title="Animasyonları kapat"
+        >
+          <svg class="icon-svg icon-motion" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3l2.1 5.6L20 10.7l-5.9 2.1L12 18.4l-2.1-5.6L4 10.7l5.9-2.1L12 3z" fill="currentColor"/>
+          </svg>
+          <span class="motion-btn-label" data-i18n="common.motionOn">Animasyon: Açık</span>
+        </button>
+
+        <button
+          type="button"
+          class="sound-btn"
+          aria-controls="sound-panel"
+          aria-expanded="false"
+          disabled
+          aria-label="Ses sistemi (yakında)"
+          data-i18n-aria-label="common.soundAria"
+          title="Ses sistemi sonraki aşamada eklenecek"
+          data-i18n-title="common.soundTitle"
+        >
+          <svg class="icon-svg icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          data-i18n-aria-label="common.menuAria"
+        >
+          <svg class="icon-svg icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-toggle-label" data-i18n="common.menuLabel">Menü</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hazeyn Sound System Paneli (F6.2a) -->
+    <section id="sound-panel" class="sound-panel" aria-labelledby="sound-panel-title" hidden>
+      <div class="sound-panel-header">
+        <div class="sound-panel-title-group">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="sound-panel-title" class="sound-panel-title" data-i18n="sound.panelTitle">Hazeyn Sound System</h2>
+        </div>
+        <button
+          type="button"
+          id="sound-close-btn"
+          class="sound-close-btn"
+          aria-label="Ses panelini kapat"
+          data-i18n-aria-label="sound.closeAria"
+        >×</button>
+      </div>
+
+      <div class="sound-panel-body">
+        <p id="sound-status" class="sound-status-banner" role="status">Müzik ve efektler isteğe bağlıdır. Tercihleriniz bu tarayıcıda saklanır.</p>
+
+        <div class="sound-grid">
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.musicLabel">Ortam Müziği</span>
+              <span id="sound-music-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p id="sound-track-name" class="sound-card-meta">Digital Paradise</p>
+            <p id="sound-track-era" class="sound-card-sub">2007 • MP3</p>
+            <button type="button" id="sound-music-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.sfxLabel">Arayüz Efektleri</span>
+              <span id="sound-sfx-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p class="sound-card-meta" data-i18n="sound.sfxDesc">Glass Click</p>
+            <p class="sound-card-sub" data-i18n="sound.format">MP3</p>
+            <button type="button" id="sound-sfx-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <label for="sound-volume-slider" class="sound-card-label" data-i18n="sound.volumeLabel">Ses Seviyesi</label>
+              <span id="sound-volume-value" class="sound-volume-value">50%</span>
+            </div>
+            <div class="sound-volume-row">
+              <input
+                id="sound-volume-slider"
+                class="sound-volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Ses seviyesi"
+                data-i18n-aria-label="sound.volumeAria"
+              >
+            </div>
+            <button type="button" id="sound-mute-btn" class="sound-mute-btn" aria-pressed="false" data-i18n="sound.mute">Sessize Al</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ana Navigasyon Çubuğu -->
+    <nav id="primary-nav" class="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="common.navAria">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-i18n="common.nav.home">Ana Sayfa</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html" data-i18n="common.nav.about">Hakkımda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link is-active" href="projects.html" aria-current="page" data-i18n="common.nav.projects">Projeler</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="museum.html" data-i18n="common.nav.museum">Retro Müze</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="cafe.html" data-i18n="common.nav.cafe">Internet Café</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html" data-i18n="common.nav.contact">İletişim</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <main id="main-content" class="subpage-main">
+      <!-- Alt Sayfa Başlık Alanı -->
+      <section class="subpage-hero" aria-labelledby="projects-page-title">
+        <div class="subpage-hero-inner">
+          <div class="subpage-hero-copy">
+            <h1 id="projects-page-title" class="subpage-title">Project Center</h1>
+            <p class="subpage-subtitle" data-i18n="projects.subtitle">Güncel çalışmalarım ve geçmiş deneyimlerimi dürüstçe sergilediğim proje kataloğu. Her projede yalnızca doğrulanmış durum bilgileri ve onaylı bağlantılar yer alır.</p>
+            <ul class="status-legend" aria-label="Proje durum göstergeleri" data-i18n-aria-label="projects.legendAria">
+              <li><span class="status-badge status-active" data-i18n="status.active">Aktif</span> <span data-i18n="projects.legend.active">Sürdürülen proje</span></li>
+              <li><span class="status-badge status-wip" data-i18n="status.postponed">Ertelendi</span> <span data-i18n="projects.legend.postponed">Beklemeye alındı</span></li>
+              <li><span class="status-badge status-rnd" data-i18n="status.uncertain">Güncel durumu belirsiz</span> <span data-i18n="projects.legend.uncertain">İnceleme bekliyor</span></li>
+              <li><span class="status-badge status-archived" data-i18n="status.lost">Kaynak dosyaları kayıp</span> <span data-i18n="projects.legend.lost">Arşiv deneyimi</span></li>
+              <li><span class="status-badge status-cancelled" data-i18n="status.cancelled">İptal edildi</span> <span data-i18n="projects.legend.cancelled">Sonlandırıldı</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+ <section id="project-view-controls" class="aero-panel personal-panel js-only" aria-labelledby="project-view-heading">
+    <div class="panel-header">
+    <h2 data-i18n="personal.explorer.title" id="project-view-heading" class="panel-title">Hazeyn File Explorer</h2>
+    </div>
+    <div class="panel-body">
+    <div class="desk-actions" role="group" aria-label="Proje görünümü" data-i18n-aria-label="personal.explorer.view">
+    <button type="button" class="desk-action" data-project-view="cards" aria-pressed="true" data-i18n="personal.explorer.cards">Kart görünümü</button>
+    <button type="button" class="desk-action" data-project-view="folders" aria-pressed="false" data-i18n="personal.explorer.folders">Klasör görünümü</button>
+    </div>
+    </div>
+    </section>
+ <section id="project-explorer" class="aero-panel personal-panel project-explorer" aria-labelledby="explorer-heading" hidden>
+    <div class="panel-header"><span class="folder-glyph" aria-hidden="true"></span>
+    <h2 data-i18n="personal.explorer.archive" id="explorer-heading" class="panel-title">Proje Klasörleri</h2>
+    </div>
+    <div class="panel-body">
+    <div class="explorer-path" aria-hidden="true">HAZEYN:\PROJECTS\<strong id="explorer-path-name">KaguraLinux</strong>
+    </div>
+    <div class="explorer-grid">
+    <div class="folder-list" aria-label="Proje klasörleri" data-i18n-aria-label="personal.explorer.list">
+      <button type="button" class="folder-item" data-folder-index="0" aria-pressed="true"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>KaguraLinux</b><span data-i18n="status.active">Aktif</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="1" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>Hazeyn.net</b><span data-i18n="status.active">Aktif</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="2" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b data-i18n="portal.projects.hafiza.title">HAFIZA: Bilginin Kalıcılık Yolculuğu</b><span data-i18n="portal.projects.course">Ders çalışması</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="3" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>Kagurnel</b><span data-i18n="status.lost">Kaynak dosyaları kayıp</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="4" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>KaguLink</b><span data-i18n="status.postponed">Ertelendi</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="5" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>KaguraDroid</b><span data-i18n="status.uncertain">Güncel durumu belirsiz</span></span></button>
+      <button type="button" class="folder-item" data-folder-index="6" aria-pressed="false"><span class="folder-glyph" aria-hidden="true"></span><span class="folder-copy"><b>Retro PC Repair Simulator</b><span data-i18n="status.cancelled">İptal edildi</span></span></button>
+    </div>
+    <div id="explorer-preview" class="explorer-preview" aria-live="polite">
+    </div>
+    </div>
+    </div>
+    </section>
+
+      <!-- Bölüm 1: Aktif Projeler -->
+      <section class="aero-panel project-original-panel" aria-labelledby="active-projects-heading">
+        <div class="panel-header panel-header-green">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2.5L4.5 6.8v7.6L12 18.7l7.5-4.3V6.8L12 2.5z" fill="#8bcb49" stroke="#4f8e21" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M12 2.5L4.5 6.8 12 11l7.5-4.2L12 2.5z" fill="#bce887"/>
+            <path d="M12 11v7.7l7.5-4.3V6.8L12 11z" fill="#5e9f24"/>
+            <path d="M4.5 6.8v7.6L12 18.7V11L4.5 6.8z" fill="#77b837"/>
+          </svg>
+          <h2 id="active-projects-heading" class="panel-title" data-i18n="projects.active.heading">Aktif Projeler</h2>
+        </div>
+
+        <div class="panel-body">
+          <article id="project-kaguralinux" class="project-detail-card project-detail-featured">
+            <div class="project-detail-header">
+              <div class="sprite-icon sprite-terminal project-detail-sprite" role="img" aria-label="KaguraLinux terminal ikonu"></div>
+              <div class="project-detail-title-group">
+                <div class="card-heading-row">
+                  <h3 class="project-detail-title">KaguraLinux</h3>
+                  <span class="status-badge status-active" data-i18n="status.active">Aktif</span>
+                </div>
+                <p class="project-detail-summary" data-i18n="projects.kaguralinux.summary">Klasik masaüstü ergonomisini modern Debian altyapısıyla buluşturan açık kaynak Linux dağıtımı.</p>
+              </div>
+            </div>
+
+            <div class="project-meta-grid">
+              <div class="project-meta-block">
+                <h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4>
+                <p class="project-meta-text" data-i18n="projects.kaguralinux.goal">Günlük kullanım için sade, hafif, anlaşılır ve özgür bir Linux masaüstü deneyimi sunmak; klasik kullanım alışkanlıklarını güncel paketlerle sürdürmek.</p>
+              </div>
+              <div class="project-meta-block">
+                <h4 class="project-meta-label" data-i18n="projects.label.techUsed">Kullanılan Teknolojiler</h4>
+                <ul class="skill-tags">
+                  <li class="skill-tag">Debian</li>
+                  <li class="skill-tag">Linux</li>
+                  <li class="skill-tag" data-i18n="projects.tag.ossTools">Açık Kaynak Araçlar</li>
+                  <li class="skill-tag">GitHub</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="project-links-row">
+              <a class="btn-aero-primary btn-aero-compact" href="https://kaguralinux.com.tr/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.btn.site">Resmi Site</span>
+                <span class="btn-arrow" aria-hidden="true">›</span>
+              </a>
+              <a class="btn-aero-secondary" href="https://github.com/Hazeyn0644/KaguraLinux" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.btn.repo">GitHub Deposu</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </article>
+          <article id="project-hazeyn" class="project-detail-card project-detail-featured">
+            <div class="project-detail-header">
+              <div class="sprite-icon sprite-crt project-detail-sprite" aria-hidden="true"></div>
+              <div class="project-detail-title-group">
+                <div class="card-heading-row"><h3 class="project-detail-title">Hazeyn.net</h3><span class="status-badge status-active" data-i18n="status.active">Aktif</span></div>
+                <p class="project-detail-summary" data-i18n="portal.projects.hazeyn.summary">BTO125 dersi için geliştirdiğim üç temalı, üç dilli ve etkileşimli kişisel internet portalı.</p>
+              </div>
+            </div>
+            <div class="project-meta-grid">
+              <div class="project-meta-block"><h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4><p class="project-meta-text" data-i18n="portal.projects.hazeyn.goal">Web standartlarıyla kişisel teknoloji yolculuğumu anlatmak; tema, dil, ses, keşif, arama ve erişilebilirlik sistemlerini bağımsız HTML, CSS ve JavaScript dosyalarında birleştirmek.</p></div>
+              <div class="project-meta-block"><h4 class="project-meta-label" data-i18n="projects.label.techUsed">Kullanılan Teknolojiler</h4><ul class="skill-tags"><li class="skill-tag">HTML5</li><li class="skill-tag">CSS3</li><li class="skill-tag">JavaScript</li><li class="skill-tag">Canvas</li><li class="skill-tag">HTML Audio</li></ul></div>
+            </div>
+            <div class="project-links-row"><a class="btn-aero-secondary" href="index.html"><span data-i18n="portal.projects.hazeyn.open">Portalın ana sayfası</span> <span aria-hidden="true">›</span></a></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="academic-projects" class="aero-panel personal-panel project-original-panel" aria-labelledby="academic-projects-heading">
+        <div class="panel-header"><span class="sprite-icon sprite-cpu panel-sprite" aria-hidden="true"></span><h2 class="panel-title" data-i18n="portal.projects.academic" id="academic-projects-heading">Ders Çalışmaları</h2></div>
+        <div class="panel-body">
+          <article id="project-hafiza" class="project-detail-card project-detail-featured">
+            <div class="project-detail-header">
+              <div class="sprite-icon sprite-cpu project-detail-sprite" aria-hidden="true"></div>
+              <div class="project-detail-title-group">
+                <div class="card-heading-row"><h3 class="project-detail-title" data-i18n="portal.projects.hafiza.title">HAFIZA: Bilginin Kalıcılık Yolculuğu</h3><span class="status-badge status-rnd" data-i18n="portal.projects.course">Ders çalışması</span></div>
+                <p class="project-detail-summary" data-i18n="portal.projects.hafiza.summary">Bilgisayar Donanımları dersinde depolama donanımları üzerine hazırladığım sunum ve HTML tabanlı sunum sitesi.</p>
+              </div>
+            </div>
+            <div class="project-meta-grid">
+              <div class="project-meta-block"><h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4><p class="project-meta-text" data-i18n="portal.projects.hafiza.goal">Bilginin fiziksel ortamlarda nasıl saklandığını; depolama teknolojilerinin gelişimini anlaşılır ve görsel bir sunumla aktarmak.</p></div>
+              <div class="project-meta-block"><h4 class="project-meta-label" data-i18n="projects.label.techUsed">Kullanılan Teknolojiler</h4><ul class="skill-tags"><li class="skill-tag">HTML</li><li class="skill-tag">Tailwind CSS</li><li class="skill-tag">Presentation</li></ul></div>
+            </div>
+            <p class="project-archive-note" data-i18n="portal.projects.hafiza.note">Sunum dosyası bu portfolyo paketine dahil değildir.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bölüm 2: Proje Arşivi -->
+      <section class="aero-panel project-original-panel" aria-labelledby="archive-projects-heading">
+        <div class="panel-header">
+          <svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="4.5" width="17" height="4.5" rx="1.2" fill="#61c5ef" stroke="#1769AA" stroke-width="1.4"/>
+            <path d="M5 9h14v10a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V9z" fill="#e1f0fc" stroke="#1769AA" stroke-width="1.4"/>
+            <path d="M9.5 13h5" stroke="#1769AA" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <h2 id="archive-projects-heading" class="panel-title" data-i18n="projects.archive.heading">Proje Arşivi</h2>
+        </div>
+
+        <div class="panel-body">
+          <p class="archive-intro" data-i18n="projects.archive.intro">Aşağıdaki çalışmalar geçmişte başlattığım veya araştırdığım projelerdir. Öğrenme ve deneme sürecimin parçası oldukları için kaldırılmadan, güncel durumlarıyla birlikte dürüstçe arşivlenmiştir.</p>
+
+          <div class="project-center-grid">
+            <!-- Kagurnel -->
+            <article id="project-kagurnel" class="project-detail-card">
+              <div class="project-detail-header">
+                <div class="sprite-icon sprite-cpu project-detail-sprite" role="img" aria-label="Kagurnel işlemci ikonu"></div>
+                <div class="project-detail-title-group">
+                  <div class="card-heading-row">
+                    <h3 class="project-detail-title">Kagurnel</h3>
+                    <span class="status-badge status-archived" data-i18n="status.lost">Kaynak dosyaları kayıp</span>
+                  </div>
+                  <p class="project-detail-summary" data-i18n="projects.kagurnel.summary">Sistem programlamayı öğrenmek amacıyla geliştirilen 32-bit x86 hobi işletim sistemi çekirdeği.</p>
+                </div>
+              </div>
+
+              <div class="project-meta-grid">
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4>
+                  <p class="project-meta-text" data-i18n="projects.kagurnel.goal">Bilgisayarın açılış sürecini, temel bellek yapısını ve donanım–yazılım etkileşimini uygulamalı olarak incelemek.</p>
+                </div>
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.techRelated">İlgili Teknolojiler</h4>
+                  <ul class="skill-tags">
+                    <li class="skill-tag">32-bit x86</li>
+                    <li class="skill-tag" data-i18n="projects.tag.sysProg">Sistem Programlama</li>
+                    <li class="skill-tag" data-i18n="projects.tag.kernelArch">Çekirdek Mimarisi</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="project-links-row">
+                <span class="source-pending" data-i18n="projects.kagurnel.note">Arşiv notu: Kaynak dosyaları kayıptır; doğrulanmış depo bağlantısı bulunmuyor.</span>
+              </div>
+            </article>
+
+            <!-- KaguLink -->
+            <article id="project-kagulink" class="project-detail-card">
+              <div class="project-detail-header">
+                <div class="sprite-icon sprite-sync project-detail-sprite" role="img" aria-label="KaguLink cihaz bağlantısı ikonu"></div>
+                <div class="project-detail-title-group">
+                  <div class="card-heading-row">
+                    <h3 class="project-detail-title">KaguLink</h3>
+                    <span class="status-badge status-wip" data-i18n="status.postponed">Ertelendi</span>
+                  </div>
+                  <p class="project-detail-summary" data-i18n="projects.kagulink.summary">macOS ve Android arasında cihaz iletişimi için tasarlanan açık kaynak köprü projesi.</p>
+                </div>
+              </div>
+
+              <div class="project-meta-grid">
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4>
+                  <p class="project-meta-text" data-i18n="projects.kagulink.goal">Farklı işletim sistemleri kullanan masaüstü ve mobil cihazların tek bir açık kaynak yapı üzerinden iletişim kurabilmesi için mimari tasarlamak.</p>
+                </div>
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.techPlanned">Planlanan Teknolojiler</h4>
+                  <ul class="skill-tags">
+                    <li class="skill-tag">macOS</li>
+                    <li class="skill-tag">Android</li>
+                    <li class="skill-tag" data-i18n="projects.tag.lan">Yerel Ağ İletişimi</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="project-links-row">
+                <span class="source-pending" data-i18n="projects.kagulink.note">Arşiv notu: Proje ertelenmiş durumdadır; doğrulanmış depo bağlantısı bulunmuyor.</span>
+              </div>
+            </article>
+
+            <!-- KaguraDroid -->
+            <article id="project-kaguradroid" class="project-detail-card">
+              <div class="project-detail-header">
+                <div class="project-icon-box" aria-hidden="true">
+                  <svg class="project-custom-svg" viewBox="0 0 64 64" focusable="false">
+                    <rect x="17" y="5" width="30" height="54" rx="7" fill="#f3f8fc" stroke="#1769AA" stroke-width="2.4"/>
+                    <rect x="21" y="12" width="22" height="36" rx="2" fill="#2c92d8"/>
+                    <path d="M21 12h22L28 48h-7V12z" fill="#8ad8fa" opacity="0.55"/>
+                    <circle cx="32" cy="30" r="6" fill="#8bcb49" stroke="#ffffff" stroke-width="1.6"/>
+                    <rect x="27" y="51.5" width="10" height="3.2" rx="1.6" fill="#c3cfd9"/>
+                    <rect x="28" y="8" width="8" height="1.6" rx="0.8" fill="#8fa8bc"/>
+                  </svg>
+                </div>
+                <div class="project-detail-title-group">
+                  <div class="card-heading-row">
+                    <h3 class="project-detail-title">KaguraDroid</h3>
+                    <span class="status-badge status-rnd" data-i18n="status.uncertain">Güncel durumu belirsiz</span>
+                  </div>
+                  <p class="project-detail-summary" data-i18n="projects.kaguradroid.summary">Samsung Galaxy S3 (GT-I9300) için retro Android deneyimi ve ROM araştırması.</p>
+                </div>
+              </div>
+
+              <div class="project-meta-grid">
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4>
+                  <p class="project-meta-text" data-i18n="projects.kaguradroid.goal">Dönemine damga vurmuş bir Android cihaz üzerinde klasik mobil arayüz hissini korumak ve özel ROM yapılarını incelemek.</p>
+                </div>
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.techRelated">İlgili Teknolojiler</h4>
+                  <ul class="skill-tags">
+                    <li class="skill-tag">Android</li>
+                    <li class="skill-tag">Galaxy S3 (GT-I9300)</li>
+                    <li class="skill-tag" data-i18n="projects.tag.rom">ROM Araştırması</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="project-links-row">
+                <span class="source-pending" data-i18n="projects.kaguradroid.note">Arşiv notu: Projenin güncel durumu belirsizdir; doğrulanmış kaynak bağlantısı bulunmuyor.</span>
+              </div>
+            </article>
+
+            <!-- Retro PC Repair Simulator -->
+            <article id="project-repair" class="project-detail-card">
+              <div class="project-detail-header">
+                <div class="sprite-icon sprite-crt project-detail-sprite" role="img" aria-label="Retro PC Repair Simulator CRT bilgisayar ikonu"></div>
+                <div class="project-detail-title-group">
+                  <div class="card-heading-row">
+                    <h3 class="project-detail-title">Retro PC Repair Simulator</h3>
+                    <span class="status-badge status-cancelled" data-i18n="status.cancelled">İptal edildi</span>
+                  </div>
+                  <p class="project-detail-summary" data-i18n="projects.retropc.summary">Retro bilgisayar bakımı ve onarım deneyimini konu alan 2D Unity oyun projesi.</p>
+                </div>
+              </div>
+
+              <div class="project-meta-grid">
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.goal">Proje Amacı</h4>
+                  <p class="project-meta-text" data-i18n="projects.retropc.goal">Eski bilgisayarları tanıma, bakım yapma ve parça onarma sürecini keyifli bir 2D simülasyon atmosferine dönüştürmek.</p>
+                </div>
+                <div class="project-meta-block">
+                  <h4 class="project-meta-label" data-i18n="projects.label.techRelated">İlgili Teknolojiler</h4>
+                  <ul class="skill-tags">
+                    <li class="skill-tag">Unity</li>
+                    <li class="skill-tag" data-i18n="projects.tag.game2d">2D Oyun Tasarımı</li>
+                    <li class="skill-tag" data-i18n="projects.tag.retroHw">Retro Donanım Teması</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="project-links-row">
+                <span class="source-pending" data-i18n="projects.retropc.note">Arşiv notu: Proje iptal edilmiştir; geçmiş bir oyun konsepti deneyimi olarak sergilenmektedir.</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi / Footer -->
+    <footer class="site-footer">
+      <p class="footer-text">© 2026 Hazeyn.net</p>
+    </footer>
+  </div>
+
+    <aside id="hazeyn-control-center" class="desk-bar js-only" aria-label="Hazeyn Kontrol Merkezi" data-i18n-aria-label="personal.dockAria">
+      <div class="desk-launcher-wrap">
+        <button type="button" id="desk-launcher" class="desk-launcher" aria-controls="desk-launch-menu" aria-expanded="false" aria-label="Araçlar menüsünü aç veya kapat" data-i18n-aria-label="personal.launcher">
+          <span class="desk-monogram" aria-hidden="true">H</span><span class="desk-launcher-name" data-i18n="personal.tools">Araçlar</span>
+        </button>
+        <nav id="desk-launch-menu" class="desk-launch-menu" aria-label="Araçlar ve özel bölümler" data-i18n-aria-label="personal.launcherNav" hidden>
+          <div class="desk-menu-title" data-i18n="personal.launcherNav">Araçlar ve özel bölümler</div>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="search"><span data-i18n="portal.search.title">Hazeyn Search</span><kbd>Ctrl / ⌘ K</kbd></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="saver"><span data-i18n="portal.saver.title">Ekran Koruyucusu</span></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="passport"><span data-i18n="portal.pass.title">Dijital Ziyaretçi Pasaportu</span></button>
+          <a href="cafe.html#tech-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="diary.title">Dijital Günlük</span></a>
+          <a href="index.html#desktop-widgets"><span aria-hidden="true" class="desk-glyph">◷</span><span data-i18n="personal.widget.title">Masaüstü Araçları</span></a>
+          <a href="cafe.html#personal-gallery"><span aria-hidden="true" class="desk-glyph">▧</span><span data-i18n="personal.gallery.title">Web Estetikleri Galerisi</span></a>
+          <a href="cafe.html#personal-guestbook"><span aria-hidden="true" class="desk-glyph">✎</span><span data-i18n="personal.guestbook.title">Ziyaretçi Defteri</span></a>
+          <a href="cafe.html#personal-badges"><span aria-hidden="true" class="desk-glyph">▰</span><span data-i18n="personal.badges.title">Web Rozetleri</span></a>
+          <a href="cafe.html#personal-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="personal.journal.title">Geliştirme Günlüğü</span></a>
+          <a href="cafe.html#bonus-log"><span aria-hidden="true" class="desk-glyph">✦</span><span data-i18n="personal.bonus.title">Bonus Keşifler</span></a>
+          <button type="button" class="desk-action" data-open-system hidden data-i18n="personal.system.title">Sistem Bilgisi</button>
+        </nav>
+      </div>
+      <div class="desk-context">
+        <span class="desk-page-name" data-desk-page>Projeler</span>
+      </div>
+      <div class="desk-tray">
+        <select id="desk-era-select" class="desk-era-select" aria-label="Dönem teması" data-i18n-aria-label="common.eraGroupAria">
+          <option value="1998">1998</option>
+          <option value="2007" selected>2007</option>
+          <option value="2014">2014</option>
+        </select>
+        <button type="button" class="desk-action desk-up" data-desk-top aria-label="Sayfanın başına dön" data-i18n-aria-label="personal.top" data-i18n-title="personal.top"><span aria-hidden="true">↑</span></button>
+        <time class="desk-time" data-local-time>--:--</time>
+      </div>
+    </aside>
+    <dialog id="desk-system-dialog" class="desk-dialog" aria-labelledby="desk-system-title">
+      <div class="desk-dialog-title"><h2 id="desk-system-title" data-i18n="personal.system.title">Sistem Bilgisi</h2><button type="button" class="desk-action" data-system-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <div class="desk-system-brand"><strong>H</strong><div><b>Hazeyn.net</b><p>Personal Internet Portal</p></div></div>
+        <dl class="desk-system-grid">
+          <div><dt><span data-i18n="personal.system.pages">Bağımsız HTML sayfası</span></dt><dd>7</dd></div>
+          <div><dt><span data-i18n="personal.system.themes">Dönem teması</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.languages">Desteklenen dil</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.audio">Özgün ses kaydı</span></dt><dd>4</dd></div>
+          <div><dt><span data-i18n="personal.system.stack">Teknolojiler</span></dt><dd>HTML5 · CSS3 · JS</dd></div>
+          <div><dt><span data-i18n="personal.system.active">Etkin dönem</span></dt><dd data-current-era>2007</dd></div>
+        </dl>
+        <p><span data-i18n="personal.system.note">Tamamen statik, özgün ve çevrimdışı çalışabilen kişisel portal.</span></p>
+      </div>
+    </dialog>
+    <dialog id="portal-search-dialog" class="desk-dialog portal-tool-dialog" aria-labelledby="portal-search-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.search.title" id="portal-search-title">Hazeyn Search</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <label for="portal-search-input"><span data-i18n="portal.search.label">Sitede ara</span></label>
+        <input id="portal-search-input" type="search" maxlength="100" autocomplete="off" placeholder="Proje, cihaz veya konu ara…" data-i18n-placeholder="portal.search.placeholder">
+        <p class="portal-help" data-i18n="portal.search.help">Yerel arama · İnternete sorgu gönderilmez.</p>
+        <p id="portal-search-status" role="status"></p>
+        <ul id="portal-search-results" class="portal-search-results"></ul>
+      </div>
+    </dialog>
+    <dialog id="portal-passport-dialog" class="desk-dialog portal-tool-dialog passport-dialog" aria-labelledby="portal-pass-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.pass.title" id="portal-pass-title">Dijital Ziyaretçi Pasaportu</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <p class="portal-help" data-i18n="portal.pass.note">Dönemleri ziyaret ettikçe damgalar açılır. Ana ve bonus keşiflerin aynı kayıttan okunur.</p>
+        <label for="passport-nickname"><span data-i18n="portal.pass.name">Takma ad (isteğe bağlı)</span></label>
+        <input id="passport-nickname" type="text" maxlength="24" autocomplete="off">
+        <div class="passport-stamps" role="group" aria-label="1998, 2007, 2014">
+          <div class="passport-stamp" data-pass-era="1998"><strong>1998</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2007"><strong>2007</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2014"><strong>2014</strong><span data-pass-state></span></div>
+        </div>
+        <div class="passport-counts"><p><span data-i18n="personal.widget.discoveries">Ana keşifler</span>: <b id="passport-main-count">0 / 3</b></p><p><span data-i18n="personal.widget.bonus">Bonus keşifler</span>: <b id="passport-bonus-count">0 / 5</b></p></div>
+        <canvas id="passport-preview" width="720" height="440" role="img" aria-label="Pasaport önizlemesi" data-i18n-aria-label="portal.pass.preview"></canvas>
+        <p id="passport-status" role="status"></p>
+        <button type="button" class="desk-action" id="passport-save" data-i18n="portal.pass.download">Pasaportu PNG olarak kaydet</button>
+      </div>
+    </dialog>
+    <dialog id="portal-saver-dialog" class="portal-saver-dialog" aria-labelledby="portal-saver-title">
+      <canvas id="portal-saver-canvas" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="portal-saver-controls">
+        <div><h2 id="portal-saver-title" data-i18n="portal.saver.title">Ekran Koruyucusu</h2><p id="portal-saver-name"></p><p class="saver-note" data-i18n="portal.saver.note">Etkin dönemin özgün görseli. Hareket kapalıysa sabit bir kare gösterilir.</p></div>
+        <div class="desk-actions"><button type="button" class="desk-action" id="portal-saver-fullscreen" hidden data-i18n="portal.saver.fullscreen">Tam ekran</button><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      </div>
+    </dialog>
+    <div id="bonus-toast" class="discovery-toast" role="status" aria-live="polite" hidden></div>
+    <div id="konami-visual" class="konami-visual" aria-hidden="true" hidden><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>
+
+</body>
+</html>

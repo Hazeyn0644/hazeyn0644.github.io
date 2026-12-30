@@ -1,0 +1,82 @@
+/* Hazeyn Portal Tools: content cards, local search, visitor passport and original canvas scenes. */
+.compact-social-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.compact-social-links li { min-width:0; }
+.compact-social-links .portal-link-row { height:100%; min-height:36px; gap:6px; padding:6px 7px; font-size:.78rem; overflow-wrap:anywhere; }
+.compact-social-links .link-row-arrow { display:none; }
+.compact-social-links :is(.link-icon-svg,.link-sprite) { width:20px; height:20px; }
+.social-glyph,.education-mark { display:inline-grid; place-items:center; flex:none; color:#fff; background:linear-gradient(#568cbb,#244b70); border:1px solid #24516d; border-radius:6px; font-weight:800; font-family:system-ui,sans-serif; }
+.social-glyph { width:24px; height:24px; font-size:10px; letter-spacing:.02em; }
+.social-instagram { background:linear-gradient(135deg,#7464a6,#ad517b); border-color:#7e4576; }
+.social-linkedin { background:linear-gradient(#4385b6,#1c5a87); }
+.social-technopat { background:linear-gradient(#498e8a,#246262); border-color:#235c59; }
+.social-contact-card .social-glyph { width:38px; height:38px; font-size:14px; }
+.education-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+.education-card { display:flex; align-items:flex-start; gap:12px; min-width:0; padding:15px; border:1px solid #b6cde0; background:linear-gradient(#fff,#e7f2fb); border-radius:10px; }
+.education-card>div { min-width:0; }
+.education-mark { width:38px;height:38px;font-size:18px; }
+.education-card h3 { margin:0 0 5px; font-size:1rem; color:#17476b; overflow-wrap:anywhere; }
+.education-card p { margin:0; font-size:.86rem; line-height:1.5; color:#314b60; overflow-wrap:anywhere; }
+.tech-note-list { display:grid; gap:9px; }
+.tech-note { border:1px solid #b1c9db; border-radius:9px; background:#f8fcff; overflow:hidden; scroll-margin:20px; }
+.tech-note summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px; cursor:pointer; color:#234a69; background:linear-gradient(#fff,#e2eff9); }
+.tech-note summary::-webkit-details-marker { display:none; }
+.tech-note summary:focus-visible { outline-offset:-4px; }
+.tech-note-copy { min-width:0; display:grid; gap:4px; overflow-wrap:anywhere; }
+.tech-note-copy strong { font-size:.98rem; }
+.tech-note-copy>span { font-size:.78rem; color:#456176; }
+.tech-note-arrow { font-size:1.3rem; font-weight:700; flex:none; }
+.tech-note[open] .tech-note-arrow { transform:rotate(45deg); }
+.tech-note-body { padding:14px; border-top:1px solid #b1c9db; }
+.tech-note-body p { margin:0 0 10px; line-height:1.65; font-size:.91rem; overflow-wrap:anywhere; }
+.tech-note-body p:last-child { margin-bottom:0; }
+.portal-tool-button { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:8px; min-width:0; overflow-wrap:anywhere; width:100%; min-height:38px; }
+.portal-tool-button kbd { white-space:nowrap; font-size:.67rem; opacity:.8; }
+.portal-tool-dialog { width:min(660px,calc(100vw - 24px)); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow:auto; }
+.portal-tool-dialog .desk-dialog-body { display:grid; gap:10px; background:#f1f9ff; color:#20384d; }
+.portal-tool-dialog .desk-dialog-body p { margin:0; line-height:1.45; overflow-wrap:anywhere; }
+.portal-tool-dialog label { font-weight:700; }
+.portal-tool-dialog input { width:100%; min-width:0; color:#20384d; background:#fff; border:1px solid #83a9c3; border-radius:6px; padding:10px; font:inherit; }
+.portal-tool-dialog input:focus { outline:2px solid #287ab8; outline-offset:1px; }
+.portal-search-results { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.portal-search-results a { display:grid; gap:4px; padding:10px; border:1px solid #bfd2e1; border-radius:7px; background:#fff; color:#174b72; text-decoration:none; overflow-wrap:anywhere; }
+.portal-search-results a:hover { background:#e0f1fd; }
+.portal-search-results small { font-size:.72rem; color:#456176; font-weight:600; }
+.portal-search-results p { color:#30495d; font-size:.84rem; }
+#portal-search-status,#passport-status { font-weight:700; font-size:.87rem; }
+.passport-stamps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.passport-stamp { display:grid; gap:5px; text-align:center; padding:9px 5px; border:1px dashed #8396a5; border-radius:7px; background:#e8edf1; color:#405466; min-width:0; overflow-wrap:anywhere; }
+.passport-stamp span { font-size:.7rem; }
+.passport-stamp.is-visited { border:2px solid #37836d; background:#e3f6e9; color:#185b43; padding:8px 4px; }
+.passport-counts { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.86rem; }
+#passport-preview { display:block; width:100%; max-width:480px; justify-self:center; height:auto; border:1px solid #83a9c3; border-radius:7px; }
+#passport-save { justify-self:start; max-width:100%; white-space:normal; }
+.portal-saver-dialog[open] { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#071a30; overflow:hidden; color:#fff; }
+.portal-saver-dialog::backdrop { background:#071a30; }
+#portal-saver-canvas { display:block; width:100%; height:100%; }
+.portal-saver-controls { position:absolute; right:0; left:0; bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px 24px max(18px,env(safe-area-inset-bottom)); background:#091a2cde; color:#fff; }
+.portal-saver-controls h2 { font-size:1rem; margin:0 0 4px; }
+.portal-saver-controls p { margin:0; overflow-wrap:anywhere; }
+#portal-saver-name { font-size:1.15rem; font-weight:700; }
+.saver-note { color:#d9e8f3; font-size:.78rem; margin-top:4px!important; }
+.portal-saver-controls [hidden] { display:none; }
+@media(max-width:600px) {
+  .education-grid { grid-template-columns:1fr; }
+  .portal-tool-dialog .desk-dialog-body { padding:12px; }
+  .portal-saver-controls { padding:12px; }
+}
+@media(max-width:360px) {
+  .portal-tool-button kbd { display:none; }
+  .portal-tool-dialog .desk-dialog-title { padding:8px; }
+  .portal-tool-dialog .desk-dialog-title h2 { font-size:.96rem; }
+  .compact-social-links .portal-link-row { font-size:.7rem; gap:4px; padding:5px; }
+}
+html[data-theme="1998"] :is(.social-glyph,.education-mark,.education-card,.tech-note,.portal-tool-dialog input,.portal-search-results a,.passport-stamp,#passport-preview) { border-radius:0; }
+html[data-theme="1998"] :is(.education-card,.tech-note,.portal-search-results a) { border:2px inset #ccc; background:#fff; }
+html[data-theme="1998"] .education-mark { background:#17386e; }
+html[data-theme="1998"] .tech-note summary { background:#e4e4df; color:#102e52; }
+html[data-theme="1998"] .portal-tool-dialog .desk-dialog-body { background:#e7e6df; color:#171717; }
+html[data-theme="2014"] :is(.social-glyph,.education-mark,.education-card,.tech-note,.portal-tool-dialog input,.portal-search-results a,.passport-stamp,#passport-preview) { border-radius:0; }
+html[data-theme="2014"] :is(.education-card,.tech-note,.portal-search-results a) { background:#fff; box-shadow:none; }
+html[data-theme="2014"] .education-mark { background:#12685e; }
+html[data-theme="2014"] .tech-note summary { background:#e2f0ed; color:#164e49; }
+html[data-theme="2014"] .portal-tool-dialog .desk-dialog-body { background:#edf3f2; }

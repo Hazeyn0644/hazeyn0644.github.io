@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Hazeyn.net — F5.1 Hazeyn Motion System
+   Vanilla CSS3 — Tüm hareket efektleri html.motion-on sınıfına bağlıdır.
+   Performans için ağırlıklı olarak transform ve opacity kullanılır.
+   Dekoratif katmanlar pointer-events: none ile tıklamaları engellemez.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Animasyon Açma / Kapama Kontrolü (Header Pill Button)
+   -------------------------------------------------------------------------- */
+.motion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(23, 105, 170, 0.34);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(214, 234, 248, 0.88));
+  color: #46657e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.motion-btn:hover {
+  border-color: var(--portal-blue-light);
+  color: var(--portal-blue-dark);
+}
+
+.motion-btn:active {
+  transform: scale(0.95);
+}
+
+.motion-btn.is-motion-active {
+  border-color: #6ab037;
+  background: linear-gradient(180deg, #f3fde6 0%, #d4f0b0 52%, #bfe58e 100%);
+  color: #27580e;
+  box-shadow:
+    0 2px 6px rgba(95, 157, 38, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.icon-motion {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.motion-btn-label {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Dekoratif Kabarcıklar ve Cam Parlaması (varsayılan gizli)
+   -------------------------------------------------------------------------- */
+.hero-aero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+html.motion-on[data-theme="2007"] .hero-aero-fx {
+  display: block;
+}
+
+.hero-glass-sheen {
+  position: absolute;
+  top: -35%;
+  left: -30%;
+  width: 34%;
+  height: 170%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(22deg) translateX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aero-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(198, 238, 255, 0.34) 48%,
+    rgba(97, 197, 239, 0.12) 100%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.aero-bubble-1 { width: 22px; height: 22px; right: 14%; bottom: 10%; }
+.aero-bubble-2 { width: 14px; height: 14px; right: 27%; bottom: 18%; }
+.aero-bubble-3 { width: 30px; height: 30px; right: 6%;  bottom: 24%; }
+.aero-bubble-4 { width: 12px; height: 12px; right: 38%; bottom: 8%; }
+.aero-bubble-5 { width: 18px; height: 18px; right: 20%; bottom: 4%; }
+
+/* --------------------------------------------------------------------------
+   Keyframe Tanımları
+   -------------------------------------------------------------------------- */
+@keyframes hazeynPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoSheenSweep {
+  0%   { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+  20%  { opacity: 0.75; }
+  100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+}
+
+@keyframes heroGlassSweep {
+  0%, 72% { transform: rotate(22deg) translateX(-40%); opacity: 0; }
+  84%     { opacity: 0.65; }
+  100%    { transform: rotate(22deg) translateX(460%); opacity: 0; }
+}
+
+@keyframes aeroBubbleFloat {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  78% {
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(-12px, -118px, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes mobileNavOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes mobileNavClose {
+  from {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.96);
+  }
+}
+
+@keyframes errorWindowPop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes errorSpriteWobble {
+  0%   { transform: rotate(0deg) scale(0.92); }
+  35%  { transform: rotate(-4deg) scale(1.04); }
+  70%  { transform: rotate(3deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes cafeSteamBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes activeTabGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 6px rgba(10, 49, 84, 0.25);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 10px rgba(97, 197, 239, 0.58);
+  }
+}
+
+@keyframes timeMachineShift {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Dönem Geçiş Animasyonu (js/themes.js tarafından tetiklenir)
+   ========================================================================== */
+html.motion-on.theme-switching .portal-shell {
+  animation: timeMachineShift 0.26s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   1. Sayfa Girişi
+   ========================================================================== */
+html.motion-on .portal-shell {
+  animation: hazeynPageEnter 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   2. Logo — Kontrollü Işık Yansıması ve Hover
+   ========================================================================== */
+html.motion-on .brand-link {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.motion-on .brand-link::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-24deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-on .brand-link:hover {
+  transform: translateY(-1px) scale(1.015);
+}
+
+html.motion-on .brand-link:hover::after {
+  animation: logoSheenSweep 0.68s ease forwards;
+}
+
+/* ==========================================================================
+   3. Menü — Parlak Hover Geçişleri ve Aktif Sekme Efekti
+   ========================================================================== */
+html.motion-on .nav-link {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease, color 0.18s ease;
+}
+
+html.motion-on .nav-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-on .nav-link:not(.is-active):hover {
+  transform: translateY(-1px);
+}
+
+html.motion-on .nav-link:not(.is-active):hover::after {
+  animation: logoSheenSweep 0.56s ease forwards;
+}
+
+/* ==========================================================================
+   4. Ana Sayfa Hero — Yavaş Kabarcıklar ve Cam Parlaması
+   ========================================================================== */
+html.motion-on .hero-glass-sheen {
+  animation: heroGlassSweep 11s ease-in-out infinite;
+}
+
+html.motion-on .aero-bubble-1 { animation: aeroBubbleFloat 8.5s ease-in-out infinite 0s; }
+html.motion-on .aero-bubble-2 { animation: aeroBubbleFloat 10.2s ease-in-out infinite 2.1s; }
+html.motion-on .aero-bubble-3 { animation: aeroBubbleFloat 11.8s ease-in-out infinite 4.2s; }
+html.motion-on .aero-bubble-4 { animation: aeroBubbleFloat 9.4s ease-in-out infinite 1.4s; }
+html.motion-on .aero-bubble-5 { animation: aeroBubbleFloat 10.8s ease-in-out infinite 6.0s; }
+
+/* ==========================================================================
+   5. Kartlar — Hover Yükselmesi, Gölge ve İkon Mikro Animasyonları
+   ========================================================================== */
+html.motion-on .project-card,
+html.motion-on .museum-card,
+html.motion-on .interest-card,
+html.motion-on .project-detail-card,
+html.motion-on .museum-detail-card,
+html.motion-on .contact-card,
+html.motion-on .cafe-topic-card,
+html.motion-on .media-card {
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+html.motion-on .project-card:hover,
+html.motion-on .museum-card:hover,
+html.motion-on .interest-card:hover,
+html.motion-on .project-detail-card:hover,
+html.motion-on .museum-detail-card:hover,
+html.motion-on .contact-card:hover,
+html.motion-on .cafe-topic-card:hover,
+html.motion-on .media-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 18px rgba(23, 105, 170, 0.18),
+    inset 0 1px 0 #ffffff;
+}
+
+html.motion-on .project-sprite,
+html.motion-on .interest-sprite,
+html.motion-on .project-detail-sprite,
+html.motion-on .project-custom-svg {
+  transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.motion-on .project-card:hover .project-sprite,
+html.motion-on .interest-card:hover .interest-sprite,
+html.motion-on .project-detail-card:hover .project-detail-sprite,
+html.motion-on .project-detail-card:hover .project-custom-svg {
+  transform: translateY(-2px) scale(1.06);
+}
+
+/* ==========================================================================
+   6. Scroll Reveal — Kademeli Görünüm (varsayılan her zaman görünür)
+   ========================================================================== */
+html.motion-on .reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.motion-on .is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.motion-on .reveal-delay-1 { transition-delay: 0.05s; }
+html.motion-on .reveal-delay-2 { transition-delay: 0.12s; }
+html.motion-on .reveal-delay-3 { transition-delay: 0.19s; }
+
+/* ==========================================================================
+   7. Butonlar — Hover, Basılma ve Kontrollü Parlama
+   ========================================================================== */
+html.motion-on .btn-aero-primary,
+html.motion-on .btn-aero-secondary,
+html.motion-on .portal-link-row {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.16s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+}
+
+html.motion-on .btn-aero-primary::after,
+html.motion-on .btn-aero-secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-on .btn-aero-primary:hover::after,
+html.motion-on .btn-aero-secondary:hover::after {
+  animation: logoSheenSweep 0.56s ease forwards;
+}
+
+html.motion-on .btn-aero-primary:hover,
+html.motion-on .btn-aero-secondary:hover,
+html.motion-on .portal-link-row:hover {
+  transform: translateY(-2px);
+}
+
+html.motion-on .btn-aero-primary:active,
+html.motion-on .btn-aero-secondary:active,
+html.motion-on .portal-link-row:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+html.motion-on .btn-arrow,
+html.motion-on .link-row-arrow {
+  transition: transform 0.18s ease;
+}
+
+html.motion-on .btn-aero-primary:hover .btn-arrow,
+html.motion-on .portal-link-row:hover .link-row-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   8. Mobil Menü Açılma / Kapanma Animasyonu
+   ========================================================================== */
+@media (max-width: 767px) {
+  html.js-enabled.motion-on .site-nav.is-open {
+    transform-origin: top center;
+    animation: mobileNavOpen 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  html.js-enabled.motion-on .site-nav.is-closing {
+    display: block;
+    transform-origin: top center;
+    animation: mobileNavClose 0.16s ease forwards;
+  }
+}
+
+/* ==========================================================================
+   9. 404 Penceresi Giriş Animasyonu
+   ========================================================================== */
+html.motion-on .error-window {
+  animation: errorWindowPop 0.44s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+html.motion-on .error-sprite {
+  animation: errorSpriteWobble 0.65s ease 0.18s both;
+}
+
+/* ==========================================================================
+   10. Internet Café ve Retro Müze Mikro Etkileşimleri
+   ========================================================================== */
+/* Internet Café */
+html.motion-on .cafe-sprite,
+html.motion-on .cafe-hero-sprite {
+  transition: transform 0.28s ease;
+}
+
+html.motion-on .cafe-panel:hover .cafe-sprite,
+html.motion-on .subpage-hero:hover .cafe-hero-sprite {
+  animation: cafeSteamBob 2.4s ease-in-out infinite;
+}
+
+html.motion-on .kaguchan-badge {
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+html.motion-on .kaguchan-corner:hover .kaguchan-badge {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 6px 14px rgba(79, 142, 33, 0.34);
+}
+
+/* Retro Müze — Cam Vitrin Parlaması */
+html.motion-on .device-frame::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-on .device-svg {
+  transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.motion-on .museum-card:hover .device-svg,
+html.motion-on .museum-detail-card:hover .device-svg {
+  transform: scale(1.07);
+}
+
+html.motion-on .museum-card:hover .device-frame::after,
+html.motion-on .museum-detail-card:hover .device-frame::after {
+  animation: logoSheenSweep 0.65s ease forwards;
+}
+
+/* ==========================================================================
+   Animasyon Kapalı Modu (html.motion-off) — Kesin Statik Görünüm
+   ========================================================================== */
+html.motion-off {
+  scroll-behavior: auto;
+}
+
+html.motion-off .reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.motion-off *:hover,
+html.motion-off *:active {
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Mobil Uyum — Motion Butonu (320px taşma koruması)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .motion-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .motion-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .motion-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-on) .hero-aero-fx {
+    display: none;
+  }
+}
+
+/* The document and audio stay mounted; only the new main content enters. */
+html.motion-on .portal-page-enter {
+  animation: hazeynPageEnter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion-on .portal-page-enter { animation: none; }
+}

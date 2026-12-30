@@ -1,0 +1,180 @@
+# Hazeyn.net — Kişisel İnternet Portalı ve Öğrenci Portfolyosu
+
+**Hazeyn.net**, OSTİM Teknik Üniversitesi Bilgisayar Programcılığı öğrencisi **Hamza Baybars Boyraz** tarafından **BTO125 Web Teknolojileri ve Uygulamaları** dersi için geliştirilen, yalnızca **Vanilla HTML5, CSS3 ve JavaScript** kullanılarak hazırlanmış özgün bir kişisel internet portalı ve portfolyo sitesidir.
+
+Harici framework, kütüphane, CDN, derleme (build) aracı veya sunucu bağımlılığı yoktur; doğrudan yerel ortamda ve GitHub Pages gibi statik barındırma servislerinde çalışacak şekilde tasarlanmıştır.
+
+**Yayın adresi:** [hazeyn0644.github.io](https://hazeyn0644.github.io/)
+
+---
+
+## Dosya Yapısı
+
+```text
+Hazeyn.net/
+├── index.html          # Ana sayfa (karşılama, projeler, müze özeti, zaman makinesi, café, bağlantılar)
+├── about.html          # Hakkımda (profil, yaklaşım, ilgi alanları ve kategorize beceri alanları)
+├── projects.html       # Project Center (Aktif Projeler ve Proje Arşivi)
+├── museum.html         # Retro Müze (6 cihazlık ilk kişisel teknoloji koleksiyonu)
+├── cafe.html           # Internet Café (dijital kültür, anime, oyunlar, terminal ve gizli atölye)
+├── contact.html        # İletişim (doğrulanmış GitHub ve KaguraLinux bağlantıları)
+├── 404.html            # 2000'ler temalı hata sayfası ve Kayıp Disket etkileşimi
+├── css/
+│   ├── style.css       # Ana düzen, 2007 Frutiger Aero temel stilleri ve responsive kurallar
+│   ├── themes.css      # 1998 (Web 1.0) ve 2014 (Digital Culture) dönem temaları
+│   ├── audio.css       # Hazeyn Sound System panel stilleri
+│   ├── easter-eggs.css # Keşif bildirimi, terminal, keşif günlüğü ve gizli atölye stilleri
+│   ├── workshop.css    # BIOS, Hardware Lab ve CRT kalibrasyon mini simülasyon stilleri
+│   ├── animations.css  # Hazeyn Motion System ve dönem geçiş animasyonları
+│   ├── personal.css    # Kontrol merkezi, dönem araçları ve Personal Web
+│   ├── portal-tools.css # Portal araçları
+│   └── diary.css       # Japon blog estetiği ve günlük
+├── js/
+│   ├── main.js         # Mobil menü açma/kapatma ve erişilebilir odak yönetimi
+│   ├── themes.js       # Web Zaman Makinesi tema yönetimi ve localStorage kalıcılığı
+│   ├── i18n.js         # Türkçe (tr), İngilizce (en) ve Japonca (ja) çeviri motoru
+│   ├── audio.js        # İsteğe bağlı müzik ve arayüz efektleri
+│   ├── easter-eggs.js  # Keşif sistemi, 404 disketi, Kagu Rescue Terminal ve sıfırlama
+│   ├── workshop.js     # BIOS, Hardware Lab ve CRT mini simülasyonları
+│   ├── animations.js   # Animasyon aç/kapa kontrolü, Scroll Reveal ve prefers-reduced-motion uyumu
+│   ├── navigation.js   # HTTP(S) üzerinde ana içerik geçişi, adres/geçmiş ve kesintisiz ses
+│   ├── personal.js     # Masaüstü araçları, klasör, defter, rozet ve bonus keşifler
+│   ├── portal-tools.js # Yerel arama ve portal araçları
+│   └── diary.js        # Günlük, filtreleme, mevsim ve rozet
+├── assets/
+│   ├── branding/       # hazeyn-wordmark-v1.webp, hazeyn-diary-badge.png
+│   ├── icons/          # aero-sprites.webp, pixel-sprites-1998.webp, flat-sprites-2014.webp
+│   ├── images/         # aero-backdrop.webp, aero-hero.webp, digital-hero-2014.webp, kagumis-workshop-v1.webp, kagumi-expressions-v1.webp
+│   └── audio/          # music/ (3 MP3 döngüsü) ve sfx/ (Glass Click)
+├── .nojekyll           # GitHub Pages: ham statik dosyaları yayınla
+├── .gitignore          # Yerel çalışma arşivini ve geçici dosyaları hariç tut
+└── README.md          # Proje dokümantasyonu
+```
+
+---
+
+## Yerel Çalıştırma
+
+### Yöntem 1: Yerel HTTP Sunucusu (Önerilen)
+
+Proje klasöründe aşağıdaki komutu çalıştırın:
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Ardından tarayıcınızda `http://127.0.0.1:8765/index.html` adresini açın. HTTP(S) üzerinden dahili bağlantılar gerçek HTML sayfalarının ana içeriğini getirir; ortak portal çerçevesi ve ses motoru korunur. Tarayıcı geri/ileri tuşları ve özgün sayfa adresleri çalışmaya devam eder.
+
+### Yöntem 2: Doğrudan `file://` ile Açma
+
+`index.html` dosyasına çift tıklayarak tarayıcıda doğrudan açabilirsiniz. Tüm bağlantılar ve görsel yolları göreli (relative) olduğu için site çevrimdışı çalışır.
+
+> **Not:** Bazı tarayıcılar `file://` protokolünde `localStorage` verisini sayfalar arasında farklı köken (origin) olarak izole edebilir veya kısıtlayabilir. Site, depolama engellendiğinde hata vermeden varsayılan ayarlarla çalışmaya devam eder. `file://` altında tarayıcılar yerel HTML dosyalarını Fetch ile yüklemeye izin vermeyebildiğinden dahili bağlantılar normal sayfa yüklemesi kullanır; aynı sekmede önceki müziğin konumunu mümkünse geri yükler, ancak kısa bir kesinti veya yeniden etkileşim gerekebilir. Kesintisiz gezinme için yerel HTTP veya GitHub Pages kullanın.
+
+---
+
+## Özellikler
+
+### Web Zaman Makinesi (3 Dönem Teması)
+- **1998 • Web 1.0:** Teal masaüstü atmosferi, gümüş-gri kabartmalı kontrol yüzeyleri, lacivert/teal başlık şeritleri ve piksel ikon atlası.
+- **2007 • Aero (Varsayılan):** Frutiger Aero cam paneller, dönemin ilerleyen yıllarındaki şeffaf masaüstü estetiğinden esinlenen cam navigasyon, parlak düğmeler, gökyüzü/çayır ve kabarcık efektleri.
+- **2014 • Digital Culture:** Keskin flat tasarım, renkli tile benzeri menüler, lacivert/turkuaz/pastel pembe vurgu paleti ve düz ikon atlası.
+- Tüm temalar tek HTML yapısı üzerinden `data-theme` niteliğiyle değişir; seçim `localStorage` (`hazeyn-theme`) ile korunur.
+
+### Hazeyn International (3 Dil)
+- **Türkçe (`tr`, varsayılan)**, **İngilizce (`en`)** ve **Japonca (`ja`)**.
+- Sayfa yenilemeden `<html lang>`, sayfa başlığı, meta açıklama ve tüm arayüz metinlerini günceller.
+- Seçim `localStorage` (`hazeyn-language`) ile saklanır.
+
+### Hazeyn Motion System
+- Sayfa girişi, logo yansıması, hero kabarcıkları, kart/buton mikro etkileşimleri, kademeli scroll reveal, mobil menü ve dönem geçiş animasyonları.
+- Üst başlıktan kullanıcı tarafından kapatılabilir (`hazeyn-motion`) ve `prefers-reduced-motion` tercihine saygı gösterir.
+- JavaScript kapalıyken içeriklerin tamamı görünür ve erişilebilir kalır.
+
+### Hazeyn Original Soundtrack (F9.1)
+
+- Her dönem için özgün, yapay zekâ ile üretilmiş, sonradan döngüye uyarlanmış bir enstrümantal ambient MP3 bulunur: **Dial-Up Dreams** (1998), **Digital Paradise** (2007), **Tokyo Afterglow** (2014).
+- **Glass Click**, kullanıcı etkileşimlerinde çalan özgün kısa arayüz sesidir. Müzik ve efektler bağımsız olarak açılabilir; ses seviyesi ve sessize alma kontrolü vardır.
+- İlk ziyarette müzik ve efektler kapalıdır. HTTP(S) dahili gezinmede aynı ses motoru ve çalma konumu korunur. Tam yükleme gerektiğinde aynı sekmedeki yakın zamanlı çalma konumu mümkünse sürdürülür; tarayıcı otomatik oynatmayı engellerse kullanıcı etkileşimi beklenir.
+- Müzikler 96 kbps stereo MP3, efekt 64 kbps mono MP3 olarak sıkıştırılmıştır. Kaynak WAV dosyaları ve devam dosyaları geliştirme arşivinde (`design/source-audio/`) korunur; yayın/teslim paketine eklenmez.
+
+### Hazeyn Discovery System ve Kagumi's Interactive Workshop
+Üç gizli keşif bulunur (`hazeyn-discoveries`):
+1. **Kayıp Disket:** `404.html` sayfasındaki retro bilgisayar ikonuna tıklayarak.
+2. **Zaman Yolcusu:** Web Zaman Makinesi ile `1998`, `2007` ve `2014` dönemlerinin tamamını ziyaret ederek.
+3. **Kagu Rescue:** `cafe.html` içindeki Kagu Rescue Terminal üzerinde `scan` ve `restore` komutlarını çalıştırarak.
+
+Üç keşif tamamlandığında `cafe.html` içinde **Kagumi's Workshop** açılır; **Kagumi Tachibana** rehber paneli (sakin/mutlu/odaklı ifadelerle tepki veren önceden tanımlanmış 3 dilli diyaloglar) ve üç etkileşimli mini simülasyon erişilebilir olur:
+- **BIOS Diagnostic Center:** Kurgusal RAM / VGA / Depolama POST simülasyonu.
+- **Hardware Lab:** CPU, RAM, HDD/SSD ve GPU üzerine 4 soruluk, 3 dilli bilgi oyunu.
+- **CRT Calibration Center:** Saf CSS ile parlaklık, tarama çizgisi ve renkli/monokrom mod ayarları.
+
+### Hazeyn Personal Web (F10)
+- **Hazeyn Kontrol Merkezi:** F10.1 ile sadeleştirilmiş tek satırlı durum çubuğu: araç başlatıcısı (yalnızca özel bölüm/araç bağlantıları), etkin sayfa adı, kompakt dönem seçici, yukarı dönme düğmesi ve yerel saat. Sayfalar arası ana gezinme üst menüde; ses ayarı üst başlıkta bulunur.
+- **Dönem araçları:** Ana sayfanın iki temel sütununun altında tam genişlikte 1998 klasik durum paneli ve web rozeti; 2007 Canvas analog saati, aylık takvim ve keşif özeti; 2014 canlı kutucuklar. Mobilde düzen dar ekrana uyarlanır. Tarih/saat tarayıcının yerel saatine göre çalışır. Tosbik, araçlar panelinin sağ üst köşesine taşınmıştır.
+- **Project File Explorer:** Kart veya klasör görünümü, yedi proje/ders çalışmasına ait açıklama ve durumlar.
+- **Retro Müze:** İlk akıllı telefon (Galaxy S3), ilk iPhone (iPhone 4) ve ilk Mac (MacBook6,1) teknoloji kilometre taşları.
+- **Internet Café:** Üç dönem galerisi, geliştirme günlüğü, 88×31 PNG rozet üreticisi, yalnızca bu tarayıcıda saklanan en fazla 12 kayıtlı ziyaretçi defteri.
+- **Kagumi aksesuar koleksiyonu:** Altı aksesuarın açıklaması ve stilize CSS simgeleri, gizli atölyede.
+- Yeni etkileşimler mevcut üç dil, dönem ve kullanıcı hareket tercihleriyle çalışır.
+
+### Hazeyn Portal Tools (F11)
+- **Sosyal bağlantılar:** Ana sayfada kompakt bağlantılar; İletişim sayfasında ayrıntılı profiller.
+- **Eğitim ve Mesleki Gelişim:** Hakkımda sayfasında eğitim, topluluk ve sertifika bilgileri; doğrulanmış bilgilerle sınırlı, sertifika dosyaları eklenmemiştir.
+- **Project Center:** Hazeyn.net ve HAFIZA ders çalışması eklendi. HAFIZA sunum dosyası bu pakette bulunmuyor.
+- **Hazeyn Tech Journal:** Café sayfasında beş kişisel teknik not.
+- **Hazeyn Search:** Araçlar menüsünden veya Ctrl/⌘+K ile açılan yerel arama. Sorgular dışarı gönderilmez; gizli keşif komutları indekslenmez.
+- **Ekran Koruyucusu:** Üç temaya özel özgün Canvas sahneleri; hareket tercihi veya sistemin azaltılmış hareket ayarında sabit kare. Ses eklemez, kapatınca çizim durur.
+- **Dijital Ziyaretçi Pasaportu:** Aynı keşif kayıtlarından dönem damgaları, 3 ana ve 5 bonus keşif sayacı; PNG dışa aktarımı. İsteğe bağlı takma ad sadece bellekte tutulur. Keşifleri sıfırladığınızda mevcut dönem ziyaret edilmiş olarak kalır.
+
+### Hazeyn Digital Diary / 電脳日記 (F12)
+- Internet Café'de üç döneme uyumlu Japon kişisel web estetiği; sekiz kişisel teknoloji ve kültür yazısı, altı kategori ve yayın ayı arşivi. Tarihler mevcut yazıların günlüğe eklenme tarihidir; geçmiş yayın tarihi uydurulmamıştır.
+- Yerel günün notu, isteğe bağlı dört mevsim dekoru ve otomatik tarih seçimi. Tercih `hazeyn-diary-season` anahtarında saklanır; hareket kapalıysa veya azaltılmış hareket tercihinde dekor statiktir.
+- Kagumi'nin kurgusal üç tamir notu sadece üç ana keşifle açılan atölye içinde görünür, arama indeksine dahil değildir.
+- Gerçek bağlantı koleksiyonu, özgün 88×31 piksel rozet ve kopyalanabilir HTML bağlantı kodu. Yerel sunumda `SITE_URL` yer tutucusunu yayın adresiyle değiştirmek gerekir; canlı sitede adres otomatik oluşturulur.
+- Ek CSS/JS: `css/diary.css`, `js/diary.js`. Hiçbir harici çerçeve, yazı tipi veya görsel dosya isteği yoktur.
+
+#### Bonus keşifler (geliştirici notu — spoiler)
+1. **Tosbik:** Ana sayfanın Masaüstü Araçları panelinin köşesindeki küçük kaplumbağaya tıkla.
+2. **Gizli CD:** Önce üç ana keşif ile atölyeyi aç; CD Charm aksesuarını seç.
+3. **Sistem Bilgisi:** Ana sayfadaki Hazeyn.net logosuna art arda üç kez tıkla.
+4. **Kagura Recovery Disk:** Terminalde `kagura-recovery` yaz; `about` komutu ipucu verir.
+5. **Retro Code:** ↑ ↑ ↓ ↓ ← → ← → B A. Klavyede veya Café içindeki Retro Kod Tuşlarında kullanılabilir.
+Beş bonus keşif tamamlandığında **Webmaster’s Room** açılır. Ana keşif sıfırlama onayı bonus keşifleri de sıfırlar; dil, tema, ses, hareket, proje görünümü ve ziyaretçi defterini silmez. Veriler `hazeyn-bonus`, `hazeyn-guestbook` ve `hazeyn-project-view` anahtarlarında yerel olarak tutulur.
+
+---
+
+## Bilinen Kısıtlamalar ve Eksik Varlıklar
+
+- **Retro Müze fotoğrafları:** Gerçek cihaz fotoğrafları henüz eklenmediği için vektör yer tutucular ve *"Fotoğraf yakında"* etiketi kullanılmaktadır.
+- **Ziyaretçi defteri:** Yerel demo; sunucu veya diğer ziyaretçiler arasında mesaj senkronizasyonu yoktur.
+- **İletişim sayfası:** GitHub, KaguraLinux, Instagram, LinkedIn ve Technopat Sosyal bağlantıları listelenmiştir; sunucu gerektiren iletişim formu yoktur.
+
+---
+
+## Kullanılan Özgün Görsel Varlıklar
+
+| Dosya | Kullanım |
+| --- | --- |
+| `assets/branding/hazeyn-wordmark-v1.webp` | 2007 teması üst başlık wordmark |
+| `assets/images/aero-backdrop.webp` | 2007 teması sayfa arka planı |
+| `assets/images/aero-hero.webp` | 2007 teması ana sayfa hero görseli |
+| `assets/images/digital-hero-2014.webp` | 2014 teması ana sayfa hero görseli |
+| `assets/images/kagumis-workshop-v1.webp` | Kagumi's Workshop panoramik görseli (yalnızca kilit açıldığında yüklenir) |
+| `assets/images/kagumi-expressions-v1.webp` | Kagumi Tachibana portre atlası (3×1, şeffaf WebP; yalnızca atölye açıldığında yüklenir) |
+| `assets/icons/aero-sprites.webp` | 2007 teması ikon atlası (3×2) |
+| `assets/icons/pixel-sprites-1998.webp` | 1998 teması piksel ikon atlası (3×2) |
+| `assets/icons/flat-sprites-2014.webp` | 2014 teması flat ikon atlası (3×2) |
+
+### Görsel optimizasyonu ve teslimat
+
+Sitede kullanılan dokuz görsel, özgün piksel ölçüleri ve şeffaflıkları korunarak WebP biçimine dönüştürülmüştür. 1998 piksel ikon atlası kayıpsız, diğer görseller yüksek kaliteli WebP olarak hazırlanmıştır. Orijinal PNG dosyaları `design/source-assets/` altında ilgili alt klasörlerinde korunur.
+
+Teslim/yayın paketine yalnızca çalışan site dosyalarını (`*.html`, `css/`, `js/`, `assets/` ve `README.md`) ve yönergenin gerektirdiği diğer teslim belgelerini ekleyin. Geliştirme kaynaklarını, maketleri, kaynak PNG/WAV arşivlerini, devam dosyalarını ve QA ekran görüntülerini içeren `design/` klasörünü pakete dahil etmeyin.
+
+
+## GitHub Pages ve Teslim Sürümü
+
+Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak şekilde hazırlanmıştır. Geliştirme sırasında aynı yerel Git çalışma kopyasını kullanın; değişiklikleri GitHub Desktop üzerinden commit ve push ile eşitleyin. Yerel `design/` arşivi Git tarafından izlenmez ve korunur.
+
+Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.

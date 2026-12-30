@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Hazeyn.net — F7.1 The Hidden Web (Easter Eggs & Discovery System)
+   Vanilla CSS3 — 1998, 2007 ve 2014 temalarına uyumlu, erişilebilir ve mobil
+   dostu bileşenler. JS kapalıyken gizli etkileşim alanları görünmez.
+   ========================================================================== */
+
+html:not(.js-enabled) .rescue-terminal,
+html:not(.js-enabled) .discovery-log-panel,
+html:not(.js-enabled) .workshop-panel,
+html:not(.js-enabled) .discovery-toast {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Erişilebilir Keşif Bildirimi (Toast — pointer-events: none)
+   -------------------------------------------------------------------------- */
+.discovery-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 10px 14px;
+  border: 1.5px solid #5f9d26;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f4fee8 0%, #d4f0ae 100%);
+  color: #1f4b0c;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.38;
+  box-shadow: 0 8px 22px rgba(15, 62, 102, 0.25);
+  pointer-events: none;
+}
+
+.discovery-toast[hidden] {
+  display: none;
+}
+
+html.motion-on .discovery-toast.is-visible {
+  animation: discoveryToastIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes discoveryToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   404 — Etkileşimli Kayıp Disket Kontrolü
+   -------------------------------------------------------------------------- */
+.floppy-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.floppy-trigger:hover {
+  border-color: rgba(97, 197, 239, 0.65);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.floppy-trigger.is-found {
+  border-color: #6ab037;
+  background: rgba(225, 244, 207, 0.72);
+}
+
+html.motion-on .floppy-trigger.is-found .error-sprite {
+  animation: floppyFoundPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes floppyFoundPop {
+  0%   { transform: scale(0.9) rotate(-4deg); }
+  55%  { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.floppy-status {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1.5px solid #6ab037;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #f3fde6 0%, #dcf4be 100%);
+  color: #214e12;
+  font-size: 0.84rem;
+  font-weight: 700;
+  max-width: 46ch;
+}
+
+.floppy-status[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Internet Café — Eski Bağlantı İpucu (404 Sayfasına İsteğe Bağlı Geçiş)
+   -------------------------------------------------------------------------- */
+.retro-clue-row {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed #b9d1e3;
+  font-size: 0.78rem;
+  color: var(--muted-marine);
+}
+
+.retro-clue-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--portal-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Internet Café — Kagu Rescue Terminal
+   -------------------------------------------------------------------------- */
+.rescue-terminal {
+  margin-top: 12px;
+  border: 1.5px solid #1c3a54;
+  border-radius: 10px;
+  background: #0f1e2e;
+  color: #d9f3ff;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #275378 0%, #193852 100%);
+  border-bottom: 1px solid #386891;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f1f9ff;
+}
+
+.terminal-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #8bcb49;
+  color: #163008;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.terminal-output {
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 126px;
+  max-height: 230px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terminal-line {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-line-cmd {
+  color: #9be066;
+}
+
+.terminal-line-sys {
+  color: #d9f3ff;
+}
+
+.terminal-line-warn {
+  color: #ffe08a;
+}
+
+.terminal-line-ok {
+  color: #7ee3c7;
+}
+
+.terminal-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #132638;
+  border-top: 1px solid #23415c;
+}
+
+.terminal-cmd-btn {
+  padding: 4px 10px;
+  border: 1px solid #4d7ea8;
+  border-radius: 6px;
+  background: #1c3952;
+  color: #eef7ff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.terminal-cmd-btn:hover {
+  border-color: #8bcb49;
+  background: #254b6a;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  background: #0b1622;
+  border-top: 1px solid #23415c;
+}
+
+.terminal-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #8bcb49;
+  flex-shrink: 0;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #3c658a;
+  border-radius: 6px;
+  background: #132638;
+  color: #f1f9ff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.terminal-input::placeholder {
+  color: #8aa8c2;
+}
+
+.terminal-submit-btn {
+  padding: 6px 12px;
+  border: 1px solid #6ab037;
+  border-radius: 6px;
+  background: #8bcb49;
+  color: #153008;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terminal-submit-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   Internet Café — Keşif Günlüğü (Discovery Log)
+   -------------------------------------------------------------------------- */
+.discovery-log-panel[hidden],
+.workshop-panel[hidden] {
+  display: none;
+}
+
+.discovery-progress {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #164972;
+}
+
+.discovery-log-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.discovery-badge-card {
+  padding: 10px 12px;
+  border: 1px dashed #b2c5d4;
+  border-radius: 10px;
+  background: rgba(241, 246, 250, 0.85);
+  color: #546e82;
+  min-width: 0;
+}
+
+.discovery-badge-card.is-unlocked {
+  border-style: solid;
+  border-color: #6ab037;
+  background: linear-gradient(180deg, #f4fee8 0%, #def4c2 100%);
+  color: #1f4b0c;
+}
+
+.discovery-badge-card h3 {
+  margin: 0 0 3px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.discovery-badge-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Internet Café — Gizli Atölye (Kagumi's Workshop)
+   Yalnızca mevcut sprite varlıkları ve retro elektronik CSS bileşenleri.
+   -------------------------------------------------------------------------- */
+.workshop-intro {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--deep-marine);
+}
+
+.workshop-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.workshop-module {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1.5px solid #5989ad;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f2f8fd 0%, #dceaf5 100%);
+  min-width: 0;
+}
+
+.workshop-module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.workshop-sprite {
+  width: 48px;
+  height: 48px;
+}
+
+.workshop-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #355c17;
+  background: #8bcb49;
+  flex-shrink: 0;
+}
+
+.workshop-module h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #164972;
+}
+
+.workshop-module p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--muted-marine);
+}
+
+/* ==========================================================================
+   1998 — Web 1.0 Tema Uyumu
+   ========================================================================== */
+html[data-theme="1998"] .rescue-terminal,
+html[data-theme="1998"] .discovery-badge-card,
+html[data-theme="1998"] .workshop-module,
+html[data-theme="1998"] .discovery-toast,
+html[data-theme="1998"] .floppy-trigger,
+html[data-theme="1998"] .floppy-status,
+html[data-theme="1998"] .terminal-cmd-btn,
+html[data-theme="1998"] .terminal-input,
+html[data-theme="1998"] .terminal-submit-btn {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .terminal-bar {
+  background: #06136b;
+}
+
+html[data-theme="1998"] .workshop-module {
+  border: 2px solid #596373;
+  background: #ffffff;
+}
+
+html[data-theme="1998"] .discovery-toast {
+  border: 2px solid #06136b;
+  background: #fff9c4;
+  color: #111111;
+}
+
+/* ==========================================================================
+   2014 — Digital Culture Tema Uyumu
+   ========================================================================== */
+html[data-theme="2014"] .terminal-bar {
+  background: #1d2d44;
+  border-bottom-color: #7fd4c9;
+}
+
+html[data-theme="2014"] .terminal-badge {
+  background: #f29cb8;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .terminal-submit-btn {
+  border-color: #7fd4c9;
+  background: #7fd4c9;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .discovery-badge-card.is-unlocked {
+  border-color: #7fd4c9;
+  background: #e6f6f4;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .workshop-module {
+  border-color: #7fd4c9;
+  background: #ffffff;
+}
+
+html[data-theme="2014"] .workshop-led {
+  background: #f29cb8;
+  border-color: #1d2d44;
+}
+
+html[data-theme="2014"] .discovery-toast {
+  border-color: #f29cb8;
+  background: #1d2d44;
+  color: #f7f5ee;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Mobil Uyum (<= 767px ve 320px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .discovery-log-grid,
+  .workshop-bench-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discovery-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+
+  .terminal-input-row {
+    flex-wrap: wrap;
+  }
+
+  .terminal-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .terminal-output {
+    font-size: 0.74rem;
+    padding: 8px 10px;
+  }
+
+  .terminal-quick-bar,
+  .terminal-input-row {
+    padding: 8px;
+  }
+}

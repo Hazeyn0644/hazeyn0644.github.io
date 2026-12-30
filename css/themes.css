@@ -1,0 +1,1168 @@
+/* ==========================================================================
+   Hazeyn.net — F5.2 Web Zaman Makinesi Tema Sistemi
+   Dönemler: 1998 (Web 1.0), 2007 (Frutiger Aero — varsayılan), 2014 (Digital)
+   Tek HTML yapısı üzerinden html[data-theme="..."] niteliğiyle çalışır.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Ortak Tema Yardımcı Bileşenleri (Tüm Dönemler)
+   -------------------------------------------------------------------------- */
+.brand-wordmark-text {
+  display: none;
+}
+
+.hero-retro-visual {
+  display: none;
+}
+
+/* JavaScript kapalıyken işlevsiz tema/animasyon kontrollerini gizle */
+html:not(.js-enabled) .motion-btn,
+/* Ortak alt bilgi ve tema seçimi düğme stilleri */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+}
+
+.theme-chip {
+  padding: 3px 9px;
+  border: 1px solid #9ab9d1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #164972;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.theme-chip:hover {
+  border-color: var(--portal-blue);
+  background: #ffffff;
+}
+
+.theme-chip.is-active {
+  border-color: var(--portal-blue-dark);
+  background: var(--portal-blue);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   1998 — WEB 1.0 (Klasik Kişisel İnternet Sayfası)
+   ========================================================================== */
+html[data-theme="1998"] {
+  --portal-blue: #0000cc;
+  --portal-blue-dark: #000080;
+  --portal-blue-light: #2b45c7;
+  --sky-glass: #3a5ad9;
+  --aero-green: #008000;
+  --aero-green-dark: #005c00;
+  --ice-white: #f7f6f0;
+  --silver: #808080;
+  --deep-marine: #111111;
+  --muted-marine: #333333;
+  --font-ui: 'Verdana', 'Arial', 'Tahoma', sans-serif;
+}
+
+html[data-theme="1998"] body {
+  background-color: #0d4b57;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.09) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.09) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+  background-attachment: scroll;
+  color: #111111;
+}
+
+/* Keskin köşeler ve cam / gölge kaldırma */
+html[data-theme="1998"] .portal-shell {
+  padding: 8px;
+  border: 2px solid #d4d4d4;
+  border-radius: 0;
+  background: #e6e7ea;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="1998"] .sprite-icon {
+  background-image: url('../assets/icons/pixel-sprites-1998.webp');
+  image-rendering: pixelated;
+}
+
+/* 1998 Üst Başlık */
+html[data-theme="1998"] .site-header {
+  border: 2px outset #ffffff;
+  border-radius: 0;
+  background: #06136b;
+  box-shadow: none;
+  color: #ffffff;
+  padding: 12px 16px;
+}
+
+html[data-theme="1998"] .site-header::before {
+  display: none;
+}
+
+html[data-theme="1998"] .brand-wordmark {
+  display: none;
+}
+
+html[data-theme="1998"] .brand-wordmark-text {
+  display: inline-block;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+html[data-theme="1998"] .brand-wordmark-text::after {
+  content: ' ★';
+  color: #ffe24a;
+  font-size: 0.8em;
+}
+
+html[data-theme="1998"] .brand-tld {
+  color: #ffe24a;
+}
+
+html[data-theme="1998"] .brand-subtitle {
+  color: #d9e2ff;
+  font-size: 0.88rem;
+}
+
+html[data-theme="1998"] .header-divider {
+  background: #5c72c8;
+}
+
+html[data-theme="1998"] .lang-item {
+  color: #d7e2ff;
+}
+
+html[data-theme="1998"] .lang-item.is-active {
+  color: #ffe24a;
+  background: transparent;
+  text-decoration: underline;
+}
+
+html[data-theme="1998"] .lang-btn {
+  color: #d7e2ff;
+}
+
+html[data-theme="1998"] .lang-btn.is-active {
+  color: #ffe24a;
+  background: transparent;
+  text-decoration: underline;
+}
+
+html[data-theme="1998"] .lang-btn:hover:not(:disabled) {
+  color: #ffe24a;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="1998"] .sound-btn,
+html[data-theme="1998"] .motion-btn,
+html[data-theme="1998"] .nav-toggle {
+  border: 2px outset #ffffff;
+  border-radius: 0;
+  background: #d9dce2;
+  color: #06136b;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .motion-btn.is-motion-active {
+  border-color: #005c00;
+  background: #d8f0c8;
+  color: #063d06;
+}
+
+/* 1998 Navigasyon */
+html[data-theme="1998"] .site-nav {
+  border: 2px outset #ffffff;
+  border-radius: 0;
+  background: #dde1e8;
+  box-shadow: none;
+  padding: 2px;
+}
+
+html[data-theme="1998"] .nav-list {
+  gap: 0;
+}
+
+html[data-theme="1998"] .nav-item + .nav-item::before {
+  top: 15%;
+  bottom: 15%;
+  background: #7c8594;
+}
+
+html[data-theme="1998"] .nav-link {
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: #0000cc;
+  text-decoration: underline;
+  text-shadow: none;
+  font-size: 0.92rem;
+  padding: 7px 8px;
+}
+
+html[data-theme="1998"] .nav-link:hover {
+  background: #c9d4f2;
+  border-color: #06136b;
+  color: #000080;
+}
+
+html[data-theme="1998"] .nav-link.is-active {
+  border: 1px solid #06136b;
+  background: #c4ccf0;
+  color: #06136b;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+/* 1998 Hero (Pixelli CRT Görseli) */
+html[data-theme="1998"] .hero-card {
+  border: 2px solid #596373;
+  border-radius: 0;
+  background-color: #f4f5f7;
+  background-image: none;
+  box-shadow: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  gap: 16px;
+}
+
+html[data-theme="1998"] .hero-aero-fx {
+  display: none !important;
+}
+
+html[data-theme="1998"] .hero-content {
+  width: auto;
+  max-width: 62%;
+  padding: 4px 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+html[data-theme="1998"] .hero-retro-visual {
+  display: block;
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+html[data-theme="1998"] .hero-title {
+  color: #06136b;
+  text-shadow: none;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+html[data-theme="1998"] .hero-name {
+  color: #111111;
+}
+
+html[data-theme="1998"] .hero-tagline {
+  color: #333333;
+}
+
+/* 1998 Paneller ve Kartlar */
+html[data-theme="1998"] .aero-panel,
+html[data-theme="1998"] .subpage-hero,
+html[data-theme="1998"] .error-window {
+  border: 2px solid #596373;
+  border-radius: 0;
+  background: #f5f5f2;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .subpage-hero::before {
+  display: none;
+}
+
+html[data-theme="1998"] .panel-header,
+html[data-theme="1998"] .panel-header-green,
+html[data-theme="1998"] .error-titlebar {
+  border-bottom: 2px solid #596373;
+  background: #c8d2f4;
+  box-shadow: none;
+  color: #06136b;
+  text-shadow: none;
+}
+
+html[data-theme="1998"] .panel-title,
+html[data-theme="1998"] .subpage-title {
+  color: #06136b;
+  text-shadow: none;
+}
+
+html[data-theme="1998"] .project-card,
+html[data-theme="1998"] .museum-card,
+html[data-theme="1998"] .interest-card,
+html[data-theme="1998"] .skill-category,
+html[data-theme="1998"] .meta-row,
+html[data-theme="1998"] .project-detail-card,
+html[data-theme="1998"] .museum-detail-card,
+html[data-theme="1998"] .cafe-topic-card,
+html[data-theme="1998"] .media-card,
+html[data-theme="1998"] .contact-card,
+html[data-theme="1998"] .portal-link-row,
+html[data-theme="1998"] .era-option {
+  border: 1px solid #7f8794;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .project-meta-grid,
+html[data-theme="1998"] .device-frame,
+html[data-theme="1998"] .project-icon-box,
+html[data-theme="1998"] .profile-emblem,
+html[data-theme="1998"] .kaguchan-corner,
+html[data-theme="1998"] .kaguchan-badge,
+html[data-theme="1998"] .philosophy-quote,
+html[data-theme="1998"] .skill-tag,
+html[data-theme="1998"] .status-badge,
+html[data-theme="1998"] .era-pill,
+html[data-theme="1998"] .source-pending,
+html[data-theme="1998"] .error-hint {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .card-title,
+html[data-theme="1998"] .card-title-link,
+html[data-theme="1998"] .portal-link-row {
+  color: #0000cc;
+  text-decoration: underline;
+}
+
+html[data-theme="1998"] .era-option.is-active {
+  border: 2px solid #06136b;
+  background: #c9d8f8;
+}
+
+html[data-theme="1998"] .era-radio:checked + .era-radio-ui {
+  border-color: #06136b;
+}
+
+html[data-theme="1998"] .era-radio:checked + .era-radio-ui::after {
+  background: #06136b;
+}
+
+/* 1998 Butonlar */
+html[data-theme="1998"] .btn-aero-primary,
+html[data-theme="1998"] .btn-aero-secondary {
+  border: 2px outset #ffffff;
+  border-radius: 0;
+  background: #d8dbe2;
+  color: #0000cc;
+  text-decoration: underline;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .btn-aero-primary:hover,
+html[data-theme="1998"] .btn-aero-secondary:hover {
+  background: #c8d2f4;
+  color: #000080;
+}
+
+html[data-theme="1998"] .photo-pending-badge {
+  background: #06136b;
+}
+
+/* 1998 Footer */
+html[data-theme="1998"] .site-footer {
+  border: 2px solid #596373;
+  border-radius: 0;
+  background: #e6e7ea;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .theme-chip {
+  border: 1px solid #596373;
+  border-radius: 0;
+  background: #ffffff;
+  color: #0000cc;
+}
+
+html[data-theme="1998"] .theme-chip.is-active {
+  background: #06136b;
+  color: #ffe24a;
+  border-color: #06136b;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="1998"] .site-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  html[data-theme="1998"] .header-controls {
+    gap: 6px;
+  }
+
+  html[data-theme="1998"] .nav-toggle {
+    padding: 4px 8px;
+  }
+
+  html[data-theme="1998"] .hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    padding-bottom: 16px;
+    min-height: 0;
+  }
+
+  html[data-theme="1998"] .hero-content {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  html[data-theme="1998"] .hero-retro-visual {
+    width: 120px;
+    height: 120px;
+    margin: 6px auto 0;
+  }
+}
+
+/* ==========================================================================
+   2014 — DIGITAL CULTURE (Flat Design, Japon Dijital Kültürü Paleti)
+   ========================================================================== */
+html[data-theme="2014"] {
+  --portal-blue: #1d2d44;
+  --portal-blue-dark: #132033;
+  --portal-blue-light: #344966;
+  --sky-glass: #7fd4c9;
+  --aero-green: #f29cb8;
+  --aero-green-dark: #d97697;
+  --ice-white: #f7f5ee;
+  --silver: #d4d0c5;
+  --deep-marine: #1d2d44;
+  --muted-marine: #44556b;
+}
+
+html[data-theme="2014"] body {
+  background-color: #1d2d44;
+  background-image: none;
+  background-attachment: scroll;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .portal-shell {
+  padding: 10px 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: #1d2d44;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="2014"] .sprite-icon {
+  background-image: url('../assets/icons/flat-sprites-2014.webp');
+}
+
+/* 2014 Üst Başlık */
+html[data-theme="2014"] .site-header {
+  border: 0;
+  border-bottom: 2px solid #7fd4c9;
+  border-radius: 0;
+  background: #1d2d44;
+  box-shadow: none;
+  padding: 10px 8px 12px;
+}
+
+html[data-theme="2014"] .site-header::before {
+  display: none;
+}
+
+html[data-theme="2014"] .brand-wordmark {
+  display: none;
+}
+
+html[data-theme="2014"] .brand-wordmark-text {
+  display: inline-block;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+html[data-theme="2014"] .brand-tld {
+  color: #f29cb8;
+}
+
+html[data-theme="2014"] .brand-subtitle {
+  color: #e6eef7;
+  font-size: 0.94rem;
+}
+
+html[data-theme="2014"] .header-divider {
+  background: rgba(127, 212, 201, 0.55);
+}
+
+html[data-theme="2014"] .lang-item {
+  color: #c8d5e5;
+}
+
+html[data-theme="2014"] .lang-item.is-active {
+  color: #f29cb8;
+  background: transparent;
+}
+
+html[data-theme="2014"] .lang-btn {
+  color: #c8d5e5;
+}
+
+html[data-theme="2014"] .lang-btn.is-active {
+  color: #f29cb8;
+  background: transparent;
+}
+
+html[data-theme="2014"] .lang-btn:hover:not(:disabled) {
+  color: #7fd4c9;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="2014"] .sound-btn,
+html[data-theme="2014"] .motion-btn,
+html[data-theme="2014"] .nav-toggle {
+  border: 1px solid #4e6685;
+  border-radius: 6px;
+  background: #2c3f59;
+  color: #e8eef6;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .motion-btn.is-motion-active {
+  border-color: #7fd4c9;
+  background: #7fd4c9;
+  color: #16283d;
+}
+
+/* 2014 Navigasyon */
+html[data-theme="2014"] .site-nav {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #344966;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+html[data-theme="2014"] .nav-list {
+  gap: 0;
+}
+
+html[data-theme="2014"] .nav-item + .nav-item::before {
+  top: 24%;
+  bottom: 24%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+html[data-theme="2014"] .nav-link {
+  border: 0;
+  border-radius: 0;
+  color: #eef4fa;
+  text-shadow: none;
+  padding: 10px 10px;
+}
+
+html[data-theme="2014"] .nav-link:hover {
+  background: #425a7c;
+}
+
+html[data-theme="2014"] .nav-link.is-active {
+  background: #f29cb8;
+  color: #1d2d44;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* 2014 Hero (digital-hero-2014.webp) */
+html[data-theme="2014"] .hero-card {
+  border: 2px solid #7fd4c9;
+  border-radius: 8px;
+  background-color: #2f4260;
+  background-image: url('../assets/images/digital-hero-2014.webp');
+  background-position: right center;
+  background-size: cover;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .hero-aero-fx {
+  display: none !important;
+}
+
+html[data-theme="2014"] .hero-content {
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(29, 45, 68, 0.94) 0%,
+    rgba(29, 45, 68, 0.86) 66%,
+    rgba(29, 45, 68, 0) 100%
+  );
+}
+
+html[data-theme="2014"] .hero-title {
+  color: #f7f5ee;
+  text-shadow: none;
+}
+
+html[data-theme="2014"] .hero-name {
+  color: #f29cb8;
+}
+
+html[data-theme="2014"] .hero-tagline {
+  color: #d9e6f2;
+}
+
+/* 2014 Butonlar */
+html[data-theme="2014"] .btn-aero-primary {
+  border: 0;
+  border-radius: 6px;
+  background: #f29cb8;
+  color: #1d2d44;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .btn-aero-primary:hover {
+  background: #f7b0c7;
+  filter: none;
+}
+
+html[data-theme="2014"] .btn-aero-secondary {
+  border: 1.5px solid #1d2d44;
+  border-radius: 6px;
+  background: #f7f5ee;
+  color: #1d2d44;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .btn-aero-secondary:hover {
+  background: #7fd4c9;
+  border-color: #1d2d44;
+}
+
+/* 2014 Paneller ve Kartlar (Flat Cream + Turquoise Headers) */
+html[data-theme="2014"] .aero-panel,
+html[data-theme="2014"] .subpage-hero,
+html[data-theme="2014"] .error-window {
+  border: 0;
+  border-radius: 8px;
+  background: #f7f5ee;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .subpage-hero::before {
+  display: none;
+}
+
+html[data-theme="2014"] .subpage-hero {
+  border-left: 6px solid #f29cb8;
+}
+
+html[data-theme="2014"] .panel-header,
+html[data-theme="2014"] .panel-header-green,
+html[data-theme="2014"] .error-titlebar {
+  border-bottom: 0;
+  background: #7fd4c9;
+  color: #1d2d44;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+html[data-theme="2014"] .panel-title,
+html[data-theme="2014"] .subpage-title {
+  color: #1d2d44;
+  text-shadow: none;
+}
+
+html[data-theme="2014"] .project-card,
+html[data-theme="2014"] .museum-card,
+html[data-theme="2014"] .interest-card,
+html[data-theme="2014"] .skill-category,
+html[data-theme="2014"] .meta-row,
+html[data-theme="2014"] .project-detail-card,
+html[data-theme="2014"] .museum-detail-card,
+html[data-theme="2014"] .cafe-topic-card,
+html[data-theme="2014"] .media-card,
+html[data-theme="2014"] .contact-card,
+html[data-theme="2014"] .portal-link-row,
+html[data-theme="2014"] .era-option {
+  border: 1px solid #d4d0c5;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .era-option.is-active {
+  border-color: #d97697;
+  background: #f29cb8;
+}
+
+html[data-theme="2014"] .era-radio:checked + .era-radio-ui {
+  border-color: #1d2d44;
+}
+
+html[data-theme="2014"] .era-radio:checked + .era-radio-ui::after {
+  background: #1d2d44;
+}
+
+html[data-theme="2014"] .philosophy-quote {
+  border-color: #d97697;
+  border-left-color: #f29cb8;
+  background: #fdf0f4;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .philosophy-quote p {
+  color: #6b243d;
+}
+
+html[data-theme="2014"] .profile-emblem,
+html[data-theme="2014"] .kaguchan-badge {
+  background: #1d2d44;
+  border-color: #f29cb8;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .skill-tag {
+  background: #e6f6f4;
+  border-color: #7fd4c9;
+  color: #1d2d44;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .project-meta-grid {
+  background: #f7f5ee;
+  border-color: #d4d0c5;
+}
+
+html[data-theme="2014"] .kaguchan-corner {
+  border-color: #f29cb8;
+  background: #fdf0f4;
+}
+
+html[data-theme="2014"] .media-card {
+  border-left-color: #f29cb8;
+  background: #ffffff;
+}
+
+html[data-theme="2014"] .media-card-blue {
+  border-left-color: #7fd4c9;
+  background: #ffffff;
+}
+
+html[data-theme="2014"] .photo-pending-badge {
+  background: rgba(29, 45, 68, 0.88);
+}
+
+/* 2014 Footer */
+html[data-theme="2014"] .site-footer {
+  border: 0;
+  border-top: 2px solid #7fd4c9;
+  border-radius: 0;
+  background: #1d2d44;
+  box-shadow: none;
+  color: #f7f5ee;
+}
+
+html[data-theme="2014"] .footer-text,
+html[data-theme="2014"] html[data-theme="2014"] .theme-chip {
+  border: 1px solid #4e6685;
+  border-radius: 4px;
+  background: #2c3f59;
+  color: #eef4fa;
+}
+
+html[data-theme="2014"] .theme-chip.is-active {
+  border-color: #f29cb8;
+  background: #f29cb8;
+  color: #1d2d44;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="2014"] .hero-card {
+    background-position: 82% bottom;
+  }
+
+  html[data-theme="2014"] .hero-content {
+    background: linear-gradient(
+      180deg,
+      rgba(29, 45, 68, 0.94) 0%,
+      rgba(29, 45, 68, 0.82) 70%,
+      rgba(29, 45, 68, 0) 100%
+    );
+  }
+}
+
+/* ==========================================================================
+   F9.1b — Era refinement
+   Three original Hazeyn.net interpretations of classic desktop visual eras.
+   No operating-system logos, exact system windows or copied UI assets.
+   ========================================================================== */
+
+/* 1998 — teal desktop field, silver control surfaces and inset information wells. */
+html[data-theme="1998"] {
+  --font-ui: Tahoma, Verdana, Arial, sans-serif;
+  --silver: #858585;
+  --deep-marine: #171a19;
+  --muted-marine: #343a37;
+  --sky-glass: #edcf45;
+}
+
+html[data-theme="1998"] body {
+  background-color: #08766d;
+  background-image: repeating-linear-gradient(135deg, rgba(5, 53, 55, 0.045) 0 1px, transparent 1px 5px);
+  background-size: auto;
+  background-position: center;
+}
+
+html[data-theme="1998"] .portal-shell {
+  background: #d4d0c8;
+  border: 2px solid;
+  border-color: #f7f7f4 #51534f #51534f #f7f7f4;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #8c8e89, 3px 3px 0 rgba(0, 36, 34, 0.34);
+}
+
+html[data-theme="1998"] .site-header {
+  background: linear-gradient(100deg, #172b60 0%, #195c87 65%, #297d95 100%);
+  border-color: #e6e5df #535956 #535956 #fff;
+  box-shadow: inset 1px 1px rgba(255,255,255,.23);
+}
+
+html[data-theme="1998"] .site-nav,
+html[data-theme="1998"] .site-footer {
+  background: #d4d0c8;
+  border: 2px solid;
+  border-color: #fff #565955 #565955 #fff;
+}
+
+html[data-theme="1998"] .nav-link {
+  color: #182b4b;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+html[data-theme="1998"] .nav-link:hover,
+html[data-theme="1998"] .nav-link.is-active {
+  border: 2px solid;
+  border-color: #767973 #fff #fff #767973;
+  background: #bdbdb4;
+  color: #102648;
+  box-shadow: inset 1px 1px #a1a59c;
+}
+
+html[data-theme="1998"] .aero-panel,
+html[data-theme="1998"] .subpage-hero,
+html[data-theme="1998"] .error-window,
+html[data-theme="1998"] .hero-card {
+  background-color: #edece5;
+  border: 2px solid;
+  border-color: #fff #555951 #555951 #fff;
+  box-shadow: inset 1px 1px #f9f8f1, inset -1px -1px #aaa99f;
+}
+
+html[data-theme="1998"] .panel-header,
+html[data-theme="1998"] .error-titlebar {
+  background: linear-gradient(100deg, #1a2d62 0%, #286e91 100%);
+  border-bottom: 1px solid #4c5355;
+  color: #fff;
+}
+
+html[data-theme="1998"] .panel-header-green {
+  background: linear-gradient(100deg, #15564d, #317c6e);
+}
+
+html[data-theme="1998"] .panel-title,
+html[data-theme="1998"] .error-titlebar {
+  color: #fff;
+  text-shadow: 0 1px 0 #172c36;
+}
+
+html[data-theme="1998"] .panel-header .panel-icon-svg,
+html[data-theme="1998"] .panel-header .panel-sprite {
+  background-color: #dce4dc;
+  border: 1px solid #a7bab8;
+}
+
+html[data-theme="1998"] .panel-header::after {
+  content: '';
+  width: 22px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+html[data-theme="1998"] .project-card,
+html[data-theme="1998"] .museum-card,
+html[data-theme="1998"] .interest-card,
+html[data-theme="1998"] .project-detail-card,
+html[data-theme="1998"] .museum-detail-card,
+html[data-theme="1998"] .cafe-topic-card,
+html[data-theme="1998"] .contact-card,
+html[data-theme="1998"] .device-frame,
+html[data-theme="1998"] .era-option {
+  border: 2px solid;
+  border-color: #85877f #fff #fff #85877f;
+  background-color: #fff;
+}
+
+html[data-theme="1998"] .btn-aero-primary,
+html[data-theme="1998"] .btn-aero-secondary,
+html[data-theme="1998"] .theme-chip {
+  border: 2px solid;
+  border-color: #fff #51544e #51544e #fff;
+  background: #d4d0c8;
+  color: #16263d;
+  text-decoration: none;
+  box-shadow: inset 1px 1px #efeee9;
+}
+
+html[data-theme="1998"] .btn-aero-primary:active,
+html[data-theme="1998"] .btn-aero-secondary:active,
+html[data-theme="1998"] .theme-chip.is-active {
+  border-color: #51544e #fff #fff #51544e;
+  background: #bfc1b8;
+  color: #16263d;
+  box-shadow: inset 1px 1px #8a8c85;
+}
+
+/* 2007 — an early Aero-era portal with the richer translucency and glass
+   framing associated with the later 2009 desktop generation. */
+html[data-theme="2007"] {
+  --font-ui: 'Segoe UI', 'Trebuchet MS', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-shell: 14px;
+  --radius-panel: 10px;
+  --radius-card: 8px;
+}
+
+html[data-theme="2007"] .portal-shell {
+  border-color: rgba(255, 255, 255, .96);
+  background: linear-gradient(130deg, rgba(247,253,255,.84), rgba(172,218,244,.54) 48%, rgba(233,250,247,.77));
+  box-shadow: 0 18px 46px rgba(9,45,78,.35), 0 0 0 1px rgba(48,112,160,.52), inset 0 0 0 2px rgba(255,255,255,.48);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+
+html[data-theme="2007"] .site-header {
+  border-color: rgba(76,132,174,.76);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(225,244,255,.85) 47%, rgba(177,218,247,.7) 51%, rgba(244,253,255,.91));
+  box-shadow: 0 2px 8px rgba(17,56,89,.21), inset 0 0 0 1px rgba(255,255,255,.82);
+}
+
+html[data-theme="2007"] .site-nav {
+  border-color: #497da7;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #bfdef3 0%, #93bfdf 46%, #6098c3 50%, #84b7dc 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 3px 7px rgba(25,67,108,.22);
+}
+
+html[data-theme="2007"] .nav-link {
+  color: #123951;
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  border-radius: 5px;
+}
+
+html[data-theme="2007"] .nav-link:hover,
+html[data-theme="2007"] .nav-link.is-active {
+  color: #103c5d;
+  background: linear-gradient(180deg, #fff, #d8f2ff 47%, #a8d9f7 51%, #d8f2ff);
+  border-color: #6398c1;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.92), 0 2px 7px rgba(20,75,118,.23);
+}
+
+html[data-theme="2007"] .aero-panel,
+html[data-theme="2007"] .subpage-hero,
+html[data-theme="2007"] .error-window {
+  border-color: #83aecf;
+  box-shadow: 0 3px 11px rgba(20,68,110,.19), inset 0 0 0 1px rgba(255,255,255,.96);
+}
+
+html[data-theme="2007"] .panel-header {
+  background: linear-gradient(180deg, #f8fdff, #d8ecfc 48%, #bad9f1 52%, #e0f1fc);
+  border-bottom-color: #98bddd;
+}
+
+html[data-theme="2007"] .panel-header-green {
+  background: linear-gradient(180deg, #fbfff8, #def1d2 48%, #bedfa9 52%, #e4f4d8);
+  border-bottom-color: #a8c999;
+}
+
+html[data-theme="2007"] .site-footer {
+  border-color: #91b9d5;
+  background: linear-gradient(180deg, rgba(252,255,255,.89), rgba(196,226,244,.81));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.82);
+}
+
+/* 2014 — flat, tile-like blocks and high-contrast accent rails. */
+html[data-theme="2014"] {
+  --font-ui: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --portal-blue: #135b88;
+  --portal-blue-dark: #103b5d;
+  --sky-glass: #39b8c4;
+  --deep-marine: #153248;
+  --muted-marine: #4a5c6d;
+}
+
+html[data-theme="2014"] body {
+  background: linear-gradient(135deg, #142d44 0%, #20465b 55%, #194e5c 100%);
+}
+
+html[data-theme="2014"] .portal-shell {
+  background: #173346;
+}
+
+html[data-theme="2014"] .site-header {
+  border-bottom: 3px solid #55c6c5;
+  background: #173346;
+}
+
+html[data-theme="2014"] .brand-wordmark-text {
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+html[data-theme="2014"] .site-nav,
+html[data-theme="2014"] .sound-btn,
+html[data-theme="2014"] .motion-btn,
+html[data-theme="2014"] .nav-toggle {
+  border-radius: 0;
+}
+
+html[data-theme="2014"] .site-nav {
+  background: transparent;
+  overflow: visible;
+}
+
+html[data-theme="2014"] .nav-list {
+  gap: 4px;
+}
+
+html[data-theme="2014"] .nav-item + .nav-item::before {
+  display: none;
+}
+
+html[data-theme="2014"] .nav-link {
+  background: #274e66;
+  border: 0;
+  border-bottom: 3px solid #54b4ba;
+  color: #fff;
+  font-weight: 500;
+}
+
+html[data-theme="2014"] .nav-item:nth-child(3n+2) .nav-link { border-bottom-color: #85a9e7; }
+html[data-theme="2014"] .nav-item:nth-child(3n) .nav-link { border-bottom-color: #df9eb6; }
+
+html[data-theme="2014"] .nav-link:hover {
+  background: #32647c;
+}
+
+html[data-theme="2014"] .nav-link.is-active {
+  background: #126e7b;
+  border-bottom-color: #7fe0dc;
+  color: #fff;
+}
+
+html[data-theme="2014"] .hero-card,
+html[data-theme="2014"] .aero-panel,
+html[data-theme="2014"] .subpage-hero,
+html[data-theme="2014"] .error-window,
+html[data-theme="2014"] .project-card,
+html[data-theme="2014"] .museum-card,
+html[data-theme="2014"] .interest-card,
+html[data-theme="2014"] .project-detail-card,
+html[data-theme="2014"] .museum-detail-card,
+html[data-theme="2014"] .cafe-topic-card,
+html[data-theme="2014"] .media-card,
+html[data-theme="2014"] .contact-card,
+html[data-theme="2014"] .era-option,
+html[data-theme="2014"] .btn-aero-primary,
+html[data-theme="2014"] .btn-aero-secondary,
+html[data-theme="2014"] .theme-chip {
+  border-radius: 0;
+}
+
+html[data-theme="2014"] .aero-panel,
+html[data-theme="2014"] .subpage-hero,
+html[data-theme="2014"] .error-window {
+  background: #f5f8fa;
+}
+
+html[data-theme="2014"] .panel-header,
+html[data-theme="2014"] .error-titlebar {
+  background: #1a658c;
+  color: #fff;
+}
+
+html[data-theme="2014"] .panel-header-green {
+  background: #136c70;
+}
+
+html[data-theme="2014"] .panel-title,
+html[data-theme="2014"] .error-titlebar {
+  color: #fff;
+  font-weight: 600;
+}
+
+html[data-theme="2014"] .panel-header .panel-icon-svg,
+html[data-theme="2014"] .panel-header .panel-sprite {
+  background-color: #d7ebef;
+}
+
+html[data-theme="2014"] .project-card,
+html[data-theme="2014"] .museum-card,
+html[data-theme="2014"] .interest-card {
+  border: 1px solid #d1dde4;
+  border-top: 3px solid #218996;
+  background: #fff;
+}
+
+html[data-theme="2014"] .project-card:nth-child(3n+2),
+html[data-theme="2014"] .museum-card:nth-child(3n+2),
+html[data-theme="2014"] .interest-card:nth-child(3n+2) {
+  border-top-color: #567eb1;
+}
+
+html[data-theme="2014"] .project-card:nth-child(3n),
+html[data-theme="2014"] .museum-card:nth-child(3n),
+html[data-theme="2014"] .interest-card:nth-child(3n) {
+  border-top-color: #b76a8f;
+}
+
+html[data-theme="2014"] .btn-aero-primary {
+  background: #126e7b;
+  color: #fff;
+}
+html[data-theme="2014"] .btn-aero-primary:hover { background: #0b5965; }
+
+html[data-theme="2014"] .site-footer {
+  background: #173346;
+  border-top-color: #55c6c5;
+}
+
+html[data-theme="1998"][lang="ja"],
+html[data-theme="2007"][lang="ja"],
+html[data-theme="2014"][lang="ja"] {
+  --font-ui: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
+}

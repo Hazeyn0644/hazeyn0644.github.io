@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="2007" data-page="contact">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim — Hazeyn.net</title>
+  <meta name="description" content="Hamza Baybars Boyraz’ın kişisel profilleri ve proje bağlantıları.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/audio.css">
+  <link rel="stylesheet" href="css/easter-eggs.css">
+  <link rel="stylesheet" href="css/workshop.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/personal.css">
+  <link rel="stylesheet" href="css/portal-tools.css">
+  <link rel="stylesheet" href="css/diary.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/themes.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/easter-eggs.js" defer></script>
+  <script src="js/workshop.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/personal.js" defer></script>
+  <script src="js/portal-tools.js" defer></script>
+  <script src="js/diary.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">İçeriğe atla</a>
+
+  <div class="portal-shell">
+    <!-- Üst Başlık / Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html" aria-label="Hazeyn.net Ana Sayfa" data-i18n-aria-label="common.brandAria">
+          <img
+            class="brand-wordmark"
+            src="assets/branding/hazeyn-wordmark-v1.webp"
+            alt="Hazeyn.net"
+            width="2172"
+            height="724"
+          >
+          <span class="brand-wordmark-text" aria-hidden="true">Hazeyn<span class="brand-tld">.net</span></span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle">Personal Internet Portal</span>
+      </div>
+
+      <div class="header-controls">
+        <nav class="lang-switch" aria-label="Dil seçimi" data-i18n-aria-label="common.langNavAria">
+          <button
+            type="button"
+            class="lang-item lang-btn is-active"
+            lang="tr"
+            data-lang-select="tr"
+            aria-pressed="true"
+          >TR</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="en"
+            data-lang-select="en"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >EN</button>
+          <span class="control-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-item lang-btn"
+            lang="ja"
+            data-lang-select="ja"
+            aria-pressed="false"
+            disabled
+            title="Dil seçimi için JavaScript gereklidir"
+          >日本語</button>
+        </nav>
+
+        <span class="header-divider control-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="motion-btn"
+          aria-pressed="true"
+          title="Animasyonları kapat"
+        >
+          <svg class="icon-svg icon-motion" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3l2.1 5.6L20 10.7l-5.9 2.1L12 18.4l-2.1-5.6L4 10.7l5.9-2.1L12 3z" fill="currentColor"/>
+          </svg>
+          <span class="motion-btn-label" data-i18n="common.motionOn">Animasyon: Açık</span>
+        </button>
+
+        <button
+          type="button"
+          class="sound-btn"
+          aria-controls="sound-panel"
+          aria-expanded="false"
+          disabled
+          aria-label="Ses sistemi (yakında)"
+          data-i18n-aria-label="common.soundAria"
+          title="Ses sistemi sonraki aşamada eklenecek"
+          data-i18n-title="common.soundTitle"
+        >
+          <svg class="icon-svg icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          data-i18n-aria-label="common.menuAria"
+        >
+          <svg class="icon-svg icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-toggle-label" data-i18n="common.menuLabel">Menü</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hazeyn Sound System Paneli (F6.2a) -->
+    <section id="sound-panel" class="sound-panel" aria-labelledby="sound-panel-title" hidden>
+      <div class="sound-panel-header">
+        <div class="sound-panel-title-group">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="sound-panel-title" class="sound-panel-title" data-i18n="sound.panelTitle">Hazeyn Sound System</h2>
+        </div>
+        <button
+          type="button"
+          id="sound-close-btn"
+          class="sound-close-btn"
+          aria-label="Ses panelini kapat"
+          data-i18n-aria-label="sound.closeAria"
+        >×</button>
+      </div>
+
+      <div class="sound-panel-body">
+        <p id="sound-status" class="sound-status-banner" role="status">Müzik ve efektler isteğe bağlıdır. Tercihleriniz bu tarayıcıda saklanır.</p>
+
+        <div class="sound-grid">
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.musicLabel">Ortam Müziği</span>
+              <span id="sound-music-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p id="sound-track-name" class="sound-card-meta">Digital Paradise</p>
+            <p id="sound-track-era" class="sound-card-sub">2007 • MP3</p>
+            <button type="button" id="sound-music-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <span class="sound-card-label" data-i18n="sound.sfxLabel">Arayüz Efektleri</span>
+              <span id="sound-sfx-state" class="sound-state-pill">Kapalı</span>
+            </div>
+            <p class="sound-card-meta" data-i18n="sound.sfxDesc">Glass Click</p>
+            <p class="sound-card-sub" data-i18n="sound.format">MP3</p>
+            <button type="button" id="sound-sfx-toggle" class="sound-toggle-btn" aria-pressed="false" disabled>Kapalı</button>
+          </div>
+
+          <div class="sound-card">
+            <div class="sound-card-head">
+              <label for="sound-volume-slider" class="sound-card-label" data-i18n="sound.volumeLabel">Ses Seviyesi</label>
+              <span id="sound-volume-value" class="sound-volume-value">50%</span>
+            </div>
+            <div class="sound-volume-row">
+              <input
+                id="sound-volume-slider"
+                class="sound-volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Ses seviyesi"
+                data-i18n-aria-label="sound.volumeAria"
+              >
+            </div>
+            <button type="button" id="sound-mute-btn" class="sound-mute-btn" aria-pressed="false" data-i18n="sound.mute">Sessize Al</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ana Navigasyon Çubuğu -->
+    <nav id="primary-nav" class="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="common.navAria">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-i18n="common.nav.home">Ana Sayfa</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html" data-i18n="common.nav.about">Hakkımda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="projects.html" data-i18n="common.nav.projects">Projeler</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="museum.html" data-i18n="common.nav.museum">Retro Müze</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="cafe.html" data-i18n="common.nav.cafe">Internet Café</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link is-active" href="contact.html" aria-current="page" data-i18n="common.nav.contact">İletişim</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <main id="main-content" class="subpage-main">
+      <section class="subpage-hero" aria-labelledby="contact-page-title">
+        <div class="subpage-hero-inner">
+          <div class="sprite-icon sprite-link museum-hero-sprite" role="img" aria-label="Bağlantılar zincir ikonu"></div>
+          <div class="subpage-hero-copy">
+            <h1 id="contact-page-title" class="subpage-title" data-i18n="contact.title">İletişim</h1>
+            <p class="subpage-subtitle" data-i18n="contact.subtitle">Kişisel profillerim, teknik topluluklar ve açık kaynak projelerime ait bağlantılarım.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="aero-panel" id="social-hub" aria-labelledby="verified-links-heading">
+        <div class="panel-header panel-header-green">
+          <span class="sprite-icon sprite-link panel-sprite" aria-hidden="true"></span>
+          <h2 id="verified-links-heading" class="panel-title" data-i18n="portal.social.heading">İnternetteki Bağlantılarım</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="contact-cards-grid">
+            <article class="contact-card">
+              <div class="contact-card-head">
+                <svg class="link-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.94c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/>
+                </svg>
+                <h3>GitHub</h3>
+              </div>
+              <p class="contact-card-desc" data-i18n="contact.github.desc">Açık kaynak projeler ve kamuya açık kod depoları için kişisel GitHub profilim.</p>
+              <span class="contact-url-text">github.com/Hazeyn0644</span>
+              <a class="btn-aero-primary btn-aero-compact" href="https://github.com/Hazeyn0644" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.github.btn">GitHub Profilini Aç</span>
+                <span class="btn-arrow" aria-hidden="true">›</span>
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card-head">
+                <span class="sprite-icon sprite-terminal link-sprite" aria-hidden="true"></span>
+                <h3>KaguraLinux</h3>
+              </div>
+              <p class="contact-card-desc" data-i18n="contact.kagura.desc">Aktif açık kaynak Linux dağıtım projemin resmi web sitesi.</p>
+              <span class="contact-url-text">kaguralinux.com.tr</span>
+              <a class="btn-aero-primary btn-aero-compact" href="https://kaguralinux.com.tr/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.kagura.btn">Resmi Siteyi Aç</span>
+                <span class="btn-arrow" aria-hidden="true">›</span>
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card-head">
+                <span class="sprite-icon sprite-cpu link-sprite" aria-hidden="true"></span>
+                <h3>KaguraLinux GitHub</h3>
+              </div>
+              <p class="contact-card-desc" data-i18n="contact.kagurarepo.desc">KaguraLinux projesinin kaynak deposu ve issue / geliştirme sayfası.</p>
+              <span class="contact-url-text">github.com/Hazeyn0644/KaguraLinux</span>
+              <a class="btn-aero-secondary" href="https://github.com/Hazeyn0644/KaguraLinux" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.kagurarepo.btn">Depoyu İncele</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </article>
+
+            <article class="contact-card social-contact-card">
+              <div class="contact-card-head"><span class="social-glyph social-instagram" aria-hidden="true">IG</span><h3>Instagram</h3></div>
+              <p class="contact-card-desc" data-i18n="portal.social.instagram">Kişisel paylaşımlar ve günlük dijital hayat.</p>
+              <span class="contact-url-text">hbboyraz1299</span>
+              <a class="btn-aero-primary btn-aero-compact" href="https://www.instagram.com/hbboyraz1299/" target="_blank" rel="noopener noreferrer"><span data-i18n="portal.social.open">Profili aç</span><span class="sr-only"> — Instagram</span><span class="btn-arrow" aria-hidden="true">›</span></a>
+            </article>
+            <article class="contact-card social-contact-card">
+              <div class="contact-card-head"><span class="social-glyph social-linkedin" aria-hidden="true">LI</span><h3>LinkedIn</h3></div>
+              <p class="contact-card-desc" data-i18n="portal.social.linkedin">Eğitim, mesleki gelişim ve bilişim alanındaki çalışmalarım.</p>
+              <span class="contact-url-text">Hamza Baybars Boyraz</span>
+              <a class="btn-aero-primary btn-aero-compact" href="https://tr.linkedin.com/in/hamza-baybars-boyraz-bb7aa8279" target="_blank" rel="noopener noreferrer"><span data-i18n="portal.social.open">Profili aç</span><span class="sr-only"> — LinkedIn</span><span class="btn-arrow" aria-hidden="true">›</span></a>
+            </article>
+            <article class="contact-card social-contact-card">
+              <div class="contact-card-head"><span class="social-glyph social-technopat" aria-hidden="true">TS</span><h3>Technopat Sosyal</h3></div>
+              <p class="contact-card-desc" data-i18n="portal.social.technopat">Donanım, işletim sistemleri ve teknik topluluk tartışmaları.</p>
+              <span class="contact-url-text">Hazeyn0644</span>
+              <a class="btn-aero-primary btn-aero-compact" href="https://www.technopat.net/sosyal/uye/hazeyn_44.325184/" target="_blank" rel="noopener noreferrer"><span data-i18n="portal.social.open">Profili aç</span><span class="sr-only"> — Technopat Sosyal</span><span class="btn-arrow" aria-hidden="true">›</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi / Footer -->
+    <footer class="site-footer">
+      <p class="footer-text">© 2026 Hazeyn.net</p>
+    </footer>
+  </div>
+
+    <aside id="hazeyn-control-center" class="desk-bar js-only" aria-label="Hazeyn Kontrol Merkezi" data-i18n-aria-label="personal.dockAria">
+      <div class="desk-launcher-wrap">
+        <button type="button" id="desk-launcher" class="desk-launcher" aria-controls="desk-launch-menu" aria-expanded="false" aria-label="Araçlar menüsünü aç veya kapat" data-i18n-aria-label="personal.launcher">
+          <span class="desk-monogram" aria-hidden="true">H</span><span class="desk-launcher-name" data-i18n="personal.tools">Araçlar</span>
+        </button>
+        <nav id="desk-launch-menu" class="desk-launch-menu" aria-label="Araçlar ve özel bölümler" data-i18n-aria-label="personal.launcherNav" hidden>
+          <div class="desk-menu-title" data-i18n="personal.launcherNav">Araçlar ve özel bölümler</div>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="search"><span data-i18n="portal.search.title">Hazeyn Search</span><kbd>Ctrl / ⌘ K</kbd></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="saver"><span data-i18n="portal.saver.title">Ekran Koruyucusu</span></button>
+          <button type="button" class="desk-action portal-tool-button" data-portal-tool="passport"><span data-i18n="portal.pass.title">Dijital Ziyaretçi Pasaportu</span></button>
+          <a href="cafe.html#tech-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="diary.title">Dijital Günlük</span></a>
+          <a href="index.html#desktop-widgets"><span aria-hidden="true" class="desk-glyph">◷</span><span data-i18n="personal.widget.title">Masaüstü Araçları</span></a>
+          <a href="cafe.html#personal-gallery"><span aria-hidden="true" class="desk-glyph">▧</span><span data-i18n="personal.gallery.title">Web Estetikleri Galerisi</span></a>
+          <a href="cafe.html#personal-guestbook"><span aria-hidden="true" class="desk-glyph">✎</span><span data-i18n="personal.guestbook.title">Ziyaretçi Defteri</span></a>
+          <a href="cafe.html#personal-badges"><span aria-hidden="true" class="desk-glyph">▰</span><span data-i18n="personal.badges.title">Web Rozetleri</span></a>
+          <a href="cafe.html#personal-journal"><span aria-hidden="true" class="desk-glyph">▤</span><span data-i18n="personal.journal.title">Geliştirme Günlüğü</span></a>
+          <a href="cafe.html#bonus-log"><span aria-hidden="true" class="desk-glyph">✦</span><span data-i18n="personal.bonus.title">Bonus Keşifler</span></a>
+          <button type="button" class="desk-action" data-open-system hidden data-i18n="personal.system.title">Sistem Bilgisi</button>
+        </nav>
+      </div>
+      <div class="desk-context">
+        <span class="desk-page-name" data-desk-page>İletişim</span>
+      </div>
+      <div class="desk-tray">
+        <select id="desk-era-select" class="desk-era-select" aria-label="Dönem teması" data-i18n-aria-label="common.eraGroupAria">
+          <option value="1998">1998</option>
+          <option value="2007" selected>2007</option>
+          <option value="2014">2014</option>
+        </select>
+        <button type="button" class="desk-action desk-up" data-desk-top aria-label="Sayfanın başına dön" data-i18n-aria-label="personal.top" data-i18n-title="personal.top"><span aria-hidden="true">↑</span></button>
+        <time class="desk-time" data-local-time>--:--</time>
+      </div>
+    </aside>
+    <dialog id="desk-system-dialog" class="desk-dialog" aria-labelledby="desk-system-title">
+      <div class="desk-dialog-title"><h2 id="desk-system-title" data-i18n="personal.system.title">Sistem Bilgisi</h2><button type="button" class="desk-action" data-system-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <div class="desk-system-brand"><strong>H</strong><div><b>Hazeyn.net</b><p>Personal Internet Portal</p></div></div>
+        <dl class="desk-system-grid">
+          <div><dt><span data-i18n="personal.system.pages">Bağımsız HTML sayfası</span></dt><dd>7</dd></div>
+          <div><dt><span data-i18n="personal.system.themes">Dönem teması</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.languages">Desteklenen dil</span></dt><dd>3</dd></div>
+          <div><dt><span data-i18n="personal.system.audio">Özgün ses kaydı</span></dt><dd>4</dd></div>
+          <div><dt><span data-i18n="personal.system.stack">Teknolojiler</span></dt><dd>HTML5 · CSS3 · JS</dd></div>
+          <div><dt><span data-i18n="personal.system.active">Etkin dönem</span></dt><dd data-current-era>2007</dd></div>
+        </dl>
+        <p><span data-i18n="personal.system.note">Tamamen statik, özgün ve çevrimdışı çalışabilen kişisel portal.</span></p>
+      </div>
+    </dialog>
+    <dialog id="portal-search-dialog" class="desk-dialog portal-tool-dialog" aria-labelledby="portal-search-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.search.title" id="portal-search-title">Hazeyn Search</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <label for="portal-search-input"><span data-i18n="portal.search.label">Sitede ara</span></label>
+        <input id="portal-search-input" type="search" maxlength="100" autocomplete="off" placeholder="Proje, cihaz veya konu ara…" data-i18n-placeholder="portal.search.placeholder">
+        <p class="portal-help" data-i18n="portal.search.help">Yerel arama · İnternete sorgu gönderilmez.</p>
+        <p id="portal-search-status" role="status"></p>
+        <ul id="portal-search-results" class="portal-search-results"></ul>
+      </div>
+    </dialog>
+    <dialog id="portal-passport-dialog" class="desk-dialog portal-tool-dialog passport-dialog" aria-labelledby="portal-pass-title">
+      <div class="desk-dialog-title"><h2 data-i18n="portal.pass.title" id="portal-pass-title">Dijital Ziyaretçi Pasaportu</h2><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      <div class="desk-dialog-body">
+        <p class="portal-help" data-i18n="portal.pass.note">Dönemleri ziyaret ettikçe damgalar açılır. Ana ve bonus keşiflerin aynı kayıttan okunur.</p>
+        <label for="passport-nickname"><span data-i18n="portal.pass.name">Takma ad (isteğe bağlı)</span></label>
+        <input id="passport-nickname" type="text" maxlength="24" autocomplete="off">
+        <div class="passport-stamps" role="group" aria-label="1998, 2007, 2014">
+          <div class="passport-stamp" data-pass-era="1998"><strong>1998</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2007"><strong>2007</strong><span data-pass-state></span></div><div class="passport-stamp" data-pass-era="2014"><strong>2014</strong><span data-pass-state></span></div>
+        </div>
+        <div class="passport-counts"><p><span data-i18n="personal.widget.discoveries">Ana keşifler</span>: <b id="passport-main-count">0 / 3</b></p><p><span data-i18n="personal.widget.bonus">Bonus keşifler</span>: <b id="passport-bonus-count">0 / 5</b></p></div>
+        <canvas id="passport-preview" width="720" height="440" role="img" aria-label="Pasaport önizlemesi" data-i18n-aria-label="portal.pass.preview"></canvas>
+        <p id="passport-status" role="status"></p>
+        <button type="button" class="desk-action" id="passport-save" data-i18n="portal.pass.download">Pasaportu PNG olarak kaydet</button>
+      </div>
+    </dialog>
+    <dialog id="portal-saver-dialog" class="portal-saver-dialog" aria-labelledby="portal-saver-title">
+      <canvas id="portal-saver-canvas" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="portal-saver-controls">
+        <div><h2 id="portal-saver-title" data-i18n="portal.saver.title">Ekran Koruyucusu</h2><p id="portal-saver-name"></p><p class="saver-note" data-i18n="portal.saver.note">Etkin dönemin özgün görseli. Hareket kapalıysa sabit bir kare gösterilir.</p></div>
+        <div class="desk-actions"><button type="button" class="desk-action" id="portal-saver-fullscreen" hidden data-i18n="portal.saver.fullscreen">Tam ekran</button><button type="button" class="desk-action" data-portal-close data-i18n="personal.close">Kapat</button></div>
+      </div>
+    </dialog>
+    <div id="bonus-toast" class="discovery-toast" role="status" aria-live="polite" hidden></div>
+    <div id="konami-visual" class="konami-visual" aria-hidden="true" hidden><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>
+
+</body>
+</html>

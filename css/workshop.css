@@ -1,0 +1,567 @@
+/* ==========================================================================
+   Hazeyn.net — F7.2 Kagumi's Interactive Workshop
+   Vanilla CSS3 — Üç etkileşimli mini simülasyon, sıfır inline stil.
+   1998, 2007 ve 2014 temaları ile mobil (320px dahil) uyumludur.
+   ========================================================================== */
+
+/* Panoramik Atölye Görseli (2172×724 = 3:1 oranı) */
+.workshop-banner {
+  margin: 0 0 12px;
+  border: 1.5px solid #86b4d6;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1a2d3e;
+  aspect-ratio: 3 / 1;
+}
+
+.workshop-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Kagumi Tachibana Portre ve Diyalog Paneli (F8.2)
+   -------------------------------------------------------------------------- */
+.kagumi-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1.5px solid #8db8d8;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f8fcff 0%, #e4f2fc 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.kagumi-portrait {
+  width: 96px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid #7aa7c9;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.72);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+}
+
+.kagumi-portrait.is-loaded {
+  background-image: url('../assets/images/kagumi-expressions-v1.webp');
+}
+
+.kagumi-portrait[data-expression="neutral"] { background-position: 0% 0%; }
+.kagumi-portrait[data-expression="happy"]   { background-position: 50% 0%; }
+.kagumi-portrait[data-expression="focused"] { background-position: 100% 0%; }
+
+html.motion-on .kagumi-portrait {
+  transition: transform 0.2s ease;
+}
+
+html.motion-on .kagumi-portrait.is-shifting {
+  animation: kagumiShift 0.26s ease;
+}
+
+@keyframes kagumiShift {
+  0%   { transform: scale(0.96); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.kagumi-dialogue-box {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kagumi-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kagumi-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #164972;
+}
+
+.kagumi-role {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid #96c770;
+  border-radius: 999px;
+  background: #e5f5d2;
+  color: #2f6912;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.kagumi-dialogue {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--deep-marine);
+  overflow-wrap: break-word;
+}
+
+/* Keşif Günlüğü Sıfırlama Kontrolü */
+.discovery-log-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.discovery-log-top .discovery-progress {
+  margin: 0;
+}
+
+.discovery-reset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.discovery-reset-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #d59a9a;
+  border-radius: 8px;
+  background: #fdf0f0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b1d1d;
+}
+
+.discovery-reset-confirm[hidden] {
+  display: none;
+}
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid #7ea9ca;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff 0%, #e1effa 100%);
+  color: #164972;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ws-btn:hover:not(:disabled) {
+  border-color: var(--portal-blue);
+  background: #ffffff;
+}
+
+.ws-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ws-btn[hidden] {
+  display: none;
+}
+
+.ws-btn-primary {
+  border-color: #559420;
+  background: linear-gradient(180deg, #a7df64 0%, #73b62e 100%);
+  color: #173607;
+}
+
+.ws-btn-danger {
+  border-color: #c25e5e;
+  background: #fbe6e6;
+  color: #7c1f1f;
+}
+
+.ws-btn.is-selected {
+  border-color: var(--portal-blue-dark);
+  background: var(--portal-blue);
+  color: #ffffff;
+}
+
+/* Atölye Modül Izgarası */
+.workshop-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.workshop-module {
+  gap: 10px;
+}
+
+.workshop-module-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   1. BIOS Diagnostic Center
+   -------------------------------------------------------------------------- */
+.bios-screen {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #2c4e6b;
+  border-radius: 7px;
+  background: #0d1b29;
+  color: #d6f1ff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.bios-progress-track {
+  width: 100%;
+  height: 8px;
+  border: 1px solid #355e82;
+  border-radius: 999px;
+  background: #172e44;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.bios-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #8bcb49;
+  transition: width 0.28s ease;
+}
+
+.bios-screen[data-bios-step="1"] .bios-progress-fill { width: 25%; }
+.bios-screen[data-bios-step="2"] .bios-progress-fill { width: 55%; }
+.bios-screen[data-bios-step="3"] .bios-progress-fill { width: 82%; }
+.bios-screen[data-bios-step="4"] .bios-progress-fill { width: 100%; }
+
+.bios-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bios-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #9ec0db;
+}
+
+.bios-item.is-ok {
+  color: #9ef06b;
+}
+
+.workshop-module .bios-status-text {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed #2e5373;
+  color: #f1f9ff;
+  font-weight: 700;
+}
+
+.workshop-module .bios-screen.is-booted .bios-status-text {
+  color: #8ce6c8;
+}
+
+html.motion-on .bios-screen.is-booted {
+  animation: biosBootFlash 0.55s ease;
+}
+
+@keyframes biosBootFlash {
+  0%   { filter: brightness(1); }
+  45%  { filter: brightness(1.32); }
+  100% { filter: brightness(1); }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hardware Lab (Bilgi Oyunu)
+   -------------------------------------------------------------------------- */
+.hw-lab-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hw-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #164972;
+}
+
+.hw-question {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--deep-marine);
+  min-height: 2.8em;
+}
+
+.hw-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hw-option-btn {
+  padding: 6px 8px;
+  border: 1px solid #9ab9d1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #163b5a;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.hw-option-btn:hover:not(:disabled) {
+  border-color: var(--portal-blue);
+  background: #f0f8ff;
+}
+
+.hw-option-btn.is-correct {
+  border-color: #4f8e21;
+  background: #ddf4c0;
+  color: #1f4b0c;
+}
+
+.hw-option-btn.is-wrong {
+  border-color: #c25e5e;
+  background: #fbe6e6;
+  color: #7c1f1f;
+}
+
+.hw-feedback {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.38;
+  color: var(--muted-marine);
+  min-height: 2em;
+}
+
+/* --------------------------------------------------------------------------
+   3. CRT Calibration Center (Saf CSS Sanal Ekran)
+   -------------------------------------------------------------------------- */
+.crt-bezel {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #596978;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #cfd6dc 0%, #aeb8c2 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.crt-screen {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border: 2px solid #232d36;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #111111;
+  transition: filter 0.2s ease;
+}
+
+.crt-bar {
+  height: 100%;
+}
+
+.crt-bar-1 { background: #e8e8e8; }
+.crt-bar-2 { background: #e8d238; }
+.crt-bar-3 { background: #38c9d6; }
+.crt-bar-4 { background: #50c250; }
+.crt-bar-5 { background: #d452c7; }
+.crt-bar-6 { background: #d94646; }
+.crt-bar-7 { background: #2d5be3; }
+
+/* Tarama çizgileri */
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.28) 0px,
+    rgba(0, 0, 0, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  opacity: 1;
+}
+
+.crt-screen[data-scanlines="off"]::after {
+  opacity: 0;
+}
+
+/* Parlaklık ve Modlar */
+.crt-screen[data-brightness="low"]    { filter: brightness(0.68); }
+.crt-screen[data-brightness="normal"] { filter: brightness(1); }
+.crt-screen[data-brightness="high"]   { filter: brightness(1.26); }
+
+.crt-screen[data-mode="mono"][data-brightness="low"]    { filter: grayscale(1) brightness(0.68); }
+.crt-screen[data-mode="mono"][data-brightness="normal"] { filter: grayscale(1) brightness(1); }
+.crt-screen[data-mode="mono"][data-brightness="high"]   { filter: grayscale(1) brightness(1.26); }
+
+.crt-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crt-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.crt-control-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #164972;
+  margin-right: 2px;
+}
+
+/* ==========================================================================
+   1998 ve 2014 Tema Uyumu
+   ========================================================================== */
+html[data-theme="1998"] .workshop-banner,
+html[data-theme="1998"] .kagumi-panel,
+html[data-theme="1998"] .kagumi-portrait,
+html[data-theme="1998"] .kagumi-role,
+html[data-theme="1998"] .bios-screen,
+html[data-theme="1998"] .crt-bezel,
+html[data-theme="1998"] .crt-screen,
+html[data-theme="1998"] .ws-btn,
+html[data-theme="1998"] .hw-option-btn,
+html[data-theme="1998"] .discovery-reset-confirm {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .ws-btn {
+  border: 2px outset #ffffff;
+  background: #d8dbe2;
+  color: #06136b;
+}
+
+html[data-theme="1998"] .ws-btn.is-selected {
+  background: #06136b;
+  color: #ffe24a;
+}
+
+html[data-theme="2014"] .workshop-banner {
+  border-color: #7fd4c9;
+  border-radius: 8px;
+}
+
+html[data-theme="1998"] .kagumi-panel {
+  border: 2px solid #596373;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+html[data-theme="1998"] .kagumi-name {
+  color: #06136b;
+}
+
+html[data-theme="2014"] .kagumi-panel {
+  border: 1px solid #7fd4c9;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+html[data-theme="2014"] .kagumi-portrait {
+  border-color: #7fd4c9;
+  border-radius: 8px;
+  background-color: #f7f5ee;
+}
+
+html[data-theme="2014"] .kagumi-role {
+  border-color: #d97697;
+  background: #fdf0f4;
+  color: #6b243d;
+}
+
+html[data-theme="2014"] .ws-btn-primary {
+  border-color: #7fd4c9;
+  background: #7fd4c9;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .ws-btn.is-selected {
+  border-color: #d97697;
+  background: #f29cb8;
+  color: #1d2d44;
+}
+
+html[data-theme="2014"] .bios-progress-fill {
+  background: #f29cb8;
+}
+
+/* ==========================================================================
+   Mobil Uyum (<= 1023px ve 320px)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .workshop-bench-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .kagumi-panel {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .kagumi-portrait {
+    width: 74px;
+  }
+}
+
+@media (max-width: 360px) {
+  .kagumi-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hw-options {
+    grid-template-columns: 1fr;
+  }
+}
