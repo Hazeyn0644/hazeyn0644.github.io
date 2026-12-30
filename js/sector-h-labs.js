@@ -57,6 +57,7 @@
       all('[data-sector]').forEach(function(btn){btn.dataset.labComplete=String(completed.has(btn.dataset.sector));});
       ['a','b','c'].forEach(function(k){$('lab-ref-'+k).textContent=k.toUpperCase()+': '+(completed.has(k)?TARGET[k]:'—');});
       $('lab-all-complete').hidden=completed.size!==4;
+      if(typeof options.onProgress==='function')options.onProgress(completed.size);
     }
     function renderA(){
       all('#a-slots li').forEach(function(li,i){var filled=i<aSteps.length;li.dataset.filled=String(filled);li.querySelector('b').textContent=filled?t(BOOT_KEYS[i]):'—';});

@@ -7,9 +7,11 @@
   <title>Black Mesa — Sector H | Hazeyn.net</title>
   <link rel="stylesheet" href="css/sector-h.css">
   <link rel="stylesheet" href="css/sector-h-labs.css">
+  <link rel="stylesheet" href="css/sector-h-incident.css">
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
+  <script src="js/sector-h-incident.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -86,6 +88,11 @@
         <div><p class="terminal-kicker">H-17 / RESEARCH DIRECTORY</p><h2 id="terminal-heading" tabindex="-1" data-sh-text="welcome">Sector H Araştırma Arşivi</h2><p data-sh-text="welcomeDesc">Personel ulaşımı tamamlandı. Bu tesiste Hamza'nın teknoloji çalışmalarının kurgusal araştırma kayıtlarına erişebilirsin.</p></div>
         <div class="visitor-pass"><span class="pass-icon" aria-hidden="true">H</span><div><small data-sh-text="passTitle">ZİYARETÇİ KARTI</small><strong>H-017</strong><span data-sh-text="passAccess">ARŞİV ERİŞİMİ</span></div></div>
       </div>
+      <section id="incident-invitation" class="incident-invitation" hidden aria-labelledby="incident-invitation-heading">
+        <span class="inc-alert-icon" aria-hidden="true">!</span>
+        <div><h3 id="incident-invitation-heading" data-inc-text="inviteTitle">Yeni tesis anonsu: H-17</h3><p id="incident-invitation-text" data-inc-text="inviteText">R-17 kaydı oluşturuldu; ancak arşivde beklenmeyen bir yankı belirdi. Kontrol odası yardım bekliyor.</p></div>
+        <button type="button" class="sh-button sh-primary" id="incident-enter" data-inc-text="enter">Kontrol odasına geç</button>
+      </section>
       <div class="facility-layout">
         <aside class="facility-map" aria-labelledby="map-heading">
           <div class="panel-title"><h3 id="map-heading" data-sh-text="map">Tesis Rehberi</h3><span id="visited-count" role="status">0 / 4</span></div>
@@ -205,7 +212,96 @@
         <a href="cafe.html#sector-h-clue" class="sh-button" data-sh-text="return">Internet Café'ye dön</a>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM4</span></footer>
+    <section id="incident-section" class="incident-section" aria-labelledby="incident-heading" hidden>
+      <div class="status-strip incident-status-strip"><span class="inc-status-light" aria-hidden="true"></span><span id="incident-state" data-inc-text="alert">ARŞİV UYARISI</span><span class="status-code">H-17 / CONTROL</span></div>
+      <header class="incident-hero">
+        <div><p class="terminal-kicker">SECTOR H / INCIDENT 017</p><h2 id="incident-heading" tabindex="-1">THE INCIDENT <span data-inc-text="subtitle">Arşiv Yankısı</span></h2><p data-inc-text="intro">R-17'nin kaydı arşive ulaştı. Aynı sinyal ikinci kez, farklı bir kimlikle döndü. Ziyaretçi H-017, kayıtları inceleyip sanal arşivin bütünlüğünü koru.</p></div>
+        <button class="sh-button" type="button" id="incident-exit" data-inc-text="back">Araştırma arşivine dön</button>
+      </header>
+      <div class="incident-layout">
+        <div class="incident-workbench">
+          <section class="inc-stage" data-inc-stage="logs" aria-labelledby="inc-logs-heading">
+            <div class="inc-work-header"><span>AUTH / H-017</span><span id="inc-logs-counter">0 / 3</span></div>
+            <h3 id="inc-logs-heading" tabindex="-1" data-inc-text="logsTitle">Yetkilendirme terminali</h3>
+            <p data-inc-text="logsDesc">Üç kontrol kaydını oku. Her biri, üç haneli geçici erişim koduna ait bir parçayı ve veri hattı için bir ipucunu içeriyor.</p>
+            <div class="inc-log-keys" role="group" aria-labelledby="inc-logs-heading">
+              <button type="button" class="inc-file" data-inc-log="archive" aria-pressed="false"><span class="inc-file-icon" aria-hidden="true">▤</span><span><b>ARC-09</b><small data-inc-text="logArchive">Arşiv kaydı</small></span><span class="inc-file-read" aria-hidden="true">○</span></button>
+              <button type="button" class="inc-file" data-inc-log="signal" aria-pressed="false"><span class="inc-file-icon" aria-hidden="true">▤</span><span><b>R-17</b><small data-inc-text="logSignal">Sinyal kaydı</small></span><span class="inc-file-read" aria-hidden="true">○</span></button>
+              <button type="button" class="inc-file" data-inc-log="session" aria-pressed="false"><span class="inc-file-icon" aria-hidden="true">▤</span><span><b>H-017</b><small data-inc-text="logSession">Oturum kaydı</small></span><span class="inc-file-read" aria-hidden="true">○</span></button>
+            </div>
+            <div class="inc-log-display" aria-live="polite"><div class="inc-small-label" id="inc-log-label">READ / STANDBY</div><p id="inc-log-content" data-inc-text="logEmpty">Okumak için bir kayıt seç.</p></div>
+            <form id="inc-code-form" class="inc-code-form">
+              <div><label for="inc-code" data-inc-text="codeLabel">Erişim kodu</label><p id="inc-code-help" data-inc-text="codeOrder">Sıra: OTURUM → ARŞİV → SİNYAL.</p></div>
+              <div class="inc-code-line"><input id="inc-code" type="text" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off" required aria-describedby="inc-code-help" placeholder="000"><button class="sh-button sh-primary" type="submit" data-inc-text="authorize">Yetkilendir</button></div>
+            </form>
+            <button type="button" class="sh-button sh-primary" id="inc-logs-next" hidden data-inc-text="logsNext">Veri hattına geç</button>
+            <p class="inc-feedback" id="inc-code-feedback" role="status" data-inc-text="codeReady">Kayıtların üçünü de incele ve kodu doğrula.</p>
+          </section>
+          <section class="inc-stage" data-inc-stage="route" aria-labelledby="inc-route-heading" hidden>
+            <div class="inc-work-header"><span>ROUTER / D-17</span><span id="inc-route-counter">0 / 3</span></div>
+            <h3 id="inc-route-heading" tabindex="-1" data-inc-text="routeTitle">Veri hattı konsolu</h3>
+            <p data-inc-text="routeDesc">Yankıyı özgün kayıttan ayırmak için kaynağı, aktarım yolunu ve doğrulama yöntemini seç. Kontrol kayıtlarını tekrar inceleyebilirsin.</p>
+            <div class="inc-router" aria-hidden="true">
+              <div class="inc-router-track"><span class="inc-router-port">IN</span><i></i><div class="inc-router-node" id="inc-node-source"><b>SRC</b><span>---</span></div><i></i><div class="inc-router-node" id="inc-node-path"><b>BUS</b><span>---</span></div><i></i><div class="inc-router-node" id="inc-node-check"><b>CRC</b><span>---</span></div><i></i><span class="inc-router-port">OUT</span></div>
+              <div class="inc-router-legend"><span>DATA / H-017</span><span id="inc-router-status">STANDBY</span></div>
+            </div>
+            <fieldset class="inc-route-field" data-inc-group="source"><legend data-inc-text="source">Kaynak</legend><div class="inc-route-options"><button type="button" class="inc-route-choice" data-inc-route="source:echo" aria-pressed="false"><span>02</span><b data-inc-text="echo">Yankı</b></button><button type="button" class="inc-route-choice" data-inc-route="source:archive" aria-pressed="false"><span>01</span><b data-inc-text="archive">Özgün arşiv</b></button></div></fieldset>
+            <fieldset class="inc-route-field" data-inc-group="path"><legend data-inc-text="path">Aktarım yolu</legend><div class="inc-route-options"><button type="button" class="inc-route-choice" data-inc-route="path:direct" aria-pressed="false"><span>01</span><b data-inc-text="direct">Doğrudan</b></button><button type="button" class="inc-route-choice" data-inc-route="path:buffer" aria-pressed="false"><span>02</span><b data-inc-text="buffer">Yalıtılmış tampon</b></button></div></fieldset>
+            <fieldset class="inc-route-field" data-inc-group="check"><legend data-inc-text="check">Bütünlük denetimi</legend><div class="inc-route-options"><button type="button" class="inc-route-choice" data-inc-route="check:verify" aria-pressed="false"><span>01</span><b data-inc-text="verify">Sağlama toplamı</b></button><button type="button" class="inc-route-choice" data-inc-route="check:raw" aria-pressed="false"><span>02</span><b data-inc-text="raw">Ham veri</b></button></div></fieldset>
+            <p class="inc-feedback" id="inc-route-feedback" role="status" data-inc-text="routeReady">Üç hattı seç ve bağlantıyı doğrula.</p>
+            <div class="inc-actions"><button type="button" class="sh-button sh-primary" id="inc-verify-route" data-inc-text="verifyRoute">Hattı doğrula</button><button type="button" class="sh-button" id="inc-review-logs" data-inc-text="reviewLogs">Kayıtlara dön</button></div>
+          </section>
+          <section class="inc-stage" data-inc-stage="choice" aria-labelledby="inc-choice-heading" hidden>
+            <div class="inc-work-header"><span>DIRECTIVE / H-017</span><span>READY</span></div>
+            <h3 id="inc-choice-heading" tabindex="-1" data-inc-text="choiceTitle">Arşiv kararı</h3>
+            <p data-inc-text="choiceDesc">Özgün kayıt güvenli. Yankı, bağımsız bir kopya olarak ayrıldı. Şimdi kurgusal arşivin nasıl devam edeceğine sen karar vereceksin. İki yaklaşım da özgün veriyi korur.</p>
+            <div class="inc-choice-grid">
+              <button class="inc-ending-choice" type="button" data-inc-ending="restore"><span class="inc-ending-icon" aria-hidden="true">↺</span><strong data-inc-text="restoreTitle">Arşivi uzlaştır</strong><span data-inc-text="restoreDesc">Yankıyı ayrı bir günlükte belgeleyip doğrulanmış arşivi normal işleyişine döndür.</span><small data-inc-history="restore" hidden data-inc-text="seen">Kayıt bulundu</small></button>
+              <button class="inc-ending-choice" type="button" data-inc-ending="preserve"><span class="inc-ending-icon" aria-hidden="true">▣</span><strong data-inc-text="preserveTitle">Yankıyı koru</strong><span data-inc-text="preserveDesc">Ayrıştırılan yankının kopyasını salt okunur bir araştırma koleksiyonuna al.</span><small data-inc-history="preserve" hidden data-inc-text="seen">Kayıt bulundu</small></button>
+            </div>
+            <button type="button" class="sh-button" id="inc-review-route" data-inc-text="reviewRoute">Veri hattını incele</button>
+          </section>
+          <section class="inc-stage" data-inc-stage="result" aria-labelledby="inc-result-heading" hidden>
+            <div class="inc-work-header"><span>INC-017 / REPORT</span><span id="inc-result-id">—</span></div>
+            <div class="inc-result-seal" aria-hidden="true">H-017 <span>✓</span></div>
+            <h3 id="inc-result-heading" tabindex="-1">—</h3>
+            <p id="inc-result-story"></p>
+            <div class="inc-result-summary"><div><span data-inc-text="integrity">Özgün arşiv</span><strong data-inc-text="integrityOk">KORUNDU</strong></div><div><span data-inc-text="record">Olay kaydı</span><strong data-inc-text="recordOk">DOĞRULANDI</strong></div></div>
+            <div class="inc-actions"><button type="button" class="sh-button sh-primary" id="inc-other-ending" data-inc-text="otherEnding">Diğer kararı dene</button><button type="button" class="sh-button" id="inc-result-exit" data-inc-text="back">Araştırma arşivine dön</button></div>
+            <p id="inc-annex-hint" class="inc-undocumented" hidden data-inc-text="annexHint">İki kayıt karşılaştırıldı. Terminalde listelenmemiş bir adres belirdi.</p>
+            <button type="button" class="inc-annex-link" id="inc-annex-link" hidden aria-controls="inc-annex" aria-expanded="false"><span aria-hidden="true">▤</span> H-00 / <span data-inc-text="unknown">Bilinmeyen kayıt</span></button>
+            <section id="inc-annex" class="inc-annex" hidden aria-labelledby="inc-annex-heading"><div class="inc-small-label">H-00 / ARCHIVE NOTE</div><h4 id="inc-annex-heading" tabindex="-1" data-inc-text="annexTitle">Listelenmemiş oda</h4><p data-inc-text="annexStory">Bir arşiv, yalnızca çalışan şeylerden oluşmaz. Kaybolan kaynaklar, iptal edilen oyunlar ve yarım kalan projeler de bir geliştiricinin tarihidir. Sonraki deneyi tasarla; izlerini silme.</p><div class="inc-annex-sign"><span data-inc-text="annexSign">— Arşiv görevlisi</span><strong>H-00 / OK</strong></div><p class="inc-annex-unlocked" data-inc-text="annexUnlocked">Gizli kayıt keşfedildi.</p></section>
+          </section>
+          <p class="inc-fiction-note" data-inc-text="fiction">Özgün, kurgusal veri arşivi senaryosu. Gerçek sistem veya dosyalara erişilmez.</p>
+        </div>
+        <aside class="incident-sidebar" aria-labelledby="incident-panel-title">
+          <div class="panel-title"><h3 id="incident-panel-title" data-inc-text="controlTitle">Merkezi Kontrol</h3><span>H-17</span></div>
+          <div class="inc-camera">
+            <div class="inc-room" aria-hidden="true">
+              <div class="inc-room-ceiling"></div><div class="inc-room-floor"></div><div class="inc-rack inc-rack-left"><i></i><i></i><i></i><i></i><i></i></div><div class="inc-rack inc-rack-right"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="inc-room-console"><div class="inc-screen"><div class="inc-screen-grid"></div><div class="inc-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="inc-console-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="inc-cam-caption"><span>CAM / C-17</span><span id="incident-camera-state">SIGNAL ECHO</span></div>
+          </div>
+          <div class="inc-pa">
+            <div class="inc-small-label"><span class="inc-status-light" aria-hidden="true"></span> PA / CONTROL</div>
+            <p id="incident-pa-text" role="status" data-inc-text="paAlert">Arşiv bütünlüğü uyarısı. H-017, kontrol kayıtlarını inceleyin.</p>
+            <button type="button" class="sh-button" id="incident-sound" hidden aria-pressed="false" data-inc-text="playSound">Anonsu dinle</button>
+            <span id="incident-sound-status" class="inc-audio-status" role="status" hidden></span>
+          </div>
+          <ol class="inc-steps" aria-label="Olay aşamaları">
+            <li data-inc-step="logs" aria-current="step"><span>01</span><strong data-inc-text="stepLogs">Kayıtları incele</strong><b aria-hidden="true">—</b></li>
+            <li data-inc-step="route"><span>02</span><strong data-inc-text="stepRoute">Veri hattını kur</strong><b aria-hidden="true">—</b></li>
+            <li data-inc-step="choice"><span>03</span><strong data-inc-text="stepChoice">Karar ver</strong><b aria-hidden="true">—</b></li>
+            <li data-inc-step="result"><span>04</span><strong data-inc-text="stepResult">Olay kaydı</strong><b aria-hidden="true">—</b></li>
+          </ol>
+          <div class="inc-side-footer"><span data-inc-text="endingCount">Keşfedilen sonuçlar</span><strong id="incident-endings">0 / 2</strong></div>
+          <button type="button" class="lab-link-button" id="incident-reset" data-inc-text="reset">Olay kaydını sıfırla</button>
+          <div class="inc-reset" id="incident-reset-confirm" hidden><p data-inc-text="resetConfirm">Yalnızca olayın ilerlemesi, sonuçları ve gizli kaydı silinsin mi?</p><div class="inc-actions"><button type="button" class="sh-button" id="incident-reset-yes" data-inc-text="yes">Evet</button><button type="button" class="sh-button" id="incident-reset-no" data-inc-text="no">Vazgeç</button></div></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM5</span></footer>
   </main>
 </body>
 </html>
