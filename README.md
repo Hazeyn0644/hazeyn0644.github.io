@@ -180,12 +180,13 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM2)
+## Sector H — Half-Life Hayran Bölümü (BM3)
 
-`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js` ve `js/sector-h.js` ile çalışır.
+`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js` ve `js/sector-h.js` ile çalışır.
 
 - Özgün, prosedürel düşük poligonlu WebGL modeli; harici oyun dosyası, harita, doku, oyun logosu veya motor bulunmaz. WebGL kullanılamadığında CSS görseliyle giriş çalışır.
 - 19 saniyelik isteğe bağlı transit bölümü; özgün taşıyıcı kabini, hareketli erişim kapısı, dönen türbinler, prosedürel malzemeler ve ışıklar. Rota göstergesi, atlama, hareket tercihi ve hedef terminal.
 - Türkçe, İngilizce ve Japonca, portal dil tercihiyle uyumlu; dört araştırma sektörü ve yerel ziyaret sayacı.
 - Kurgusal kayıtlar gerçek portfolyo sayfalarına bağlanır; Valve veya Sierra ile resmî bağlantı bulunmaz.
-- Henüz ses, ayrıntılı tesis oyunları ve daha kapsamlı sinematik varlıklar eklenmemiştir. Geliştirme ana daldan ayrı yürütülür.
+- BM3: 19 saniyelik özgün, yerel MP3 (`assets/audio/sector-h/h17-transit.mp3`), mekanik transit ambiyansı ve bağımsız İngilizce tesis anonsları. TR/EN/JA eşzamanlı altyazılar, kullanıcı onaylı ses açma, ses seviyesi, duraklatma ve atlama. Ses tercihi ana portalın müzik ayarından ayrıdır. Kayıtlar yapay zekâ ile bu bölüm için üretildi, sesler ayrı üretilip mikslenmiştir; oyun sesleri veya müziği kullanılmamıştır.
+- Ayrıntılı tesis oyunları ve daha kapsamlı sinematik varlıklar henüz eklenmemiştir. Geliştirme ana daldan ayrı yürütülür.

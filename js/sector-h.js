@@ -1,10 +1,12 @@
-/* Sector H BM2 — independent UI, language, cinematic transit and research navigation. */
+/* Sector H BM3 — independent UI, language, cinematic transit and research navigation. */
 (function () {
   'use strict';
   var root=document.documentElement,canvas=document.getElementById('transit-canvas');
   if(!canvas)return;
   var translations={
     tr:{
+      paChannel:'TESİS ANONS SİSTEMİ',paReady:'İngilizce anonslar · Seçilen dilde altyazı.',paVolume:'Ses seviyesi',paOn:'Ses: Açık',paOff:'Ses: Kapalı',paStateOff:'Sessiz mod',paStateReady:'Yolculukta çalacak',paStateStarting:'Ses bağlantısı kuruluyor…',paStatePlaying:'Ses kanalı etkin',paStateQuiet:'Ses seviyesi sıfır',paStateBlocked:'Oynatma engellendi; sesi kapatıp tekrar aç.',paStateUnavailable:'Ses kaydı kullanılamıyor; görsel tur devam eder.',
+      paDeparture:'H-17 taşıyıcısı. Ziyaretçi izni onaylandı. Araştırma arşivine ilerleniyor.',paExchange:'Güç aktarım salonu. Tüm sistemler normal.',paDocking:'Arşiv istasyonu ileride. Yanaşma için bekleyin.',paGate:'Kapı geçiş izni onaylandı. Sector H’ye hoş geldiniz.',
       skipMain:'İçeriğe atla',fanTitle:'Half-Life hayran bölümü',exit:'Portala dön',
       transitOnline:'ULAŞIM AĞI ÇEVRİMİÇİ', introLead:'Bir araştırma tesisinin unutulmuş dijital arşivine hoş geldin. Hazeyn.net’in bilimkurgu dünyasındaki özgün, kurgusal sektörü.',
       destination:'VARIŞ',access:'ERİŞİM',visitor:'ZİYARETÇİ',status:'DURUM',ready:'HAZIR',moving:'HAREKETTE',arrived:'VARIŞ TAMAMLANDI',
@@ -22,6 +24,8 @@
       disclaimer:'Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.'
     },
     en:{
+      paChannel:'FACILITY ANNOUNCEMENT SYSTEM',paReady:'English announcements · Subtitles in the selected language.',paVolume:'Volume',paOn:'Sound: On',paOff:'Sound: Off',paStateOff:'Silent mode',paStateReady:'Will play during transit',paStateStarting:'Connecting audio…',paStatePlaying:'Audio channel active',paStateQuiet:'Volume is zero',paStateBlocked:'Playback blocked; turn sound off and back on.',paStateUnavailable:'Audio unavailable; the visual tour continues.',
+      paDeparture:'Carrier H seventeen. Visitor clearance accepted. Proceeding to the research archive.',paExchange:'Power exchange hall. All systems nominal.',paDocking:'Archive station ahead. Stand by for docking.',paGate:'Gate clearance confirmed. Welcome to Sector H.',
       skipMain:'Skip to content',fanTitle:'Half-Life fan section',exit:'Return to portal',
       transitOnline:'TRANSIT NETWORK ONLINE',introLead:'Welcome to a forgotten digital research archive. An original fictional sector in the sci-fi world of Hazeyn.net.',
       destination:'DESTINATION',access:'ACCESS',visitor:'VISITOR',status:'STATUS',ready:'READY',moving:'IN TRANSIT',arrived:'ARRIVED',
@@ -39,6 +43,8 @@
       disclaimer:'Independent, non-commercial Half-Life fan project. Original Sector H design; not affiliated with Valve or Sierra.'
     },
     ja:{
+      paChannel:'施設内放送システム',paReady:'英語のアナウンス・選択した言語の字幕。',paVolume:'音量',paOn:'音声：オン',paOff:'音声：オフ',paStateOff:'消音モード',paStateReady:'移動中に再生します',paStateStarting:'音声に接続中…',paStatePlaying:'音声チャンネル稼働中',paStateQuiet:'音量はゼロです',paStateBlocked:'再生が拒否されました。音声をオフにしてからオンにしてください。',paStateUnavailable:'音声を利用できません。映像ツアーは続行します。',
+      paDeparture:'輸送車H-17。訪問者の通行許可を確認。研究アーカイブへ向かいます。',paExchange:'電力中継ホール。全システム正常。',paDocking:'まもなくアーカイブ駅です。停車までお待ちください。',paGate:'ゲート通行許可を確認。Sector Hへようこそ。',
       skipMain:'本文へ移動',fanTitle:'Half-Life ファンコーナー',exit:'ポータルへ戻る',
       transitOnline:'輸送ネットワーク稼働中',introLead:'忘れられた研究施設のデジタルアーカイブへようこそ。Hazeyn.netのSF世界にあるオリジナルの架空セクターです。',
       destination:'行先',access:'アクセス',visitor:'訪問者',status:'状態',ready:'準備完了',moving:'移動中',arrived:'到着済み',
@@ -64,6 +70,21 @@
   var sectors=['a','b','c','x'],visited=new Set(),phase='ready',announcement='readyMessage',status='ready',selected='a';
   try{var saved=JSON.parse(read('hazeyn-sector-h-visits'));if(Array.isArray(saved))saved.filter(function(x){return sectors.includes(x);}).forEach(function(x){visited.add(x);});}catch(error){/* ignore malformed */}
   var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=19000,contextFailed=false,suspendedAt=0;
+  var audioController=null,audioState=null,paKey='paReady';
+  var PA_CUES=[{from:.0,to:6.8,key:'paDeparture'},{from:6.8,to:10.5,key:'paExchange'},{from:10.5,to:15,key:'paDocking'},{from:15,to:19,key:'paGate'}];
+  function renderAudioState(state){
+    if(!state)return;
+    audioState=state;root.dataset.sectorAudio=state.status;
+    $('sector-audio-toggle').setAttribute('aria-pressed',String(state.enabled));
+    label('sector-audio-label',state.enabled?'paOn':'paOff');
+    $('sector-audio-volume').value=state.volume;
+    $('sector-audio-value').value=state.volume+'%';
+    $('sector-audio-status').textContent=t('paState'+state.status[0].toUpperCase()+state.status.slice(1));
+  }
+  function syncPA(seconds){
+    var next=phase==='running'?(PA_CUES.find(function(c){return seconds>=c.from&&seconds<c.to;})||{}).key||'paGate':'paReady';
+    if(paKey!==next){paKey=next;label('pa-caption',paKey);}
+  }
   function t(key){return translations[lang][key]||translations.tr[key]||key;}
   function label(id,key){$(id).textContent=t(key);}
   function diagnostic(){
@@ -94,7 +115,7 @@
     root.lang=lang;
     document.querySelectorAll('[data-sh-text]').forEach(function(el){el.textContent=t(el.dataset.shText);});
     document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.shLang===lang));});
-    syncStatus();
+    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);
   }
   function setPhase(next){
     phase=next;root.dataset.sectorPhase=next;
@@ -131,6 +152,7 @@
   }
   function finish(){
     if(animationFrame)cancelAnimationFrame(animationFrame);
+    if(audioController)audioController.stop();
     animationFrame=0;suspendedAt=0;currentProgress=1;status='arrived';announcement='arrival';
     $('transit-progress').value=100;syncClock(1);syncRoute(3,true);syncStatus();setPhase('terminal');selectSector(selected);
     $('terminal-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
@@ -139,6 +161,7 @@
     if(phase!=='running')return;
     if(!start)start=now;
     var p=Math.min(1,(now-start)/duration);currentProgress=p;
+    syncPA(p*duration/1000);if(audioController)audioController.sync(p*duration/1000);
     $('transit-progress').value=Math.round(p*100);
     var step=p<.36?0:p<.55?1:p<.79?2:3;
     var key=p>=.95?'arrival':['departure','exchange','docking','gate'][step];
@@ -153,12 +176,14 @@
     if(!motion){finish();return;}
     start=0;suspendedAt=0;currentProgress=0;status='moving';announcement='departure';
     setPhase('running');$('transit-progress').value=0;syncClock(0);syncRoute(0,false);syncStatus();
+    syncPA(0);if(audioController)audioController.start(0);
     $('finish-transit').focus({preventScroll:true});animationFrame=requestAnimationFrame(tick);
   }
   function replay(){
     if(animationFrame)cancelAnimationFrame(animationFrame);
     animationFrame=0;suspendedAt=0;currentProgress=0;status='ready';announcement='readyMessage';
-    setPhase('ready');syncRoute(0,false);syncClock(0);syncStatus();render(0,true);
+    if(audioController)audioController.stop();
+    setPhase('ready');syncPA(0);syncRoute(0,false);syncClock(0);syncStatus();render(0,true);
     $('transit-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
   document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.disabled=false;btn.addEventListener('click',function(){lang=btn.dataset.shLang;write('hazeyn-language',lang);translate();});});
@@ -173,13 +198,20 @@
   canvas.addEventListener('webglcontextlost',function(event){event.preventDefault();contextFailed=true;fallback();});
   canvas.addEventListener('webglcontextrestored',function(){contextFailed=false;initRenderer();});
   window.addEventListener('resize',function(){if(phase==='ready')render(currentProgress,true);});
-  window.addEventListener('pagehide',function(){if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;});
+  window.addEventListener('pagehide',function(){if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;if(audioController)audioController.stop();});
   window.addEventListener('pageshow',function(event){if(event.persisted&&phase==='running'){replay();}});
   document.addEventListener('visibilitychange',function(){
     if(phase!=='running')return;
-    if(document.hidden){suspendedAt=performance.now();if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;}
-    else if(suspendedAt){if(start)start+=performance.now()-suspendedAt;suspendedAt=0;animationFrame=requestAnimationFrame(tick);}
+    if(document.hidden){if(audioController)audioController.suspend();suspendedAt=performance.now();if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;}
+    else if(suspendedAt){if(audioController)audioController.resume(currentProgress*duration/1000);if(start)start+=performance.now()-suspendedAt;suspendedAt=0;animationFrame=requestAnimationFrame(tick);}
   });
+  if(window.SectorHAudio){
+    audioController=window.SectorHAudio.create(renderAudioState);
+    $('transit-audio').hidden=false;
+    $('sector-audio-toggle').addEventListener('click',function(){audioController.toggle(currentProgress*duration/1000);});
+    $('sector-audio-volume').addEventListener('input',function(){audioController.setVolume(this.value,currentProgress*duration/1000);});
+    audioController.report();
+  }
   if(!motion)root.dataset.sectorMotion='off';
   syncClock(0);syncRoute(0,false);translate();initRenderer();
 })();

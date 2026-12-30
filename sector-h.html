@@ -7,6 +7,7 @@
   <title>Black Mesa — Sector H | Hazeyn.net</title>
   <link rel="stylesheet" href="css/sector-h.css">
   <script src="js/sector-h-renderer.js" defer></script>
+  <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -57,6 +58,17 @@
         </div>
       </div>
 
+      <div class="transit-audio" id="transit-audio" hidden>
+        <div class="audio-caption-block">
+          <div class="pa-label"><span class="pa-indicator" aria-hidden="true"></span><span data-sh-text="paChannel">TESİS ANONS SİSTEMİ</span><span class="pa-code">PA / H-17</span></div>
+          <p id="pa-caption" data-sh-text="paReady">İngilizce anonslar · Seçilen dilde altyazı.</p>
+        </div>
+        <div class="pa-controls">
+          <button type="button" id="sector-audio-toggle" class="sh-button" aria-pressed="false"><span aria-hidden="true" class="pa-icon">♪</span><span id="sector-audio-label">Ses: Kapalı</span></button>
+          <div class="pa-volume"><label for="sector-audio-volume" data-sh-text="paVolume">Ses seviyesi</label><input type="range" id="sector-audio-volume" min="0" max="100" value="55" step="5"><output id="sector-audio-value" for="sector-audio-volume">55%</output></div>
+          <span id="sector-audio-status" role="status">Sessiz mod</span>
+        </div>
+      </div>
       <ol class="transit-route" aria-label="H-17">
         <li data-route-step="0" data-route-state="current" aria-current="step"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeMaintenance">Bakım hattı</span></li>
         <li data-route-step="1" data-route-state="pending"><span class="route-indicator" aria-hidden="true"></span><span data-sh-text="routeExchange">Aktarım salonu</span></li>
@@ -114,7 +126,7 @@
         <a href="cafe.html#sector-h-clue" class="sh-button" data-sh-text="return">Internet Café'ye dön</a>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM2</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM3</span></footer>
   </main>
 </body>
 </html>
