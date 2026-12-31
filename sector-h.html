@@ -8,21 +8,23 @@
   <link rel="stylesheet" href="css/sector-h.css">
   <link rel="stylesheet" href="css/sector-h-labs.css">
   <link rel="stylesheet" href="css/sector-h-incident.css">
-  <link rel="stylesheet" href="css/sector-h-explore.css?v=bm10">
+  <link rel="stylesheet" href="css/sector-h-explore.css?v=bm11">
   <link rel="stylesheet" href="css/sector-h-os.css">
   <link rel="stylesheet" href="css/sector-h-director.css">
+  <link rel="stylesheet" href="css/sector-h-world.css">
+  <script src="js/sector-h-world.js" defer></script>
   <script src="js/sector-h-materials.js" defer></script>
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
-  <script src="js/sector-h-incident.js" defer></script>
-  <script src="js/sector-h-explore-renderer.js?v=bm10" defer></script>
-  <script src="js/sector-h-explore.js?v=bm10" defer></script>
+  <script src="js/sector-h-incident.js?v=bm11" defer></script>
+  <script src="js/sector-h-explore-renderer.js?v=bm11" defer></script>
+  <script src="js/sector-h-explore.js?v=bm11" defer></script>
   <script src="js/sector-h-os.js" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
   <script src="js/sector-h-finale.js" defer></script>
   <script src="js/sector-h-director.js" defer></script>
-  <script src="js/sector-h.js" defer></script>
+  <script src="js/sector-h.js?v=bm11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#facility-main" data-sh-text="skipMain">İçeriğe atla</a>
@@ -102,6 +104,10 @@
         <div><p class="terminal-kicker">H-17 / RESEARCH DIRECTORY</p><h2 id="terminal-heading" tabindex="-1" data-sh-text="welcome">Sector H Araştırma Arşivi</h2><p data-sh-text="welcomeDesc">Personel ulaşımı tamamlandı. Bu tesiste Hamza'nın teknoloji çalışmalarının kurgusal araştırma kayıtlarına erişebilirsin.</p></div>
         <div class="visitor-pass"><span class="pass-icon" aria-hidden="true">H</span><div><small data-sh-text="passTitle">ZİYARETÇİ KARTI</small><strong>H-017</strong><span data-sh-text="passAccess">ARŞİV ERİŞİMİ</span></div></div>
       </div>
+      <section id="world-hub" class="world-hub" aria-labelledby="world-hub-label" hidden>
+        <h3><span class="world-dot" aria-hidden="true"></span><span id="world-hub-label">Tesis durumu</span>: <strong id="world-hub-state">Normal vardiya</strong></h3><code id="world-hub-code">NOMINAL</code>
+        <p id="world-hub-detail">Tesis araştırma vardiyasında; servis sistemleri normal durumda.</p>
+      </section>
       <section id="incident-invitation" class="incident-invitation" hidden aria-labelledby="incident-invitation-heading">
         <span class="inc-alert-icon" aria-hidden="true">!</span>
         <div><h3 id="incident-invitation-heading" data-inc-text="inviteTitle">Yeni tesis anonsu: H-17</h3><p id="incident-invitation-text" data-inc-text="inviteText">R-17 kaydı oluşturuldu; ancak arşivde beklenmeyen bir yankı belirdi. Kontrol odası yardım bekliyor.</p></div>
@@ -351,6 +357,11 @@
             <button type="button" class="sh-button exp-turn" id="explore-right"><span data-exp-text="right">Sağa bak</span><b aria-hidden="true">↷</b></button>
           </div>
           <div class="explore-view-footer"><span data-exp-text="keyHint">Klavye: W/S ilerle/geri · ←/→ bak · E incele (görünüm odaktayken)</span><span id="explore-look-status" role="status"></span></div>
+          <section id="world-field" class="world-field" aria-labelledby="world-field-label" hidden>
+            <div class="world-field-header"><h4><span class="world-dot" aria-hidden="true"></span><span id="world-field-label">Tesis durumu</span>: <strong id="world-field-state">Normal vardiya</strong></h4><code id="world-field-code">NOMINAL</code></div>
+            <dl><div><dt id="world-light-label">Aydınlatma</dt><dd id="world-light">Normal</dd></div><div><dt id="world-archive-label">Arşiv hattı</dt><dd id="world-archive">Çevrimiçi</dd></div><div><dt id="world-cooling-label">Havalandırma</dt><dd id="world-cooling">Normal devir</dd></div></dl>
+            <p id="world-field-note"></p>
+          </section>
           <div id="explore-camera-tools" class="explore-camera-tools" hidden>
             <div><strong id="explore-camera-label">CAM M-04</strong><span id="explore-camera-state" role="status"></span></div>
             <button class="sh-button" id="explore-feed" type="button">CAM D-01</button>
@@ -469,7 +480,7 @@
                 <p class="hos-cli-hint" data-os-text="cliHint">Yalnızca bu simülasyonun komutları çalışır. Geçmiş için ↑/↓ tuşlarını kullan.</p>
               </section>
               <section data-os-panel="archive" class="hos-panel hos-archive" hidden aria-label="Kayıt monitörü">
-                <div class="hos-monitor-header"><div><span>H-017 / LOCAL INDEX</span><h4 data-os-text="monitorTitle">Araştırma kayıtları</h4></div><button class="hos-btn" type="button" id="os-refresh" data-os-text="refresh">Yenile</button></div>
+                <p id="os-world-condition"></p><div class="hos-monitor-header"><div><span>H-017 / LOCAL INDEX</span><h4 data-os-text="monitorTitle">Araştırma kayıtları</h4></div><button class="hos-btn" type="button" id="os-refresh" data-os-text="refresh">Yenile</button></div>
                 <div class="hos-meter-list">
                   <div><b data-os-text="research">Laboratuvar görevleri</b><strong id="os-research-count">0 / 4</strong><progress id="os-research-progress" max="4" value="0" aria-label="Laboratuvar görevleri"></progress></div>
                   <div><b data-os-text="incidents">Olay sonuçları</b><strong id="os-incident-count">0 / 2</strong><progress id="os-incident-progress" max="2" value="0" aria-label="Olay sonuçları"></progress></div>
@@ -552,7 +563,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM10</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM11</span></footer>
   </main>
 </body>
 </html>

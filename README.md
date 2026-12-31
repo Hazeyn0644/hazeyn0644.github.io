@@ -180,7 +180,7 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM10)
+## Sector H — Half-Life Hayran Bölümü (BM11)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -215,3 +215,8 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 - BM10 — **The Facility Is Alive:** M-04 makine salonunda ters yönlerde dönen özgün ekstraksiyon fanları, amber durum ışığı, iki döner kamera gövdesi ve dört SVC servis terminali. Tümü prosedürel WebGL geometrisidir; yeni oyun dosyası, ses veya görüntü varlığı yoktur.
 - O-12 gözlem odasından CAM M-04 / CAM D-01 arasında geçiş; yavaş tarama ve görüntüyü sabitleme. Düşük hareket tercihinde kamera ve fanlar sabittir; WebGL yoksa iki şematik görünüm ve bakım kayıtları kullanılabilir. Saha görünümü gizliyken animasyon döngüsü durur.
 - D-01 / M-04 / O-12 / M-08 bölümlerinde isteğe bağlı dört bakım kaydı; belirtilen bakış açısına dönünce SVC bağlantısı açılır. Bulunan kaydın panel göstergesi yeşile döner. Kayıtlar ayrı bakım arşivinden tekrar okunabilir. TR/EN/JA, klavye ve dokunmatik kontroller desteklenir. Yeni `maintenance` dizisi mevcut saha kaydının geri uyumlu parçasıdır; 4/4 personel günlüğü, asansör erişimi, H/OS ve final koşulları değişmez. Saha sıfırlaması hem günlükleri hem bakım notlarını siler; diğer bölüm kayıtlarını değiştirmez.
+
+
+- BM11 — **Facility Conditions:** R-17 olayının mevcut kaydı beş tesis durumunu belirler: normal vardiya, arşiv yankısı, yalıtılmış yankı, uzlaştırılmış arşiv ve korunan yankı. Ana terminal, kontrol odası, saha durumu (kamera uyarısı dahil) ve H/OS kayıt monitörü aynı durum bilgisini TR/EN/JA olarak gösterir.
+- WebGL saha aydınlatması, sis rengi, çalışma lambalarının ve konsolların renkleri, fan hızları ve M-08 arşivindeki kurgusal kayıt kapsülü karara göre değişir. Korunan yankı üst katta mavi bir araştırma kapsülü olarak görünür. Yeni görsel/ses dosyası yoktur; geometri ve shader özgündür. CSS yedek görünümde durum ışığı ve renk değişimi korunur; 3B kapsül ve fan hareketleri WebGL gerektirir.
+- Yeni localStorage anahtarı yoktur: son olay kararı, doğrulanmış rota veya tamamlanmış dört araştırma görevi durumun kaynağıdır. Olay kaydı sıfırlanırsa, görevler tamamlanmışsa uyarı moduna, değilse normal vardiyaya dönülür. Laboratuvar kaydı sıfırlansa bile daha önce doğrulanmış olay sonucu korunur. Hareket kapalıyken animasyonlar durur. BM11 kurgusal bir görsel simülasyondur; gerçek tesis, arşiv veya cihaz kontrolü yoktur.

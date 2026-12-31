@@ -395,6 +395,7 @@
       all('[data-exp-node]').forEach(b=>{const id=b.dataset.expNode,i=ORDER.indexOf(id);b.disabled=busy||cam||Math.abs(i-index())!==1;b.dataset.visited=String(state.visited.includes(id));if(id===k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
       $('explore-transition').hidden=!busy;
       $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();
+      if(window.SectorHWorld)window.SectorHWorld.field(options.getFacilityMode?options.getFacilityMode():'normal',lang,cam?(cameraIndex===0?'hall':'dock'):state.location);
     }
     function translate(next){lang=Object.hasOwn(WORDS,next)?next:'tr';all('[data-exp-text]').forEach(el=>el.textContent=t(el.dataset.expText));viewport.setAttribute('aria-label',t('viewport'));section.querySelector('.explore-controls').setAttribute('aria-label',t('controlLabel'));section.querySelector('.explore-log-buttons').setAttribute('aria-label',t('journal'));section.querySelector('.service-journal-list').setAttribute('aria-label',t('serviceJournal'));$('explore-travel-progress').setAttribute('aria-label',t('travel'));$('explore-log-progress').setAttribute('aria-label',t('journalProgress'));renderUI();}
     function init(){if(renderer||renderFailed)return;try{renderer=window.SectorHExploreRenderer&&window.SectorHExploreRenderer.create(canvas);}catch(error){renderer=null;}if(!renderer){renderFailed=true;feedback='fallback';}section.dataset.renderer=renderer?'webgl':'fallback';renderUI();}
@@ -408,7 +409,7 @@
       }
       const time=cameraTime(now),cameraAngles=CAMERAS.map((_,i)=>cameraYaw(i,time));
       if(cam){const c=camera();eye=c.eye.slice();yaw=cameraDirection(now);cameraAngles[cameraIndex]=yaw;pitch=c.pitch;platform=6;}
-      return {eye,yaw,pitch,lift:platform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall')};
+      return {eye,yaw,pitch,lift:platform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall'),mode:window.SectorHWorld?window.SectorHWorld.number(options.getFacilityMode?options.getFacilityMode():'normal'):0};
     }
     function draw(now){if(!renderer||!visible)return;try{if(renderer.draw(scene(now)))return;}catch(error){}renderer.dispose();renderer=null;renderFailed=true;section.dataset.renderer='fallback';feedback='fallback';renderUI();}
     function endMove(){if(!travel)return;state.location=travel.to;angle=NODES[state.location].yaw;travel=null;if(!state.visited.includes(state.location))state.visited.push(state.location);feedback='arrived';save();renderUI();}

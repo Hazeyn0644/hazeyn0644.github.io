@@ -307,7 +307,14 @@
     function all(selector){return Array.from(document.querySelectorAll(selector));}
     function t(key){return WORDS[lang][key]||WORDS.tr[key]||key;}
     function label(id,key){$(id).textContent=t(key);}
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){/* session only */}}
+    function facilityMode(){
+      if(state.lastEnding==='restore')return 'restored';
+      if(state.lastEnding==='preserve')return 'preserved';
+      if(state.routed)return 'isolated';
+      return unlocked?'alert':'normal';
+    }
+    function notifyMode(){if(typeof options.onModeChange==='function')options.onModeChange(facilityMode());}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){/* session only */}notifyMode();}
     function showStage(next,focus){
       if(!STAGES.includes(next)||next==='route'&&!state.clearance||next==='choice'&&!state.routed||next==='result'&&!state.lastEnding)return;
       stage=next;render();
@@ -366,7 +373,7 @@
     function render(){
       renderInvitation();
       $('incident-section').dataset.stage=stage;
-      label('incident-state',state.endings.length&&stage==='result'?'resolved':'alert');
+      if(window.SectorHWorld)notifyMode();else label('incident-state',state.endings.length&&stage==='result'?'resolved':'alert');
       var camera={logs:'SIGNAL ECHO',route:'DATA ROUTER',choice:'ROUTE OK',result:'RECORD OK'};
       $('incident-camera-state').textContent=camera[stage];
       label('incident-pa-text',playing?'paAlert':{logs:'paAlert',route:'paRoute',choice:'paChoice',result:'paDone'}[stage]);
@@ -443,7 +450,7 @@
       visible=!!next;$('incident-section').hidden=!visible;
       if(!visible){$('incident-reset-confirm').hidden=true;stopSound();}else render();
     }
-    function setUnlocked(next){unlocked=!!next;renderInvitation();}
+    function setUnlocked(next){unlocked=!!next;renderInvitation();notifyMode();}
     function reset(){
       stopSound();state=fresh();currentLog=null;codeFeedback='codeReady';routeFeedback='routeReady';checked=false;annexOpen=false;save();
       $('inc-code').value='';$('incident-reset-confirm').hidden=true;showStage('logs',true);
@@ -468,7 +475,7 @@
     $('incident-sound').hidden=false;$('incident-sound-status').hidden=false;
     document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stopSound();});
     window.addEventListener('pagehide',function(){if(playing)stopSound();});
-    translate(lang);return {setVolume:function(v){if(media)media.volume=v/100;if(playing){soundState=v===0?'audioQuiet':'audioPlaying';renderAudio();}else if(v>0&&soundState==='audioQuiet'){soundState='audioReady';renderAudio();}},translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;},getRecord:function(){return {count:state.endings.length,annex:state.annex};}};
+    translate(lang);notifyMode();return {setVolume:function(v){if(media)media.volume=v/100;if(playing){soundState=v===0?'audioQuiet':'audioPlaying';renderAudio();}else if(v>0&&soundState==='audioQuiet'){soundState='audioReady';renderAudio();}},translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;},getRecord:function(){return {count:state.endings.length,annex:state.annex};}};
   }
   window.SectorHIncident={create:create};
 })();

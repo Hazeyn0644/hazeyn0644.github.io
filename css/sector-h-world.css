@@ -1,0 +1,33 @@
+/* BM11 — state-bearing visuals, driven by the existing incident record. */
+html{--world-ink:#cce4b1;--world-line:#81976c;--world-fill:#24372a;--world-dot:#a1cb7e;--world-scan:transparent}
+html[data-facility-mode=alert]{--world-ink:#ffd5a1;--world-line:#b77a52;--world-fill:#3b2920;--world-dot:#f09a59;--world-scan:#a1351a55}
+html[data-facility-mode=isolated]{--world-ink:#c4e2de;--world-line:#76a3a1;--world-fill:#233936;--world-dot:#89c5bd;--world-scan:#30777a33}
+html[data-facility-mode=restored]{--world-ink:#e9e9b5;--world-line:#a0ac69;--world-fill:#303c29;--world-dot:#c8df93;--world-scan:#b69b3818}
+html[data-facility-mode=preserved]{--world-ink:#c5e8ff;--world-line:#719daf;--world-fill:#203440;--world-dot:#8cceef;--world-scan:#26658d38}
+.world-hub,.world-field{border:1px solid var(--world-line);border-left:4px solid var(--world-dot);background:var(--world-fill);color:var(--world-ink)}
+.world-hub[hidden],.world-field[hidden]{display:none}
+.world-hub{margin:14px 14px 0;padding:11px 13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.world-hub h3,.world-field h4{margin:0;font-size:.87rem;color:var(--world-ink);display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
+.world-dot{width:9px;height:9px;background:var(--world-dot);border:1px solid var(--world-ink);box-shadow:0 0 7px var(--world-dot);flex:none}
+.world-hub code,.world-field code{font:700 .68rem var(--mono);color:var(--world-ink);white-space:nowrap}
+.world-hub p{grid-column:1/-1;margin:1px 0 0;color:#e5e5d5;font-size:.79rem;line-height:1.45}
+.world-hub strong,.world-field strong{font-size:.9rem}
+.world-field{margin:0 10px 10px;padding:9px 11px}
+.world-field-header{display:flex;justify-content:space-between;align-items:center;gap:5px 10px;flex-wrap:wrap}
+.world-field-header h4{min-width:0}
+.world-field dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 0}
+.world-field dl>div{border:1px solid var(--world-line);background:#121a17a6;padding:5px 7px;min-width:0}
+.world-field dt{font-size:.65rem;color:#c6cebd;overflow-wrap:anywhere}
+.world-field dd{margin:2px 0 0;color:var(--world-ink);font-size:.73rem;font-weight:700;overflow-wrap:anywhere}
+.world-field p{font-size:.75rem;color:#e1e4d5;line-height:1.45;margin:7px 0 0}
+html[data-facility-mode=alert] #explore-section .status-strip{border-color:var(--world-line);background:linear-gradient(#543b2c,#38291f);color:var(--world-ink)}
+html[data-facility-mode=isolated] #explore-section .status-strip,html[data-facility-mode=preserved] #explore-section .status-strip,html[data-facility-mode=restored] #explore-section .status-strip{border-color:var(--world-line);background:var(--world-fill);color:var(--world-ink)}
+#explore-section .online-light{background:var(--world-dot);border-color:var(--world-ink);box-shadow:0 0 7px var(--world-dot)}
+html[data-facility-mode] #incident-section .incident-status-strip{border-color:var(--world-line);background:var(--world-fill);color:var(--world-ink)}
+html[data-facility-mode] #incident-section .inc-status-light{background:var(--world-dot);border-color:var(--world-ink);box-shadow:0 0 7px var(--world-dot)}
+/* Only schematic mode uses a colour wash. Live WebGL has actual scene lighting. */
+[data-renderer=fallback] .explore-fallback::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--world-scan);mix-blend-mode:screen}
+[data-renderer=fallback] .ef-lamp{background:var(--world-dot);box-shadow:0 0 18px 5px var(--world-dot)}
+#os-world-condition{display:block;margin:8px 0;color:var(--world-ink);font-size:.76rem;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:820px){.world-hub{margin:10px 10px 0}}
+@media(max-width:500px){.world-hub{grid-template-columns:1fr}.world-hub code{justify-self:start}.world-hub p{grid-column:1}.world-field{margin:0 8px 8px;padding:8px}.world-field dl>div{padding:5px}.world-field dt{font-size:.62rem}.world-field dd{font-size:.68rem}.world-hub{padding:9px}.world-hub h3{font-size:.8rem}}
