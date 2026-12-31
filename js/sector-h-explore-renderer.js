@@ -1,9 +1,9 @@
 /* BM6: original two-deck facility geometry and WebGL camera. No imported game assets. */
 (function(){
   'use strict';
-  const V='attribute vec3 aPos;attribute vec3 aColor;attribute vec3 aNormal;attribute float aMat;uniform mat4 uVP;uniform vec3 uOffset;varying vec3 p,c,n;varying float mat,depth;void main(){p=aPos+uOffset;c=aColor;n=aNormal;mat=aMat;gl_Position=uVP*vec4(p,1.0);depth=gl_Position.w;}';
+  const V='attribute vec3 aPos;attribute vec3 aColor;attribute vec3 aNormal;attribute float aMat;uniform mat4 uVP;uniform vec3 uOffset;uniform vec2 uSpin;uniform float uAxis;varying vec3 p,c,n;varying float mat,depth;void main(){vec3 q=aPos;vec3 r=aNormal;mat2 m=mat2(uSpin.x,uSpin.y,-uSpin.y,uSpin.x);if(uAxis>.5&&uAxis<1.5){q.xy=m*q.xy;r.xy=m*r.xy;}else if(uAxis>1.5){q.xz=m*q.xz;r.xz=m*r.xz;}p=q+uOffset;c=aColor;n=r;mat=aMat;gl_Position=uVP*vec4(p,1.0);depth=gl_Position.w;}';
   const F=[
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay;',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay,panelFound;',
     window.SectorHMaterials.source,
     'void main(){vec3 normal=normalize(n);float grain=hSurface(p,normal,mat,depth);',
     'float deck=p.y>5.85?6.0:0.0;float origin=p.z<12.0?3.0:(deck>0.0?17.0:15.0);float z=origin+floor((p.z-origin)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;',
@@ -12,6 +12,10 @@
     'vec3 lamp=mix(vec3(1.08,.93,.73),vec3(.75,1.06,1.02),smoothstep(4.0,12.0,p.z));vec3 light=vec3(.45,.49,.45)+ceiling*lamp+local;',
     'vec3 color=c*grain*light+lamp*hReflect(normal,lp,eye-p,mat);',
     'if(mat>2.5){color=c*(mat>4.5?mix(.38,1.12,relay):mat>3.5?.81+.19*sin(tick*1.5+p.z*.3):1.12);}',
+    'if(mat>5.5&&mat<6.5){color=c*(.78+.22*sin(tick*.8+p.x*.4));}',
+    'if(mat>6.5){color=mix(vec3(.99,.64,.22),vec3(.41,.91,.55),panelFound);}',
+    'vec3 beacon=vec3(3.6,3.85,23.5)-p;float amber=max(dot(normal,normalize(beacon)),0.0)*(.14+.055*sin(tick*.8))/(1.0+.20*dot(beacon,beacon));',
+    'if(mat<2.5)color+=c*vec3(1.0,.56,.17)*amber;',
     'float fog=clamp((depth-10.0)/48.0,0.0,.82);gl_FragColor=vec4(mix(color,vec3(.075,.10,.082),fog),1.0);}'
   ].join('\n');
   const P={wall:[.65,.62,.49],wall2:[.44,.52,.48],floor:[.51,.52,.45],steel:[.49,.55,.50],dark:[.21,.26,.22],black:[.10,.14,.12],roof:[.39,.44,.39],amber:[.94,.56,.19],cream:[.98,.91,.69],red:[.89,.28,.17],green:[.47,.88,.58],teal:[.28,.66,.62],off:[.32,.39,.31],paper:[.94,.87,.67]};
@@ -28,6 +32,18 @@
     b.box(x,y,z,w,s*9,.11,P.dark,1);b.box(x,y+s*4.25,z+side*.071,w,.025,.025,P.amber,3);
     [...text].forEach((ch,i)=>{const font=glyph[ch];if(!font)return;font.split('/').forEach((row,j)=>[...row].forEach((bit,k)=>{if(bit==='1')b.box(x+side*((i*6+k+.5)*s-(text.length*6-1)*s/2),y+(3-j)*s,z+side*.069,s*.91,s*.91,.012,P.paper,3);}));});
   }
+  // Service terminals are deliberately placed away from the main inspection points.
+  const TERMINALS=[
+    {key:'dock',pos:[-3.91,1.94,5.2],yaw:-Math.PI/2,bearing:90},
+    {key:'hall',pos:[5.72,1.94,19],yaw:Math.PI/2,bearing:270},
+    {key:'gallery',pos:[-1.98,7.95,31.58],yaw:Math.PI,bearing:0},
+    {key:'vault',pos:[2.54,8.72,6.8],yaw:Math.PI/2,bearing:270}
+  ];
+  const CAMERAS=[
+    {code:'CAM M-04',eye:[4.7,4.02,28.7],yaw:2.64,pitch:-.25,phase:0},
+    {code:'CAM D-01',eye:[3.5,3.81,10.4],yaw:2.54,pitch:-.30,phase:1.9}
+  ];
+  function cameraYaw(index,time){const c=CAMERAS[index];return c.yaw+Math.sin(time*.36+c.phase)*.23;}
   function world(){
     const b=mesh(),B=b.box,C=b.cylinder;
     function wallEnd(z,half,base,opening){
@@ -73,6 +89,15 @@
     }
     for(let z=14;z<31;z+=3){B(5.2,.09,z,.65,.18,2.6,P.dark,1);for(let i=0;i<6;i++)B(5.2,.195,z-1.0+i*.38,.62,.035,.05,P.steel,1);}
     B(-4.0,1.1,29,2.2,2.2,1.6,P.dark,1);B(-4.0,1.5,28.15,1.8,.62,.05,P.green,5);B(-4.0,.7,28.14,1.8,.21,.05,P.amber,2);B(-4.80,2.03,28.12,.20,.20,.06,P.amber,4);sign(b,'RELAY',-4,2.6,28.06,.077,-1);
+    // Two original ceiling extraction modules; the blades and rotating camera heads are separate meshes.
+    for(const x of [-3.4,3.4]){
+      B(x,4.52,23.65,.25,.7,.28,P.steel,1);
+      B(x,3.65,23.77,2.03,2.03,.51,P.dark,1);
+      B(x,3.65,23.49,1.8,1.8,.05,P.black,1);
+      for(const s of [-1,1])for(const h of [-1,1])B(x+s*.90,3.65+h*.90,23.47,.09,.09,.07,P.cream,1);
+      B(x,4.64,23.46,.29,.18,.15,P.amber,6);
+    }
+    for(const c of CAMERAS){B(c.eye[0],c.eye[1]+.49,c.eye[2],.12,.57,.12,P.steel,1);B(c.eye[0],c.eye[1]+.76,c.eye[2],.35,.12,.35,P.dark,1);}
     // Vertical lift shaft, isolated upper platform; platform is separate moving geometry.
     B(0,-.2,36,5.1,.4,8,P.floor);B(0,11.1,36,5.1,.25,8,P.roof);B(0,5.5,40,5.1,11,.3,P.dark,1);
     for(const s of [-1,1]){B(s*2.67,5.5,36,.28,11,8,P.steel,1);B(s*2.28,5.5,38.5,.22,11,.24,P.amber,1);for(let y=1;y<11;y+=2)B(s*2.44,y,36,.11,.12,7.9,P.dark,1);}
@@ -97,6 +122,37 @@
   }
   function door(){const b=mesh();b.box(0,1.57,0,1.52,3.14,.19,P.steel,1);b.box(0,1.57,0,1.28,2.84,.23,P.dark,1);for(let i=0;i<5;i++){b.box(0,.48+i*.51,0,1.18,.10,.29,P.steel,1);}b.box(0,.18,0,1.42,.17,.31,P.amber,2);b.box(0,2.63,0,.37,.25,.32,P.teal,3);return b.finish();}
   function lift(){const b=mesh();b.box(0,-.12,36,4.6,.25,7.50,P.steel,1);for(const s of [-1,1]){b.box(s*2.19,.8,36,.13,1.0,7.4,P.dark,1);b.box(s*2.15,1.31,36,.19,.17,7.32,P.amber,1);}b.box(0,1.1,39.55,4.33,1.2,.18,P.dark,1);for(let z=33;z<39;z+=.55)b.box(0,.018,z,4.36,.03,.055,P.dark,1);return b.finish();}
+  function fanRing(){
+    const b=mesh();
+    for(let i=0;i<24;i++){const a=i*Math.PI/12,d=(i+1)*Math.PI/12;
+      const point=(r,t,z)=>[r*Math.cos(t),r*Math.sin(t),z];
+      b.quad(point(.75,a,-.12),point(.95,a,-.12),point(.95,d,-.12),point(.75,d,-.12),P.steel,[0,0,-1],1);
+      b.quad(point(.95,a,-.12),point(.95,d,-.12),point(.95,d,.04),point(.95,a,.04),P.dark,[Math.cos((a+d)/2),Math.sin((a+d)/2),0],1);
+    }
+    return b.finish();
+  }
+  function fanBlades(){
+    const b=mesh(),p=(r,a,z)=>[r*Math.cos(a),r*Math.sin(a),z];
+    for(let i=0;i<5;i++){
+      const a=i*Math.PI*2/5,inner=a+.10,outer=a+.48;
+      b.quad(p(.13,inner,-.075),p(.71,outer,-.075),p(.70,outer+.36,-.075),p(.20,inner+.52,-.075),P.steel,[0,0,-1],1);
+      b.quad(p(.61,outer,-.08),p(.71,outer,-.08),p(.70,outer+.36,-.08),p(.61,outer+.36,-.08),P.amber,[0,0,-1],2);
+    }
+    b.box(0,0,-.12,.25,.25,.12,P.dark,1);return b.finish();
+  }
+  function cameraHead(){
+    const b=mesh();b.box(0,0,0,.39,.25,.68,P.steel,1);b.box(0,.09,.09,.48,.10,.73,P.dark,1);
+    b.box(0,-.015,.365,.28,.20,.06,P.black,1);b.box(0,-.015,.41,.14,.14,.055,P.teal,1);
+    b.box(.14,-.09,.391,.045,.045,.035,P.amber,6);return b.finish();
+  }
+  function servicePanel(){
+    const b=mesh();b.box(0,0,0,.94,1.05,.25,P.dark,1);b.box(0,0,.145,.86,.96,.06,P.steel,1);
+    b.box(0,.13,.19,.70,.30,.035,P.black,1);b.box(-.23,.13,.22,.14,.16,.025,P.amber,7);
+    for(let i=0;i<3;i++)b.box(.10,.06+i*.065,.22,.30,.026,.026,P.green,3);
+    for(let i=0;i<4;i++)b.box(-.24+i*.16,-.21,.20,.105,.105,.06,i===3?P.amber:P.dark,2);
+    b.box(0,-.38,.20,.65,.075,.05,P.dark,1);sign(b,'SVC',0,.40,.195,.033,1);
+    return b.finish();
+  }
   function sh(gl,kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);throw Error('shader');}return s;}
   const dot=(a,b)=>a.reduce((v,n,i)=>v+n*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a)||1;return a.map(x=>x/n);};
   function vp(eye,yaw,pitch,aspect){
@@ -108,13 +164,13 @@
   function create(canvas){
     const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
     const vs=sh(gl,gl.VERTEX_SHADER,V),fs=sh(gl,gl.FRAGMENT_SHADER,F),program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('link');
-    const parts=[world(),door(),lift()],data=new Float32Array(parts.reduce((n,p)=>n+p.length,0)),ranges=[];let off=0;
+    const parts=[world(),door(),lift(),fanRing(),fanBlades(),cameraHead(),servicePanel()],data=new Float32Array(parts.reduce((n,p)=>n+p.length,0)),ranges=[];let off=0;
     for(const part of parts){data.set(part,off);ranges.push([off/10,part.length/10]);off+=part.length;}
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.useProgram(program);
     for(const [n,size,offset] of [['aPos',3,0],['aColor',3,12],['aNormal',3,24],['aMat',1,36]]){const loc=gl.getAttribLocation(program,n);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,40,offset);}
-    const loc={};for(const n of ['uVP','uOffset','eye','tick','relay'])loc[n]=gl.getUniformLocation(program,n);
+    const loc={};for(const n of ['uVP','uOffset','uSpin','uAxis','eye','tick','relay','panelFound'])loc[n]=gl.getUniformLocation(program,n);
     gl.enable(gl.DEPTH_TEST);gl.clearColor(.075,.1,.082,1);
-    function part(i,x,y,z){gl.uniform3f(loc.uOffset,x,y,z);gl.drawArrays(gl.TRIANGLES,...ranges[i]);}
+    function part(i,x,y,z,angle=0,axis=0,found=false){gl.uniform3f(loc.uOffset,x,y,z);gl.uniform2f(loc.uSpin,Math.cos(angle),Math.sin(angle));gl.uniform1f(loc.uAxis,axis);gl.uniform1f(loc.panelFound,found?1:0);gl.drawArrays(gl.TRIANGLES,...ranges[i]);}
     function draw(scene){
       if(gl.isContextLost())return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return true;
       const w=Math.round(Math.min(900,Math.max(280,r.width))),h=Math.round(w*r.height/r.width);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -122,9 +178,12 @@
       gl.uniformMatrix4fv(loc.uVP,false,vp(scene.eye,scene.yaw,scene.pitch||0,w/h));gl.uniform3fv(loc.eye,scene.eye);gl.uniform1f(loc.tick,scene.time||0);gl.uniform1f(loc.relay,scene.relay?1:0);
       part(0,0,0,0);part(2,0,scene.lift,0);
       for(const [i,z,y] of [[0,12,0],[1,32,0],[2,32,6],[3,14,6]]){const open=scene.gates[i]||0;for(const s of [-1,1])part(1,s*(.77+open*1.58),y,z);}
+      for(const x of [-3.4,3.4]){part(3,x,3.65,23.30);part(4,x,3.65,23.30,(scene.time||0)*(x<0?1.65:-1.45),1);}
+      CAMERAS.forEach((c,i)=>part(5,c.eye[0],c.eye[1]+.30,c.eye[2],scene.cameraAngles[i],2));
+      TERMINALS.forEach(c=>part(6,...c.pos,c.yaw,2,scene.notes.includes(c.key)));
       return gl.getError()===gl.NO_ERROR;
     }
     return {draw,vertexCount:data.length/10,dispose(){gl.deleteBuffer(buf);gl.deleteProgram(program);}};
   }
-  window.SectorHExploreRenderer={create};
+  window.SectorHExploreRenderer={create,TERMINALS,CAMERAS,cameraYaw};
 })();

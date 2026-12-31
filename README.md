@@ -180,7 +180,7 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM9)
+## Sector H — Half-Life Hayran Bölümü (BM10)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -211,3 +211,7 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 
 - BM9 — **Director’s Cut:** Ortak prosedürel WebGL malzeme katmanı (beton derzleri, yüzey aşınması, fırçalanmış metal ve açılı yansımalar), ek menfez/vida geometrisi ve bölgesel aydınlatma; TX-98 aktarım odasında önbelleğe alınan ince Canvas dokusu ve servis detayları. Yeni görsel veya ses dosyası eklenmedi.
 - BM9: Tüm sahnelerde tek ortak tesis ses seviyesi ve sessize al/geri aç kontrolü; etkin sesin seviyesi anında güncellenir, kaynak başına oynatma tercihi ayrı kalır. Değişen bölüm adı ve kısa, tıklamaları engellemeyen özgün kapı geçişi TR/EN/JA destekler. Hareket kapalıysa geçiş yoktur. Saha kamerası 45° dönüşte kısa yumuşatma kullanır ve H/OS dönüşünde yönü korur; yerel kayıt şemaları değişmemiştir.
+
+- BM10 — **The Facility Is Alive:** M-04 makine salonunda ters yönlerde dönen özgün ekstraksiyon fanları, amber durum ışığı, iki döner kamera gövdesi ve dört SVC servis terminali. Tümü prosedürel WebGL geometrisidir; yeni oyun dosyası, ses veya görüntü varlığı yoktur.
+- O-12 gözlem odasından CAM M-04 / CAM D-01 arasında geçiş; yavaş tarama ve görüntüyü sabitleme. Düşük hareket tercihinde kamera ve fanlar sabittir; WebGL yoksa iki şematik görünüm ve bakım kayıtları kullanılabilir. Saha görünümü gizliyken animasyon döngüsü durur.
+- D-01 / M-04 / O-12 / M-08 bölümlerinde isteğe bağlı dört bakım kaydı; belirtilen bakış açısına dönünce SVC bağlantısı açılır. Bulunan kaydın panel göstergesi yeşile döner. Kayıtlar ayrı bakım arşivinden tekrar okunabilir. TR/EN/JA, klavye ve dokunmatik kontroller desteklenir. Yeni `maintenance` dizisi mevcut saha kaydının geri uyumlu parçasıdır; 4/4 personel günlüğü, asansör erişimi, H/OS ve final koşulları değişmez. Saha sıfırlaması hem günlükleri hem bakım notlarını siler; diğer bölüm kayıtlarını değiştirmez.

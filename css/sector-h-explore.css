@@ -52,3 +52,47 @@ html[data-sector-motion=off] .ef-portal i{transition:none}
 .explore-log-buttons button:disabled{opacity:.73}
 @media(max-width:500px){.explore-view-panel>.explore-log-reader{margin:0 8px 8px}}
 [data-renderer=fallback][data-camera=true] .ef-equipment{border-radius:43% 43% 0 0;background:#466d65}
+
+/* BM10 / local machinery and optional service records. */
+.explore-camera-tools,.explore-service{margin:0 10px 10px;border:1px solid #667f60;background:#17291f}
+.explore-camera-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 10px}
+.explore-camera-tools[hidden],.explore-service[hidden],.service-record[hidden]{display:none}
+.explore-camera-tools>div{display:grid;gap:2px;min-width:0;flex:1 1 150px}
+.explore-camera-tools strong{font:700 .78rem var(--mono);color:#c1e2ae}
+.explore-camera-tools>div span{font-size:.69rem;line-height:1.4;color:#b8c9b5}
+.explore-camera-tools .sh-button,.explore-service .sh-button{font-size:.73rem;text-transform:none;min-height:34px;padding:6px 9px}
+.explore-service{padding:10px 11px;background:linear-gradient(135deg,#23362a,#19291f)}
+.service-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.service-heading>div{display:flex;align-items:center;gap:7px;min-width:0}
+.service-heading h4{font-size:.86rem;color:#e5e1c5;margin:0}
+.service-heading code{font:700 .71rem var(--mono);color:#eac080;white-space:nowrap}
+.service-led{width:9px;height:9px;background:#ac7e37;border:1px solid #e3bd76;box-shadow:0 0 5px #d6a04d55;flex:none}
+.explore-service[data-aligned=true] .service-led{background:#9cd880;border-color:#c1e6a5;box-shadow:0 0 7px #81d470}
+.explore-service[data-aligned=true] #explore-service-bearing{color:#c6e5b2}
+.explore-service>p{font-size:.76rem;line-height:1.45;color:#cbd7bd;margin:6px 0 9px;overflow-wrap:anywhere}
+.service-record{margin-top:9px;border-top:1px solid #6f895d;padding-top:9px}
+.service-record span{font:.69rem var(--mono);color:#e5c187}
+.service-record h5{font-size:.85rem;color:#e0ebce;margin:5px 0}
+.service-record p{margin:0;color:#c7dcb6;font:.77rem/1.55 var(--mono);overflow-wrap:anywhere}
+.explore-service-journal{border-top:1px solid #65765d}
+.explore-service-journal summary{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 12px;background:#344435;cursor:pointer;font-size:.85rem;font-weight:700;color:#e4e7cc;list-style:none}
+.explore-service-journal summary::before{content:"▸";color:#e8c58c;flex:none}
+.explore-service-journal[open] summary::before{content:"▾"}
+.explore-service-journal summary::-webkit-details-marker{display:none}
+.explore-service-journal summary span{flex:1;min-width:0}
+.explore-service-journal summary strong{font:.74rem var(--mono);color:#cde4b3;white-space:nowrap}
+.service-journal-body{padding:9px 10px}
+.service-journal-body>p{margin:0 0 8px;font-size:.72rem;line-height:1.5;color:#c1d2b7}
+.service-journal-list{display:grid;gap:5px}
+.service-journal-list button{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:3px 7px;padding:7px 8px;background:#19271d;border:1px solid #586d54;color:#d7e4bf;font-size:.75rem;overflow-wrap:anywhere}
+.service-journal-list code{font:.67rem var(--mono);color:#e5c187;grid-column:1}
+.service-journal-list span{grid-column:1}
+.service-journal-list i{grid-area:1/2/3/3;align-self:center;font:normal .81rem var(--mono);color:#b3d991}
+.service-journal-list [aria-pressed=true]{border-color:#dfb374;background:#423c29}
+.service-journal-list button:disabled{opacity:.75}
+#explore-service-complete{margin-top:8px;color:#c3e6b2}
+[data-renderer=fallback][data-camera=true][data-feed=dock] .ef-equipment{border-radius:0;background:#283d31}
+@media(max-width:500px){.explore-camera-tools,.explore-service{margin:0 8px 8px;padding:8px}.explore-camera-tools .sh-button,.explore-service .sh-button{min-height:40px}.service-heading code{font-size:.66rem}}
+.explore-service-signal{display:none;position:absolute;top:calc(50% + 17px);left:50%;translate:-50% 0;padding:3px 5px;background:#112018db;border:1px solid #9ebc80;color:#d0efb3;font:700 .66rem var(--mono);white-space:nowrap}
+[data-service-aligned=true] .explore-service-signal{display:block}
+[data-service-aligned=true] .explore-reticle{border-color:#c6e6a8;box-shadow:0 0 8px #b6dc8f88}

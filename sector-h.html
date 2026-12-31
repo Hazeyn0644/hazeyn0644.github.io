@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/sector-h.css">
   <link rel="stylesheet" href="css/sector-h-labs.css">
   <link rel="stylesheet" href="css/sector-h-incident.css">
-  <link rel="stylesheet" href="css/sector-h-explore.css">
+  <link rel="stylesheet" href="css/sector-h-explore.css?v=bm10">
   <link rel="stylesheet" href="css/sector-h-os.css">
   <link rel="stylesheet" href="css/sector-h-director.css">
   <script src="js/sector-h-materials.js" defer></script>
@@ -16,8 +16,8 @@
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
   <script src="js/sector-h-incident.js" defer></script>
-  <script src="js/sector-h-explore-renderer.js" defer></script>
-  <script src="js/sector-h-explore.js" defer></script>
+  <script src="js/sector-h-explore-renderer.js?v=bm10" defer></script>
+  <script src="js/sector-h-explore.js?v=bm10" defer></script>
   <script src="js/sector-h-os.js" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
   <script src="js/sector-h-finale.js" defer></script>
@@ -340,7 +340,7 @@
             <div class="explore-fallback" aria-hidden="true"><div class="ef-ceiling"></div><div class="ef-wall ef-left"></div><div class="ef-wall ef-right"></div><div class="ef-floor"></div><div class="ef-portal"><i></i><i></i></div><div class="ef-lamp"></div><div class="ef-equipment"><i></i><i></i><i></i></div><div class="ef-equipment ef-equipment-right"><i></i><i></i><i></i></div></div>
             <canvas id="explore-canvas" width="800" height="450" aria-hidden="true"></canvas>
             <div class="explore-scanlines" aria-hidden="true"></div>
-            <div class="explore-hud" aria-hidden="true"><div><span id="explore-hud-code">D-01</span><span id="explore-hud-mode">FIELD / LIVE</span></div><div class="explore-reticle"></div><div><span id="explore-hud-floor">LEVEL 0</span><span id="explore-hud-angle">000°</span></div></div>
+            <div class="explore-hud" aria-hidden="true"><div><span id="explore-hud-code">D-01</span><span id="explore-hud-mode">FIELD / LIVE</span></div><div class="explore-reticle"></div><span class="explore-service-signal" aria-hidden="true">SVC / LINK</span><div><span id="explore-hud-floor">LEVEL 0</span><span id="explore-hud-angle">000°</span></div></div>
             <div class="explore-transition" id="explore-transition" hidden><b id="explore-transition-label">ACTUATING</b><progress id="explore-travel-progress" max="100" value="0" aria-label="Geçiş ilerlemesi"></progress></div>
           </div>
           <div class="explore-controls" role="group" aria-label="Keşif kontrolleri">
@@ -351,8 +351,21 @@
             <button type="button" class="sh-button exp-turn" id="explore-right"><span data-exp-text="right">Sağa bak</span><b aria-hidden="true">↷</b></button>
           </div>
           <div class="explore-view-footer"><span data-exp-text="keyHint">Klavye: W/S ilerle/geri · ←/→ bak · E incele (görünüm odaktayken)</span><span id="explore-look-status" role="status"></span></div>
+          <div id="explore-camera-tools" class="explore-camera-tools" hidden>
+            <div><strong id="explore-camera-label">CAM M-04</strong><span id="explore-camera-state" role="status"></span></div>
+            <button class="sh-button" id="explore-feed" type="button">CAM D-01</button>
+            <button class="sh-button" id="explore-camera-hold" type="button" aria-pressed="false">Görüşü sabitle</button>
+          </div>
           <div class="explore-object"><div class="explore-object-icon" aria-hidden="true">▣</div><div><strong id="explore-object-heading"></strong><p id="explore-object-info"></p><p id="explore-feedback" class="explore-feedback" role="status"></p></div></div>
             <div class="explore-log-reader" id="explore-log-reader" tabindex="-1" aria-live="polite"><b id="explore-log-id">LOG / STANDBY</b><p id="explore-log-content" data-exp-text="logEmpty">İlk personel kaydını bulduğunda burada okuyabilirsin.</p></div>
+          <section id="explore-service" class="explore-service" aria-labelledby="explore-service-heading" hidden>
+            <div class="service-heading"><div><span class="service-led" aria-hidden="true"></span><h4 id="explore-service-heading" data-exp-text="serviceTitle">Servis terminali</h4></div><code id="explore-service-bearing">SVC / 090°</code></div>
+            <p id="explore-service-hint" role="status"></p>
+            <button class="sh-button" id="explore-service-read" type="button" disabled data-exp-text="serviceRead">Bakım kaydını aç</button>
+            <div id="explore-service-record" class="service-record" tabindex="-1" hidden>
+              <span id="explore-service-id"></span><h5 id="explore-service-name"></h5><p id="explore-service-text"></p>
+            </div>
+          </section>
           <div class="explore-aux"><button class="sh-button" type="button" id="explore-os-open" hidden data-os-text="enter">İş istasyonunu aç</button><button class="sh-button" type="button" id="explore-camera" hidden aria-pressed="false" data-exp-text="cameraOn">Güvenlik kamerasına bağlan</button><button class="sh-button" type="button" id="explore-ambience" hidden aria-pressed="false" data-exp-text="ambienceOn">Ortam sesini aç</button><span id="explore-audio-status" role="status"></span></div>
         </section>
         <aside class="explore-side" aria-labelledby="explore-map-heading">
@@ -387,6 +400,19 @@
             <button type="button" class="explore-reset-btn" id="explore-reset" data-exp-text="reset">Saha kaydını sıfırla</button>
             <div class="explore-reset-confirm" id="explore-reset-confirm" hidden><p data-exp-text="resetConfirm">Sadece saha keşfi ve günlükler sıfırlansın mı?</p><button class="sh-button" id="explore-reset-yes" type="button" data-exp-text="yes">Evet</button><button class="sh-button" id="explore-reset-no" type="button" data-exp-text="no">Vazgeç</button></div>
           </div>
+          <details id="explore-service-journal" class="explore-service-journal">
+            <summary><span data-exp-text="serviceJournal">Bakım arşivi</span><strong id="explore-service-count">0 / 4</strong></summary>
+            <div class="service-journal-body">
+              <p data-exp-text="serviceJournalHint">İsteğe bağlı saha kayıtları. Personel günlüğü ve final koşullarını değiştirmez.</p>
+              <div class="service-journal-list" role="group" aria-label="Bakım arşivi">
+                <button type="button" data-exp-service="dock" disabled><code>SV-01 / D-01</code><span data-exp-text="serviceDockName">Sonraki vardiya</span><i aria-hidden="true">—</i></button>
+                <button type="button" data-exp-service="hall" disabled><code>SV-02 / M-04</code><span data-exp-text="serviceHallName">Egzoz hattı</span><i aria-hidden="true">—</i></button>
+                <button type="button" data-exp-service="gallery" disabled><code>SV-03 / O-12</code><span data-exp-text="serviceGalleryName">Kamera kaydı</span><i aria-hidden="true">—</i></button>
+                <button type="button" data-exp-service="vault" disabled><code>SV-04 / M-08</code><span data-exp-text="serviceVaultName">Arşiv etiketi</span><i aria-hidden="true">—</i></button>
+              </div>
+              <p id="explore-service-complete" data-exp-text="serviceComplete" hidden>Bakım arşivi tamamlandı. H-17'nin günlük yaşantısına ait dört küçük iz korundu.</p>
+            </div>
+          </details>
         </aside>
       </div>
       <p class="explore-disclaimer" data-exp-text="fiction">Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.</p>
@@ -526,7 +552,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM9</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM10</span></footer>
   </main>
 </body>
 </html>

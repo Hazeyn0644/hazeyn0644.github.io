@@ -51,7 +51,7 @@
     "reportTitle": "Tesisin hafızası",
     "reportText": "Dört kayıt da bulundu. Bir tesisin hafızası makinelerden değil, geride bırakılan izlerden oluşur. H-017 saha araştırması tamamlandı.",
     "reset": "Saha kaydını sıfırla",
-    "resetConfirm": "Sadece saha keşfi ve günlükler sıfırlansın mı?",
+    "resetConfirm": "Sadece saha keşfi, personel günlükleri ve bakım arşivi sıfırlansın mı?",
     "yes": "Evet",
     "no": "Vazgeç",
     "fiction": "Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.",
@@ -74,7 +74,7 @@
     "lift1Object": "L-01 / Üst kat",
     "lift1Info": "Gözlem salonuna giden erişim kapısı hazır. İlerle veya alt kata in.",
     "galleryObject": "O-12 / Gözlem konsolu",
-    "galleryInfo": "Makine salonuna bakan güvenlik kamerasının yanında operatör kaydı var. Kamerayı canlı izleyebilirsin.",
+    "galleryInfo": "Operatör kaydının yanında D-01 ve M-04 kamera bağlantıları var. Tesisin iki simüle edilmiş görüntüsünü inceleyebilirsin.",
     "vaultObject": "M-08 / Medya kataloğu",
     "vaultInfo": "Manyetik kayıt rafları ve son envanter terminali. Burada saha araştırmasının son günlüğü saklı.",
     "dockLog": "05:40 / H-17. Vardiya başlangıcı. Yeni ziyaretçi kartları hazır; terminal kayıtları korunmalı. Dün bir CRT ekranın fosforu söndü, ama defter hâlâ okunuyor.",
@@ -139,7 +139,7 @@
     "reportTitle": "The facility's memory",
     "reportText": "All four records recovered. A facility's memory lives not in its machines, but in the traces left behind. H-017 field survey complete.",
     "reset": "Reset field survey",
-    "resetConfirm": "Reset only field exploration and logs?",
+    "resetConfirm": "Reset only field exploration, staff journals and the maintenance archive?",
     "yes": "Yes",
     "no": "Cancel",
     "fiction": "Original fictional facility. Movement takes place between connected stations; no real equipment is accessed.",
@@ -162,7 +162,7 @@
     "lift1Object": "L-01 / Upper deck",
     "lift1Info": "The access door to observation is ready. Advance or ride down.",
     "galleryObject": "O-12 / Observation console",
-    "galleryInfo": "An operator log sits beside the machine hall security feed. Switch to the live camera view.",
+    "galleryInfo": "Two camera connections, D-01 and M-04, sit beside the operator log. Examine both simulated views.",
     "vaultObject": "M-08 / Media catalogue",
     "vaultInfo": "Magnetic media shelves and the final inventory terminal. The last log is stored here.",
     "dockLog": "05:40 / H-17. Shift begins. Visitor cards ready; terminal records must be preserved. A CRT's phosphor went dark yesterday, but the notebook is still readable.",
@@ -227,7 +227,7 @@
     "reportTitle": "施設の記憶",
     "reportText": "4件すべての記録を回収した。施設の記憶は機械ではなく、残された痕跡に宿る。H-017 現地調査完了。",
     "reset": "現地調査をリセット",
-    "resetConfirm": "現地調査と日誌だけをリセットしますか？",
+    "resetConfirm": "現地調査・職員日誌・整備アーカイブだけをリセットしますか？",
     "yes": "はい",
     "no": "キャンセル",
     "fiction": "独自の架空施設です。移動は接続された地点間で行い、実際の機器にはアクセスしません。",
@@ -250,7 +250,7 @@
     "lift1Object": "L-01 / 上階",
     "lift1Info": "観測室への扉は準備完了。進むか、下階へ戻る。",
     "galleryObject": "O-12 / 観測コンソール",
-    "galleryInfo": "機械室の監視カメラのそばに操作員日誌がある。ライブ映像に切り替えられる。",
+    "galleryInfo": "操作員日誌の横にD-01とM-04のカメラ端末がある。二つの模擬映像を確認できる。",
     "vaultObject": "M-08 / メディア目録",
     "vaultInfo": "磁気媒体の棚と最終目録端末。最後の日誌がここに保存されている。",
     "dockLog": "05:40 / H-17。勤務開始。来訪者カード準備完了。端末の記録を保存すること。昨日CRTの蛍光面は消えたが、日誌はまだ読める。",
@@ -267,6 +267,45 @@
     "resetDone": "調査記録をリセットしました。"
   }
 };
+  // Optional local service notes. They never contribute to the four story journals.
+  const SERVICE_WORDS={
+    tr:{
+      serviceTitle:'Servis terminali',serviceJournal:'Bakım arşivi',serviceJournalHint:'İsteğe bağlı saha kayıtları. Personel günlüğü ve final koşullarını değiştirmez.',
+      serviceSeek:'Bakım terminalinin sinyali alındı. Yukarıdaki dereceye doğru bak.',serviceReady:'Terminal görüş alanında. Bakım kaydı okunabilir.',serviceStored:'Bu bakım kaydı arşive alınmış. Tekrar okuyabilirsin.',serviceRecall:'Kayıt, yerel bakım arşivinden yeniden açıldı.',serviceRead:'Bakım kaydını aç',serviceReread:'Bakım kaydını tekrar oku',
+      serviceComplete:'Bakım arşivi tamamlandı. H-17’nin günlük yaşantısına ait dört küçük iz korundu.',
+      serviceDockName:'Sonraki vardiya',serviceDockText:'05:42 / D-01 — Dolap lambalarını yeniledim. Sonraki vardiya için çay termosunu masaya bıraktım. Ziyaretçi kartları hazır; kayıt isimlerini silmeyin.',
+      serviceHallName:'Egzoz hattı',serviceHallText:'06:18 / M-04 — İki fanın dönüş yönleri zıt; titreşimi azaltıyor. Yedek rulman kutusu alt rafta. Röle kaydını güncellemeden asansörü devreye sokmayın.',
+      serviceGalleryName:'Kamera kaydı',serviceGalleryText:'07:10 / O-12 — D-01 ve M-04 görüntüleri test edildi. Kamera taraması sabitlenebiliyor; operatörler bir noktayı incelerken bunu kullanıyor. Eski ekranın rengini düzeltmek için bir gün daha isteyeceğim.',
+      serviceVaultName:'Arşiv etiketi',serviceVaultText:'18:19 / M-08 — Kutuların üzerindeki isimleri koru. Eski disketlerde yalnızca dosyalar değil, birilerinin bütün bir yazı var. Ana arşiv kapatılsa bile şu bakım notları bir sonraki vardiyaya kalsın.',
+      cameraSweep:'Yavaş tarama etkin.',cameraStill:'Görüş sabit.',cameraReduced:'Hareket kapalı · sabit görüş.',cameraSelect:'Görüntüye geç',cameraHold:'Görüşü sabitle',cameraResume:'Taramayı sürdür',cameraLive:'Yerel simülasyon görüntüsü.',cameraMap:'Yerel şematik kamera görünümü.'
+    },
+    en:{
+      serviceTitle:'Service terminal',serviceJournal:'Maintenance archive',serviceJournalHint:'Optional field records. These do not affect the staff journal or finale requirements.',
+      serviceSeek:'Service signal detected. Look toward the bearing shown above.',serviceReady:'Terminal in view. The maintenance record is readable.',serviceStored:'This maintenance record is archived. You can read it again.',serviceRecall:'Record recalled from the local maintenance archive.',serviceRead:'Read maintenance record',serviceReread:'Read maintenance record again',
+      serviceComplete:'Maintenance archive complete. Four small traces of everyday life at H-17 are preserved.',
+      serviceDockName:'Next shift',serviceDockText:'05:42 / D-01 — Replaced the locker lights. Left a flask of tea on the desk for the next shift. Visitor passes are ready; please do not erase the names in the register.',
+      serviceHallName:'Extraction line',serviceHallText:'06:18 / M-04 — The two fans turn in opposite directions to reduce vibration. Spare bearings are on the lower shelf. Update the relay log before putting the lift back in service.',
+      serviceGalleryName:'Camera log',serviceGalleryText:'07:10 / O-12 — Tested both D-01 and M-04 feeds. The scan can be held so operators can inspect one point. I’ll ask for another day to correct the old monitor’s colours.',
+      serviceVaultName:'Archive label',serviceVaultText:'18:19 / M-08 — Keep the names on the boxes. Old disks hold more than files: someone’s entire summer. Even if the main archive closes, leave these notes for the next shift.',
+      cameraSweep:'Slow scan active.',cameraStill:'View held.',cameraReduced:'Motion off · fixed view.',cameraSelect:'Switch to',cameraHold:'Hold view',cameraResume:'Resume scan',cameraLive:'Local simulated feed.',cameraMap:'Local schematic camera view.'
+    },
+    ja:{
+      serviceTitle:'整備端末',serviceJournal:'整備アーカイブ',serviceJournalHint:'任意の現地記録。職員日誌や最終章の条件には影響しません。',
+      serviceSeek:'整備端末の信号を検出。上の方位角に向いてください。',serviceReady:'端末を確認。整備記録を読めます。',serviceStored:'この整備記録は保存済みです。再読できます。',serviceRecall:'ローカルの整備アーカイブから記録を再表示しました。',serviceRead:'整備記録を読む',serviceReread:'整備記録を再読',
+      serviceComplete:'整備アーカイブ完成。H-17の日常を伝える四つの小さな記録を保存しました。',
+      serviceDockName:'次の勤務班',serviceDockText:'05:42 / D-01 — ロッカーの照明を交換。次の班のために机にお茶のポットを置いた。訪問証の準備は完了。名簿の名前は消さないでほしい。',
+      serviceHallName:'排気系統',serviceHallText:'06:18 / M-04 — 二基のファンは振動を抑えるため逆方向に回転する。予備の軸受は下段の棚。昇降機を稼働させる前にリレーの記録を更新すること。',
+      serviceGalleryName:'カメラ記録',serviceGalleryText:'07:10 / O-12 — D-01とM-04の映像を確認した。走査を止めて一か所を観察できる。古いモニターの色調整に、もう一日もらおう。',
+      serviceVaultName:'保管箱のラベル',serviceVaultText:'18:19 / M-08 — 箱にある名前を残してほしい。古いディスクにはファイルだけでなく、誰かのひと夏が詰まっている。主アーカイブが閉じても、整備記録は次の班へ。',
+      cameraSweep:'低速走査中。',cameraStill:'視点を固定中。',cameraReduced:'動きオフ・固定視点。',cameraSelect:'切替',cameraHold:'視点を固定',cameraResume:'走査を再開',cameraLive:'ローカルの模擬映像。',cameraMap:'ローカルの模式カメラ表示。'
+    }
+  };
+  // Keep the non-WebGL experience usable even if the renderer script is unavailable.
+  const fieldRenderer=window.SectorHExploreRenderer;
+  const TERMINALS=fieldRenderer?.TERMINALS||[{key:'dock',bearing:90},{key:'hall',bearing:270},{key:'gallery',bearing:0},{key:'vault',bearing:270}];
+  const CAMERAS=fieldRenderer?.CAMERAS||[{code:'CAM M-04',eye:[4.7,4.02,28.7],yaw:2.64,pitch:-.25,phase:0},{code:'CAM D-01',eye:[3.5,3.81,10.4],yaw:2.54,pitch:-.30,phase:1.9}];
+  const cameraYaw=(i,time)=>fieldRenderer?.cameraYaw?fieldRenderer.cameraYaw(i,time):CAMERAS[i].yaw+Math.sin(time*.36+CAMERAS[i].phase)*.23;
+  const serviceKey={dock:'Dock',hall:'Hall',gallery:'Gallery',vault:'Vault'};
   const KEY='hazeyn-sector-h-field-survey-v1';
   const ORDER=['dock','hall','lift0','lift1','gallery','vault'],LOGS=['dock','hall','gallery','vault'];
   const NODES={
@@ -277,20 +316,21 @@
     gallery:{code:'O-12',deck:1,pos:[0,7.78,24.0],yaw:Math.PI},
     vault:{code:'M-08',deck:1,pos:[0,7.78,6.8],yaw:Math.PI}
   };
-  const fresh=()=>({location:'dock',logs:[],visited:['dock'],report:false});
+  const fresh=()=>({location:'dock',logs:[],visited:['dock'],maintenance:[],report:false});
   function read(){const s=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||typeof v!=='object')return s;
     if(Array.isArray(v.logs))s.logs=[...new Set(v.logs.filter(x=>LOGS.includes(x)))];
     if(ORDER.includes(v.location)&&(ORDER.indexOf(v.location)<2||s.logs.includes('hall')))s.location=v.location;
     if(Array.isArray(v.visited))s.visited=[...new Set(['dock',...v.visited.filter(x=>ORDER.includes(x)),s.location])];
+    if(Array.isArray(v.maintenance))s.maintenance=[...new Set(v.maintenance.filter(x=>LOGS.includes(x)))];
     s.report=s.logs.length===4&&v.report===true;
   }catch(error){}return s;}
   const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
   function create(options){
     const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),section=$('explore-section'),canvas=$('explore-canvas'),viewport=$('explore-viewport');
-    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
-    const t=k=>WORDS[lang][k]||WORDS.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
+    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,cameraIndex=0,cameraHeld=null,activeService=null,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
+    const t=k=>WORDS[lang][k]||SERVICE_WORDS[lang][k]||WORDS.tr[k]||SERVICE_WORDS.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
     const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){}};
-    const index=()=>ORDER.indexOf(state.location),degrees=()=>String(Math.round((angle*180/Math.PI+3600)%360)).padStart(3,'0')+'°';
+    const index=()=>ORDER.indexOf(state.location),degrees=()=>String(((Math.round(angle*180/Math.PI)%360)+360)%360).padStart(3,'0')+'°';
     function renderInvite(){ $('explore-invitation').hidden=false;label('explore-invite-status',state.logs.length===4?'inviteDone':'inviteDesc'); }
     function audioUI(){ $('explore-ambience').setAttribute('aria-pressed',String(audioPlaying));label('explore-ambience',audioPlaying?'ambienceOff':'ambienceOn');label('explore-audio-status',audioStatus); }
     function renderLog(){ $('explore-log-count').textContent=state.logs.length+' / 4';$('explore-log-progress').value=state.logs.length;
@@ -300,14 +340,53 @@
       $('explore-report-btn').hidden=state.logs.length!==4;$('explore-report').hidden=state.logs.length!==4||!reportOpen;
       label('explore-report-btn',reportOpen?'reportClose':'reportOpen');$('explore-report-btn').setAttribute('aria-expanded',String(reportOpen&&state.logs.length===4));renderInvite();
     }
+    const terminal=()=>TERMINALS.find(x=>x.key===state.location);
+    const camera=()=>CAMERAS[cameraIndex];
+    const cameraTime=now=>options.motion?now/1000:0;
+    const cameraDirection=now=>cameraHeld===null?cameraYaw(cameraIndex,cameraTime(now)):cameraHeld;
+    function aligned(){
+      const node=terminal();if(!node||travel||cam)return false;
+      const diff=angle-node.bearing*Math.PI/180;
+      return Math.abs(Math.atan2(Math.sin(diff),Math.cos(diff)))<Math.PI/8;
+    }
+    function renderService(){
+      const node=terminal(),near=!!node&&!cam&&!travel,ok=aligned(),note=activeService;
+      const panel=$('explore-service'),btn=$('explore-service-read');
+      panel.hidden=!near&&!note;panel.dataset.aligned=String(ok);section.dataset.serviceAligned=String(ok);btn.hidden=!near;btn.disabled=!ok;
+      $('explore-service-bearing').textContent=near?'SVC / '+String(node.bearing).padStart(3,'0')+'°':'SVC / ARCHIVE';
+      label('explore-service-hint',near?(ok?(state.maintenance.includes(node.key)?'serviceStored':'serviceReady'):'serviceSeek'):'serviceRecall');
+      label('explore-service-read',near&&state.maintenance.includes(node.key)?'serviceReread':'serviceRead');
+      $('explore-service-record').hidden=!note;
+      if(note){$('explore-service-id').textContent='SV-0'+(LOGS.indexOf(note)+1)+' / '+NODES[note].code;label('explore-service-name','service'+serviceKey[note]+'Name');label('explore-service-text','service'+serviceKey[note]+'Text');}
+      $('explore-service-count').textContent=state.maintenance.length+' / 4';
+      $('explore-service-complete').hidden=state.maintenance.length!==4;
+      all('[data-exp-service]').forEach(b=>{const k=b.dataset.expService,found=state.maintenance.includes(k);b.disabled=!found;b.setAttribute('aria-pressed',String(found&&note===k));b.querySelector('i').textContent=found?'✓':'—';});
+    }
+    function readService(){
+      if(!visible||!aligned())return;
+      const key=terminal().key;
+      if(!state.maintenance.includes(key)){state.maintenance.push(key);save();}
+      activeService=key;renderService();redraw();
+      $('explore-service-record').focus({preventScroll:true});
+    }
+    function renderCamera(){
+      $('explore-camera-tools').hidden=!cam;$('explore-camera-hold').hidden=!options.motion||!renderer;
+      $('explore-camera-label').textContent=camera().code;
+      label('explore-camera-state',!renderer?'cameraMap':options.motion?(cameraHeld===null?'cameraSweep':'cameraStill'):'cameraReduced');
+      const other=CAMERAS[(cameraIndex+1)%2];
+      $('explore-feed').textContent=t('cameraSelect')+' '+other.code;
+      label('explore-camera-hold',cameraHeld===null?'cameraHold':'cameraResume');
+      $('explore-camera-hold').setAttribute('aria-pressed',String(cameraHeld!==null));
+      section.dataset.feed=cameraIndex===0?'hall':'dock';
+    }
     function renderUI(){
       const k=state.location,n=NODES[k],busy=!!travel;
       section.dataset.location=k;section.dataset.moving=String(busy);section.dataset.camera=String(cam);
       $('explore-location-code').textContent=n.code+' / L-'+n.deck;label('explore-location-heading',k+'Title');
-      $('explore-hud-code').textContent=cam?'CAM M-04':n.code;$('explore-hud-mode').textContent=cam?(renderer?'CCTV / LIVE':'CCTV / MAP'):(renderer?'FIELD / LIVE':'FIELD / MAP');$('explore-hud-floor').textContent='LEVEL '+(cam?0:n.deck);
-      $('explore-hud-angle').textContent=cam?'CCTV':degrees();$('explore-look-status').textContent=cam?'CAM M-04':t('look')+' '+degrees();
+      $('explore-hud-code').textContent=cam?camera().code:n.code;$('explore-hud-mode').textContent=cam?(renderer?'CCTV / LIVE':'CCTV / MAP'):(renderer?'FIELD / LIVE':'FIELD / MAP');$('explore-hud-floor').textContent='LEVEL '+(cam?0:n.deck);
+      $('explore-hud-angle').textContent=cam?'CCTV':degrees();$('explore-look-status').textContent=cam?camera().code:t('look')+' '+degrees();
       $('explore-map-floor').textContent='L-'+n.deck;
-      label('explore-object-heading',k+'Object');label('explore-object-info',k+'Info');label('explore-feedback',cam?(renderer?'cameraActive':'cameraFallback'):feedback);
+      label('explore-object-heading',k+'Object');label('explore-object-info',k+'Info');if(cam)$('explore-feedback').textContent=camera().code+' · '+t(renderer?'cameraLive':'cameraMap');else label('explore-feedback',feedback);
       $('explore-prev').disabled=busy||cam||index()===0;$('explore-next').disabled=busy||cam||index()===ORDER.length-1;
       label('explore-next-label',k==='lift0'?'up':'next');$('explore-prev').querySelector('span').textContent=t(k==='lift1'?'down':'prev');
       $('explore-left').disabled=busy||cam;$('explore-right').disabled=busy||cam;$('explore-inspect').disabled=busy||cam||!LOGS.includes(k);label('explore-inspect-label',state.logs.includes(k)?'inspectAgain':'inspect');
@@ -315,9 +394,9 @@
       $('explore-camera').hidden=k!=='gallery';$('explore-camera').disabled=busy;$('explore-camera').setAttribute('aria-pressed',String(cam));label('explore-camera',cam?'cameraOff':'cameraOn');
       all('[data-exp-node]').forEach(b=>{const id=b.dataset.expNode,i=ORDER.indexOf(id);b.disabled=busy||cam||Math.abs(i-index())!==1;b.dataset.visited=String(state.visited.includes(id));if(id===k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
       $('explore-transition').hidden=!busy;
-      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();
+      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();
     }
-    function translate(next){lang=Object.hasOwn(WORDS,next)?next:'tr';all('[data-exp-text]').forEach(el=>el.textContent=t(el.dataset.expText));viewport.setAttribute('aria-label',t('viewport'));section.querySelector('.explore-controls').setAttribute('aria-label',t('controlLabel'));section.querySelector('.explore-log-buttons').setAttribute('aria-label',t('journal'));$('explore-travel-progress').setAttribute('aria-label',t('travel'));$('explore-log-progress').setAttribute('aria-label',t('journalProgress'));renderUI();}
+    function translate(next){lang=Object.hasOwn(WORDS,next)?next:'tr';all('[data-exp-text]').forEach(el=>el.textContent=t(el.dataset.expText));viewport.setAttribute('aria-label',t('viewport'));section.querySelector('.explore-controls').setAttribute('aria-label',t('controlLabel'));section.querySelector('.explore-log-buttons').setAttribute('aria-label',t('journal'));section.querySelector('.service-journal-list').setAttribute('aria-label',t('serviceJournal'));$('explore-travel-progress').setAttribute('aria-label',t('travel'));$('explore-log-progress').setAttribute('aria-label',t('journalProgress'));renderUI();}
     function init(){if(renderer||renderFailed)return;try{renderer=window.SectorHExploreRenderer&&window.SectorHExploreRenderer.create(canvas);}catch(error){renderer=null;}if(!renderer){renderFailed=true;feedback='fallback';}section.dataset.renderer=renderer?'webgl':'fallback';renderUI();}
     function viewAngle(now){return turning?turning.from+(angle-turning.from)*smooth(clamp((now-turning.start)/240)):angle;}
     function scene(now){
@@ -327,8 +406,9 @@
         if(travel.lifting)platform=from.deck*6+(to.deck-from.deck)*6*q;
         if(travel.gate>=0)gates[travel.gate]=smooth(p/.15)*smooth((1-p)/.15);
       }
-      if(cam){eye=[4.7,4.1,28.7];yaw=2.64;pitch=-.25;platform=6;}
-      return {eye,yaw,pitch,lift:platform,gates,time:options.motion?now/1000:0,relay:state.logs.includes('hall')};
+      const time=cameraTime(now),cameraAngles=CAMERAS.map((_,i)=>cameraYaw(i,time));
+      if(cam){const c=camera();eye=c.eye.slice();yaw=cameraDirection(now);cameraAngles[cameraIndex]=yaw;pitch=c.pitch;platform=6;}
+      return {eye,yaw,pitch,lift:platform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall')};
     }
     function draw(now){if(!renderer||!visible)return;try{if(renderer.draw(scene(now)))return;}catch(error){}renderer.dispose();renderer=null;renderFailed=true;section.dataset.renderer='fallback';feedback='fallback';renderUI();}
     function endMove(){if(!travel)return;state.location=travel.to;angle=NODES[state.location].yaw;travel=null;if(!state.visited.includes(state.location))state.visited.push(state.location);feedback='arrived';save();renderUI();}
@@ -337,16 +417,16 @@
       if(turning&&now-turning.start>=240)turning=null;
       if(travel){const p=clamp((now-travel.start)/travel.duration);$('explore-travel-progress').value=Math.round(p*100);if(p>=1)endMove();}
       if(now-lastFrame>=40||!travel&&!options.motion){draw(now);lastFrame=now;}
-      if(options.motion||travel)raf=requestAnimationFrame(frame);
+      if((options.motion&&renderer)||travel)raf=requestAnimationFrame(frame);
     }
-    function redraw(){if(!visible||document.hidden)return;draw(performance.now());if((options.motion||travel)&&!raf)raf=requestAnimationFrame(frame);}
+    function redraw(){if(!visible||document.hidden)return;draw(performance.now());if(((options.motion&&renderer)||travel)&&!raf)raf=requestAnimationFrame(frame);}
     function move(to){
       if(!visible||travel||cam||!ORDER.includes(to)||Math.abs(ORDER.indexOf(to)-index())!==1)return;
       if(state.location==='hall'&&to==='lift0'&&!state.logs.includes('hall')){feedback='locked';renderUI();return;}
       const edge=Math.min(index(),ORDER.indexOf(to)),lifting=edge===2,gate=[0,1,-1,2,3][edge];
       const from=NODES[state.location],target=NODES[to],direction=target.pos[2]>=from.pos[2]?0:Math.PI;
       // Begin by looking along the passage; end oriented toward the next facility segment.
-      turning=null;if(!lifting)angle=direction;
+      turning=null;activeService=null;if(!lifting)angle=direction;
       travel={from:state.location,to,start:performance.now(),duration:lifting?2200:1350,lifting,gate,fromAngle:angle,targetAngle:target.yaw};
       feedback=lifting?'liftMoving':'doorMoving';viewport.focus({preventScroll:true});label('explore-transition-label',feedback);$('explore-travel-progress').value=0;
       if(!options.motion){endMove();redraw();return;}
@@ -363,18 +443,23 @@
       media.volume=vol/100*.35;audioPlaying=true;audioStatus='audioOn';audioUI();const token=++audioToken;
       try{Promise.resolve(media.play()).then(()=>{if(token===audioToken&&(!visible||document.hidden))stopAudio();}).catch(()=>{if(token===audioToken)stopAudio('audioError');});}catch(error){stopAudio('audioError');}
     }
-    function toggleCamera(){if(travel||state.location!=='gallery')return;cam=!cam;renderUI();redraw();}
+    function toggleCamera(){if(travel||state.location!=='gallery')return;cam=!cam;cameraHeld=null;activeService=null;renderUI();redraw();}
+    function changeFeed(){if(!cam)return;cameraIndex=(cameraIndex+1)%2;cameraHeld=null;renderUI();redraw();}
+    function holdCamera(){if(!cam||!options.motion||!renderer)return;cameraHeld=cameraHeld===null?cameraDirection(performance.now()):null;renderCamera();redraw();}
     function setVisible(value){
       visible=!!value;section.hidden=!visible;
       if(visible){cam=false;init();renderUI();redraw();}
-      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;stopAudio();$('explore-reset-confirm').hidden=true;}
+      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;cameraHeld=null;stopAudio();$('explore-reset-confirm').hidden=true;}
     }
-    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
+    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;cameraHeld=null;cameraIndex=0;activeService=null;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
     $('explore-enter').addEventListener('click',options.onEnter);$('explore-exit').addEventListener('click',options.onExit);
     $('explore-prev').addEventListener('click',()=>adjacent(-1));$('explore-next').addEventListener('click',()=>adjacent(1));$('explore-left').addEventListener('click',()=>turn(-1));$('explore-right').addEventListener('click',()=>turn(1));$('explore-inspect').addEventListener('click',inspect);
     all('[data-exp-node]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.expNode)));
     all('[data-exp-log]').forEach(b=>b.addEventListener('click',()=>{if(state.logs.includes(b.dataset.expLog)){activeLog=b.dataset.expLog;renderLog();$('explore-log-reader').focus({preventScroll:true});$('explore-log-reader').scrollIntoView({block:'nearest',behavior:'instant'});}}));
     $('explore-report-btn').addEventListener('click',()=>{if(state.logs.length!==4)return;reportOpen=!reportOpen;if(reportOpen){state.report=true;save();}renderLog();});
+    $('explore-feed').addEventListener('click',changeFeed);$('explore-camera-hold').addEventListener('click',holdCamera);
+    $('explore-service-read').addEventListener('click',readService);
+    all('[data-exp-service]').forEach(b=>b.addEventListener('click',()=>{if(state.maintenance.includes(b.dataset.expService)){activeService=b.dataset.expService;renderService();$('explore-service-record').focus({preventScroll:true});$('explore-service-record').scrollIntoView({block:'nearest',behavior:'instant'});}}));
     $('explore-camera').addEventListener('click',toggleCamera);$('explore-ambience').addEventListener('click',toggleAudio);
     $('explore-ambience').hidden=!options.audioReady;$('explore-reset').addEventListener('click',()=>{$('explore-reset-confirm').hidden=false;$('explore-reset-yes').focus();});$('explore-reset-no').addEventListener('click',()=>{$('explore-reset-confirm').hidden=true;$('explore-reset').focus();});$('explore-reset-yes').addEventListener('click',reset);
     viewport.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const fn={w:()=>adjacent(1),s:()=>adjacent(-1),arrowleft:()=>turn(-1),arrowright:()=>turn(1),e:inspect}[e.key.toLowerCase()];if(fn){e.preventDefault();fn();}});
