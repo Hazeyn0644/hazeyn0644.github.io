@@ -17,6 +17,8 @@
   <script src="js/sector-h-explore-renderer.js" defer></script>
   <script src="js/sector-h-explore.js" defer></script>
   <script src="js/sector-h-os.js" defer></script>
+  <link rel="stylesheet" href="css/sector-h-finale.css">
+  <script src="js/sector-h-finale.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -107,6 +109,11 @@
         <span class="os-invite-mark" aria-hidden="true">H/</span>
         <div><h3 id="os-invite-heading">H/OS 98 · WS-017</h3><p data-os-text="invite">Yerel iş istasyonuna bağlan; dosyaları, personel kayıtlarını ve araştırma kataloğunu incele.</p></div>
         <button class="sh-button" type="button" id="os-enter" data-os-text="enter">İş istasyonunu aç</button>
+      </section>
+      <section id="final-invitation" class="final-invitation" hidden aria-labelledby="final-invite-title">
+        <span class="final-invite-icon" aria-hidden="true">◉</span>
+        <div><h3 id="final-invite-title">H-17 / THE LAST TRANSMISSION</h3><p data-fin-text="invite">Son aktarım bekliyor. Topladığın kayıtlar, arşivin geleceğini belirleyecek.</p></div>
+        <button class="sh-button" type="button" id="final-enter" data-fin-text="enter">Son aktarıma geç</button>
       </section>
       <div class="facility-layout">
         <aside class="facility-map" aria-labelledby="map-heading">
@@ -450,7 +457,69 @@
       </div>
       <p class="hos-disclaimer" data-os-text="fiction">H/OS 98 özgün bir tarayıcı simülasyonudur. Sanal dosyalar gerçek cihazınızda bulunmaz; gerçek komutlar çalıştırılmaz.</p>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM7</span></footer>
+    <section class="final-section" id="final-section" hidden aria-labelledby="final-title">
+      <div class="status-strip final-status"><span class="final-status-dot" aria-hidden="true"></span><span id="final-state" data-fin-text="standby">SON AKTARIM / BEKLEMEDE</span><span class="status-code">H-17 / TX-98</span></div>
+      <header class="final-header">
+        <div><p class="terminal-kicker">SECTOR H · ARCHIVE CONTINUITY DIVISION</p><h2 id="final-title" tabindex="-1">THE LAST <span>TRANSMISSION</span></h2><p data-fin-text="intro">Bir vardiya sona eriyor. Araştırmanın geleceğe ulaşması senin elinde.</p></div>
+        <button class="sh-button" id="final-exit" type="button" data-fin-text="back">Araştırma arşivine dön</button>
+      </header>
+      <div class="final-body">
+        <section id="final-screen" class="final-screen" aria-label="Aktarım odası">
+          <canvas id="final-canvas" width="960" height="460" aria-hidden="true"></canvas>
+          <div class="final-screen-shade" aria-hidden="true"></div>
+          <div class="final-hud"><span>CAM TX-98 · H-17</span><span id="final-cam-label">STANDBY</span></div>
+          <div class="final-caption"><span class="final-pa-icon" aria-hidden="true">◉</span><p id="final-caption" role="status" data-fin-text="capReady">Ana aktarım odası. Son bağlantı için bekleniyor.</p></div>
+        </section>
+        <div class="final-transport">
+          <div class="final-transport-progress"><progress id="final-progress" value="0" max="128" aria-label="Sinematik ilerlemesi"></progress><span id="final-clock">00:00 / 00:13</span></div>
+          <button class="sh-button" id="final-sound" type="button" aria-pressed="false" data-fin-text="soundOn">♪ Sesle oynat</button>
+          <button class="sh-button" id="final-skip" type="button" hidden data-fin-text="skip">Sekansı atla</button>
+          <button class="sh-button sh-primary" id="final-start" type="button" data-fin-text="start">Son aktarımı başlat</button>
+          <button class="sh-button" id="final-restart" hidden type="button" data-fin-text="restart">Yeni aktarım</button>
+        </div>
+        <p class="final-audio-notice" id="final-audio-notice" role="status"></p>
+        <div class="final-progress-grid" aria-label="Araştırma arşivi durumu">
+          <div><span data-fin-text="labs">Araştırma görevleri</span><strong id="final-labs">0 / 4</strong><progress id="final-labs-meter" max="4" value="0"></progress></div>
+          <div><span data-fin-text="incident">Olay sonuçları</span><strong id="final-incident">0 / 2</strong><progress id="final-incident-meter" max="2" value="0"></progress></div>
+          <div><span data-fin-text="field">Saha günlükleri</span><strong id="final-field">0 / 4</strong><progress id="final-field-meter" max="4" value="0"></progress></div>
+          <div><span data-fin-text="os">Korunan H/OS dosyaları</span><strong id="final-os">0 / 2</strong><progress id="final-os-meter" max="2" value="0"></progress></div>
+        </div>
+        <section id="final-calibration" class="final-console" hidden aria-labelledby="final-cal-heading">
+          <div class="final-panel-heading"><span>TX-98 / SIGNAL ALIGNMENT</span><h3 id="final-cal-heading" tabindex="-1" data-fin-text="calTitle">Arşiv sinyallerini eşleştir</h3><p data-fin-text="calDesc">Her kanalın alıcı işaretini referans çizgisine getir. Hedefler yerel araştırma kayıtlarından hesaplanıyor; bu simülasyonda gerçek bir cihaz kontrol edilmiyor.</p></div>
+          <div class="final-channel-list">
+            <div class="final-channel" data-fin-channel="0"><div><b data-fin-text="channelData">Veri kanalı</b><small data-fin-text="ref">Referans</small> <strong data-fin-target="0">—</strong></div><button class="final-step" type="button" data-fin-adjust="0:-1" aria-label="Veri kanalını azalt">−</button><div class="final-signal-track" data-value="0" data-target="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="final-current" data-fin-current="0">0</span><button class="final-step" type="button" data-fin-adjust="0:1" aria-label="Veri kanalını artır">+</button></div>
+            <div class="final-channel" data-fin-channel="1"><div><b data-fin-text="channelEcho">Yankı kanalı</b><small data-fin-text="ref">Referans</small> <strong data-fin-target="1">—</strong></div><button class="final-step" type="button" data-fin-adjust="1:-1" aria-label="Yankı kanalını azalt">−</button><div class="final-signal-track" data-value="0" data-target="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="final-current" data-fin-current="1">0</span><button class="final-step" type="button" data-fin-adjust="1:1" aria-label="Yankı kanalını artır">+</button></div>
+            <div class="final-channel" data-fin-channel="2"><div><b data-fin-text="channelMedia">Medya kanalı</b><small data-fin-text="ref">Referans</small> <strong data-fin-target="2">—</strong></div><button class="final-step" type="button" data-fin-adjust="2:-1" aria-label="Medya kanalını azalt">−</button><div class="final-signal-track" data-value="0" data-target="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="final-current" data-fin-current="2">0</span><button class="final-step" type="button" data-fin-adjust="2:1" aria-label="Medya kanalını artır">+</button></div>
+          </div>
+          <div class="final-actions"><p id="final-cal-feedback" role="status"></p><button class="sh-button sh-primary" type="button" id="final-check" data-fin-text="check">Bağlantıyı doğrula</button></div>
+        </section>
+        <section id="final-choice" class="final-console" hidden aria-labelledby="final-choice-heading">
+          <div class="final-panel-heading"><span>TX-98 / ARCHIVE ROUTING</span><h3 id="final-choice-heading" tabindex="-1" data-fin-text="choiceTitle">Son kayıt nereye gitsin?</h3><p data-fin-text="choiceDesc">Bütün yollar bilgiyi korur. Daha fazla kayıt toplamak, farklı aktarım yöntemlerine erişim sağlar.</p></div>
+          <div class="final-choices">
+            <button type="button" class="final-choice-card" data-fin-choice="local"><span class="final-choice-code">A / LOCAL</span><span class="final-choice-symbol" aria-hidden="true">▣</span><strong data-fin-text="localTitle">Sessiz arşiv</strong><span data-fin-text="localDesc">Yerel arşivi güvenli bir kopya olarak sonlandır.</span><small data-fin-availability="local"></small></button>
+            <button type="button" class="final-choice-card" data-fin-choice="relay"><span class="final-choice-code">B / RELAY</span><span class="final-choice-symbol" aria-hidden="true">◉</span><strong data-fin-text="relayTitle">Açık sinyal</strong><span data-fin-text="relayDesc">Doğrulanmış araştırmayı kurgusal bir gelecek istasyonuna aktar.</span><small data-fin-availability="relay"></small></button>
+            <button type="button" class="final-choice-card" data-fin-choice="capsule"><span class="final-choice-code">C / CAPSULE</span><span class="final-choice-symbol" aria-hidden="true">◈</span><strong data-fin-text="capsuleTitle">Zaman kapsülü</strong><span data-fin-text="capsuleDesc">Saha günlüklerini ve kurtarılan proje hatıralarını bir zaman kapsülünde sakla.</span><small data-fin-availability="capsule"></small></button>
+          </div>
+          <div class="final-confirm" id="final-confirm" hidden><p id="final-confirm-text" role="status"></p><div><button type="button" class="sh-button sh-primary" id="final-confirm-yes" data-fin-text="confirm">Aktarımı tamamla</button><button type="button" class="sh-button" id="final-confirm-no" data-fin-text="cancel">Vazgeç</button></div></div>
+        </section>
+        <section id="final-result" class="final-console" hidden aria-labelledby="final-result-heading">
+          <div class="final-panel-heading"><span id="final-result-code">TX-98 / COMPLETE</span><h3 id="final-result-heading" tabindex="-1"></h3><p id="final-story"></p></div>
+          <div class="final-result-grid">
+            <div class="final-card" id="final-personnel-card">
+              <div class="final-card-top"><b>H/OS · SECTOR H</b><span>TX-98</span></div>
+              <div class="final-card-main"><div class="final-card-emblem" aria-hidden="true">H<span>/</span></div><div><span data-fin-text="cardLabel">DİJİTAL PERSONEL KARTI</span><strong>H-017</strong><b id="final-card-rank"></b></div></div>
+              <div class="final-card-stats"><span>LAB <b id="final-card-labs"></b></span><span>INC <b id="final-card-inc"></b></span><span>FIELD <b id="final-card-field"></b></span><span>H/OS <b id="final-card-os"></b></span></div>
+              <div class="final-card-bottom"><span id="final-card-id"></span><span data-fin-text="fictionCard">KURGUSAL ZİYARET KAYDI</span></div>
+            </div>
+            <div class="final-result-actions"><p id="final-master-note" hidden data-fin-text="master">Tüm arşiv kayıtları korundu. H-00 mührü de karta eklendi.</p><p data-fin-text="cardDesc">Bu kart yalnızca bu kurgusal ziyaretin hatırasıdır. Cihazında PNG olarak saklayabilirsin.</p><button class="sh-button sh-primary" type="button" id="final-download" data-fin-text="download">Personel kartını indir (PNG)</button><p id="final-download-status" role="status"></p></div>
+          </div>
+          <div class="final-credits"><span>HAZEYN.NET / SECTOR H</span><h4 data-fin-text="creditTitle">Bilgi, korunduğu sürece yaşamaya devam eder.</h4><p>Hamza Baybars Boyraz · Hazeyn.net</p><p data-fin-text="creditSub">Özgün dünya, etkileşimli deneyim ve arşiv tasarımı · BTO125</p><div><button class="sh-button" id="final-replay" type="button" data-fin-text="replay">Başka bir aktarımı dene</button><a class="sh-button" href="cafe.html#sector-h-clue" data-fin-text="returnPortal">Internet Café'ye dön</a></div></div>
+        </section>
+        <section class="final-history" aria-labelledby="final-history-heading"><div class="final-history-head"><h3 id="final-history-heading" data-fin-text="history">Aktarım kayıtları</h3><strong id="final-count">0 / 3</strong></div><div class="final-history-grid"><button type="button" data-fin-history="local" disabled>A · LOCAL <span></span></button><button type="button" data-fin-history="relay" disabled>B · RELAY <span></span></button><button type="button" data-fin-history="capsule" disabled>C · CAPSULE <span></span></button></div><button class="final-reset" type="button" id="final-reset" data-fin-text="reset">Yalnızca final kayıtlarını sıfırla</button><div id="final-reset-confirm" hidden><p data-fin-text="resetConfirm">Final sonuçları silinsin mi? Diğer tesis görevleri korunur.</p><button class="sh-button" type="button" id="final-reset-yes" data-fin-text="yes">Evet</button><button class="sh-button" type="button" id="final-reset-no" data-fin-text="cancel">Vazgeç</button></div></section>
+        <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
+      </div>
+    </section>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM8</span></footer>
   </main>
 </body>
 </html>

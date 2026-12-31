@@ -477,7 +477,7 @@
     $('os-reset-no').addEventListener('click',()=>{$('os-reset-confirm').hidden=true;$('os-reset').focus();});
     $('os-reset-yes').addEventListener('click',reset);
     logs=[{lines:[msg('shellWelcome')]}];translate(lang);$('os-invitation').hidden=false;
-    return {translate,setVisible};
+    return {translate,setVisible,getRecord:()=>({count:state.unlocked?state.read.filter(secret).length:0})};
   }
   window.SectorHOS={create};
 })();
