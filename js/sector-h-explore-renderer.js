@@ -6,7 +6,7 @@
     '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay,panelFound,facility;',
     window.SectorHMaterials.source,
     'void main(){vec3 normal=normalize(n);float grain=hSurface(p,normal,mat,depth);',
-    'float deck=p.y>5.85?6.0:0.0;float origin=p.z<12.0?3.0:(deck>0.0?17.0:15.0);float z=origin+floor((p.z-origin)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;',
+    'float deck=p.y>5.85?6.0:0.0;float origin=p.z<12.0?3.0:(deck>0.0?17.0:15.0);float z=origin+floor((p.z-origin)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;if(p.x<-5.6){float lx=-9.0+floor((p.x+9.0)/5.0+.5)*5.0;lp=vec3(lx,deck+4.4,20.8)-p;}',
     'float ceiling=max(dot(normal,normalize(lp)),0.0)*1.35/(1.0+.085*dot(lp,lp));',
     'vec3 ep=eye-p;float local=max(dot(normal,normalize(ep)),0.0)*.18/(1.0+.025*dot(ep,ep));',
     'vec3 lamp=mix(vec3(1.08,.93,.73),vec3(.75,1.06,1.02),smoothstep(4.0,12.0,p.z));vec3 ambient=vec3(.45,.49,.45);vec3 signal=vec3(.55,.88,.57);vec3 fogTint=vec3(.075,.10,.082);',
@@ -33,7 +33,7 @@
     function cylinder(x,y,z,r,h,col,mat=1,N=10){for(let i=0;i<N;i++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N,m=(a+b)/2,A=[x+r*Math.cos(a),y-h/2,z+r*Math.sin(a)],B=[x+r*Math.cos(b),y-h/2,z+r*Math.sin(b)],C=[B[0],y+h/2,B[2]],D=[A[0],y+h/2,A[2]];quad(A,B,C,D,col,[Math.cos(m),0,Math.sin(m)],mat);quad([x,y+h/2,z],D,C,C,col,[0,1,0],mat);quad([x,y-h/2,z],B,A,A,col,[0,-1,0],mat);}}
     return {box,quad,cylinder,finish:()=>new Float32Array(v)};
   }
-  const glyph={A:'01110/10001/10001/11111/10001/10001/10001',B:'11110/10001/10001/11110/10001/10001/11110',C:'01111/10000/10000/10000/10000/10000/01111',D:'11110/10001/10001/10001/10001/10001/11110',E:'11111/10000/10000/11110/10000/10000/11111',F:'11111/10000/10000/11110/10000/10000/10000',G:'01111/10000/10000/10111/10001/10001/01111',H:'10001/10001/10001/11111/10001/10001/10001',I:'11111/00100/00100/00100/00100/00100/11111',K:'10001/10010/10100/11000/10100/10010/10001',L:'10000/10000/10000/10000/10000/10000/11111',M:'10001/11011/10101/10101/10001/10001/10001',N:'10001/11001/10101/10011/10001/10001/10001',O:'01110/10001/10001/10001/10001/10001/01110',P:'11110/10001/10001/11110/10000/10000/10000',R:'11110/10001/10001/11110/10100/10010/10001',S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',U:'10001/10001/10001/10001/10001/10001/01110',V:'10001/10001/10001/10001/10001/01010/00100',Y:'10001/10001/01010/00100/00100/00100/00100','0':'01110/10001/10011/10101/11001/10001/01110','1':'00100/01100/00100/00100/00100/00100/01110','2':'01110/10001/00001/00010/00100/01000/11111','4':'00010/00110/01010/10010/11111/00010/00010','7':'11111/00001/00010/00100/01000/01000/01000','8':'01110/10001/10001/01110/10001/10001/01110','-':'00000/00000/00000/11111/00000/00000/00000'};
+  const glyph={A:'01110/10001/10001/11111/10001/10001/10001',B:'11110/10001/10001/11110/10001/10001/11110',C:'01111/10000/10000/10000/10000/10000/01111',D:'11110/10001/10001/10001/10001/10001/11110',E:'11111/10000/10000/11110/10000/10000/11111',F:'11111/10000/10000/11110/10000/10000/10000',G:'01111/10000/10000/10111/10001/10001/01111',H:'10001/10001/10001/11111/10001/10001/10001',I:'11111/00100/00100/00100/00100/00100/11111',K:'10001/10010/10100/11000/10100/10010/10001',L:'10000/10000/10000/10000/10000/10000/11111',M:'10001/11011/10101/10101/10001/10001/10001',N:'10001/11001/10101/10011/10001/10001/10001',O:'01110/10001/10001/10001/10001/10001/01110',P:'11110/10001/10001/11110/10000/10000/10000',R:'11110/10001/10001/11110/10100/10010/10001',S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',U:'10001/10001/10001/10001/10001/10001/01110',V:'10001/10001/10001/10001/10001/01010/00100',Y:'10001/10001/01010/00100/00100/00100/00100','0':'01110/10001/10011/10101/11001/10001/01110','1':'00100/01100/00100/00100/00100/00100/01110','2':'01110/10001/00001/00010/00100/01000/11111','4':'00010/00110/01010/10010/11111/00010/00010','6':'01110/10000/10000/11110/10001/10001/01110','9':'01110/10001/10001/01111/00001/00001/01110','7':'11111/00001/00010/00100/01000/01000/01000','8':'01110/10001/10001/01110/10001/10001/01110','-':'00000/00000/00000/11111/00000/00000/00000'};
   function sign(b,text,x,y,z,s,side){
     const w=text.length*6*s+s*2;
     b.box(x,y,z,w,s*9,.11,P.dark,1);b.box(x,y+s*4.25,z+side*.071,w,.025,.025,P.amber,3);
@@ -61,15 +61,30 @@
       [-1,1].forEach(i=>{B(i*1.58,base+1.62,z,.2,3.24,.50,P.steel,1);B(i*1.59,base+2.85,z-.27,.16,.21,.04,P.amber,3);B(i*1.59,base+2.85,z+.27,.16,.21,.04,P.amber,3);});
       B(0,base+3.3,z,3.4,.2,.50,P.steel,1);
     }
-    function room(start,end,half,base,color){
+    const WEST_Z=20.8;
+    function sideOpening(x,start,end,base,color){
+      const lo=WEST_Z-1.55,hi=WEST_Z+1.55;
+      if(lo>start)B(x,base+2.45,(start+lo)/2,.28,4.9,lo-start,color);
+      if(end>hi)B(x,base+2.45,(hi+end)/2,.28,4.9,end-hi,color);
+      B(x,base+4.08,WEST_Z,.30,1.64,3.1,P.dark,1);
+      for(const side of [-1,1]){
+        B(x,base+1.62,WEST_Z+side*1.59,.46,3.24,.20,P.steel,1);
+        B(x+.25,base+2.8,WEST_Z+side*1.59,.04,.21,.15,P.green,8);
+        B(x-.25,base+2.8,WEST_Z+side*1.59,.04,.21,.15,P.green,8);
+      }
+      B(x,base+3.31,WEST_Z,.50,.20,3.42,P.steel,1);
+    }
+    function room(start,end,half,base,color,west=false){
       const mid=(start+end)/2,d=end-start;
       B(0,base-.17,mid,half*2,.34,d,P.floor);B(0,base+4.95,mid,half*2,.24,d,P.roof);
       for(const s of [-1,1]){
-        B(s*(half+.14),base+2.45,mid,.28,4.9,d,color);
-        B(s*(half-.08),base+.2,mid,.13,.33,d,P.dark,1);
-        B(s*(half-.08),base+1.02,mid,.12,.16,d,P.amber,2);
+        const open=west&&s===-1;
+        if(open)sideOpening(-half-.14,start,end,base,color);else B(s*(half+.14),base+2.45,mid,.28,4.9,d,color);
+        const segments=open?[[start,WEST_Z-1.65],[WEST_Z+1.65,end]]:[[start,end]];
+        for(const [a,c] of segments){B(s*(half-.08),base+.2,(a+c)/2,.13,.33,c-a,P.dark,1);B(s*(half-.08),base+1.02,(a+c)/2,.12,.16,c-a,P.amber,2);}
         B(s*(half-.26),base+4.22,mid,.30,.31,d,P.teal,1);
         for(let z=start+2;z<end;z+=4){
+          if(open&&Math.abs(z-WEST_Z)<3.0)continue;
           B(s*(half-.18),base+2.42,z,.34,4.8,.36,P.steel,1);B(s*(half-.26),base+4.22,z,.44,.45,.22,P.dark,1);B(s*(half-.24),base+3.60,z,.24,.19,.54,P.dark,1);B(s*(half-.38),base+3.60,z,.075,.11,.43,P.green,8);
           B(s*(half-.045),base+2.1,z+1.2,.09,.74,1.08,P.dark,1);
           for(let k=0;k<6;k++)B(s*(half-.105),base+1.81+k*.11,z+1.2,.035,.04,.91,P.steel,1);
@@ -79,7 +94,7 @@
       for(let z=start+3;z<end;z+=5){B(0,base+4.65,z,half*2-.2,.16,.32,P.steel,1);B(0,base+4.48,z,1.42,.13,.64,P.dark,1);B(0,base+4.38,z,1.2,.06,.45,P.cream,10);}
       for(const s of [-1,1])B(s*1.49,base+.025,mid,.07,.02,d,P.amber,2);
     }
-    room(0,12,4.2,0,P.wall);room(12,32,6.0,0,P.wall2);
+    room(0,12,4.2,0,P.wall);room(12,32,6.0,0,P.wall2,true);
     wallEnd(0,4.2,0,false);wallEnd(12,6,0,true);wallEnd(32,6,0,true);
     sign(b,'H-17',0,3.93,11.77,.095,-1);sign(b,'LIFT 01',0,4.07,31.76,.08,-1);
     // Reception lockers, visitor terminal and original relay racks.
@@ -110,7 +125,7 @@
     for(const s of [-1,1]){B(s*2.67,5.5,36,.28,11,8,P.steel,1);B(s*2.28,5.5,38.5,.22,11,.24,P.amber,1);for(let y=1;y<11;y+=2)B(s*2.44,y,36,.11,.12,7.9,P.dark,1);}
     B(0,5.99,32,5.2,1.26,.28,P.dark,1);
     // Upper inspection gallery and final archive.
-    room(14,32,5.0,6,P.wall2);room(0,14,4.2,6,P.wall);
+    room(14,32,5.0,6,P.wall2,true);room(0,14,4.2,6,P.wall);
     wallEnd(32,5,6,true);wallEnd(14,5,6,true);wallEnd(0,4.2,6,false);
     sign(b,'OBSERVATION',0,10.12,31.76,.065,-1);sign(b,'ARCHIVE',0,10.1,14.22,.082,1);
     // Control gallery, facing the visitor walking toward -Z.
@@ -118,7 +133,66 @@
       B(side*3.04,6.63,17,2.8,1.24,1.6,P.dark,1);B(side*3.04,7.33,17,2.96,.19,1.7,P.steel,1);
       for(let i=0;i<2;i++){const x=side*(2.39+i*1.27);B(x,7.91,16.83,1.17,.95,.65,P.dark,1);B(x,7.91,17.18,.91,.70,.045,P.black,3);for(let r=0;r<8;r++)B(x,7.64+r*.079,17.209,.74*(r%3===0?.61:1),.024,.012,i===0?P.green:P.teal,9);for(let k=0;k<4;k++)B(x-.35+k*.23,7.445,17.53,.13,.045,.20,P.paper,2);}
     }
-    for(const s of [-1,1]){B(s*4.15,7.7,23,1.25,3.4,5.5,P.dark,1);for(let z=21;z<26;z+=1.1){B(s*3.49,8.4,z,.06,.48,.92,P.green,9);for(let i=0;i<5;i++)B(s*3.48,7.3+i*.18,z,.045,.04,.90,P.steel,1);}}
+    for(const s of [-1,1]){const middle=s<0?28.35:23;B(s*4.15,7.7,middle,1.25,3.4,5.5,P.dark,1);for(let z=middle-2;z<middle+3;z+=1.1){B(s*3.49,8.4,z,.06,.48,.92,P.green,9);for(let i=0;i<5;i++)B(s*3.48,7.3+i*.18,z,.045,.04,.90,P.steel,1);}}
+    // BM12: two original west rooms and independent freight shaft, connected through actual wall openings.
+    const shaftX=-17.55;
+    function annexRoom(base,east,color){
+      const west=shaftX,mid=(west+east)/2,len=east-west,lo=16.9,hi=26.15;
+      B(mid,base-.17,WEST_Z,len,.34,hi-lo,P.floor);B(mid,base+4.95,WEST_Z,len,.24,hi-lo,P.roof);
+      B(mid,base+2.45,lo,len,4.9,.28,color);B(mid,base+2.45,hi,len,4.9,.28,color);
+      sideOpening(west,lo,hi,base,color);
+      // Fill the non-door segments of the east wall where the main room meets the annex.
+      for(const z of [lo+.2,hi-.2])B(mid,base+.22,z,len,.32,.16,P.dark,1);
+      for(const x of [-8.5,-13.5,-16.2]){
+        B(x,base+4.65,WEST_Z,.25,.18,hi-lo,P.steel,1);
+        B(x,base+4.48,WEST_Z,1.1,.16,.72,P.dark,1);B(x,base+4.37,WEST_Z,.92,.06,.54,P.cream,10);
+        for(const z of [lo+.18,hi-.18]){
+          B(x,base+2.38,z,.26,4.7,.25,P.steel,1);
+          B(x,base+3.45,z,.18,.15,.24,P.green,8);
+        }
+      }
+      for(const z of [WEST_Z-1.38,WEST_Z+1.38])B(mid,base+.022,z,len,.025,.055,P.amber,2);
+    }
+    annexRoom(0,-6.0,[.61,.53,.39]);annexRoom(6,-5.0,[.37,.48,.53]);
+    // P-06: a workbench with original oscilloscopes, patch boards, drawers and cable drums.
+    B(-12,.62,24.88,6.4,1.2,1.48,P.dark,1);B(-12,1.28,24.88,6.6,.18,1.58,P.steel,1);
+    for(const x of [-14.3,-12.1,-9.9]){
+      B(x,1.94,25.19,1.58,1.02,.73,P.dark,1);B(x,2.04,24.785,1.22,.72,.045,P.black,1);
+      for(let i=0;i<12;i++){
+        const y=2.03+Math.sin(i*.9+x)*.20;
+        B(x-.53+i*.096,y,24.755,.09,.045,.027,P.green,9);
+      }
+      for(let i=0;i<4;i++)B(x-.45+i*.3,1.60,24.74,.12,.12,.09,i===0?P.amber:P.steel,2);
+      B(x,.7,24.12,1.62,.53,.065,P.steel,1);B(x,.72,24.06,.45,.055,.065,P.dark,1);
+    }
+    B(-15.55,1.68,17.56,1.4,3.3,.9,P.dark,1);
+    for(let i=0;i<5;i++){B(-15.55,.45+i*.58,18.04,1.2,.39,.055,P.steel,1);B(-15.55,.48+i*.58,18.10,.44,.065,.06,P.amber,2);}
+    for(let i=0;i<3;i++){C(-8.9+i*.72,.43,17.65,.31,.75,P.dark,1,12);C(-8.9+i*.72,.82,17.65,.34,.09,P.steel,1,12);}
+    sign(b,'P-06',-12,3.78,25.95,.11,-1);
+    // S-09: tape reels, signal bank and monitor wall; open floor through the center.
+    for(const x of [-14.5,-12,-9.5]){
+      B(x,7.63,25.17,2.0,3.2,.91,P.dark,1);
+      for(const dx of [-.48,.48]){
+        const cx=x+dx;
+        B(cx,8.08,24.66,.83,.83,.055,P.black,1);
+        B(cx,8.08,24.60,.70,.70,.065,P.dark,1);
+      }
+      B(x,7.18,24.66,1.66,.42,.065,P.black,1);
+      for(let i=0;i<10;i++)B(x-.68+i*.15,7.18+(i%3)*.045,24.61,.085,.12+(i%4)*.025,.035,P.teal,9);
+      for(let i=0;i<5;i++)B(x-.64+i*.32,8.91,24.67,.12,.13,.06,P.green,8);
+    }
+    B(-11.8,6.68,17.72,5.8,1.31,1.15,P.steel,1);B(-11.8,7.42,17.7,5.9,.18,1.36,P.dark,1);
+    for(const x of [-13,-10.6]){B(x,7.91,17.49,1.75,.81,.65,P.dark,1);B(x,7.94,17.85,1.46,.56,.045,P.black,1);for(let i=0;i<14;i++)B(x-.64+i*.1,7.94+Math.cos(i*.75)*.14,17.89,.083,.045,.025,P.green,9);}
+    sign(b,'S-09',-12,9.94,25.95,.11,-1);
+    // The L-02 shaft has an independent moving platform and doors on both decks.
+    B(-20.3,-.16,WEST_Z,5.5,.32,4.4,P.dark,1);B(-20.3,11.1,WEST_Z,5.5,.25,4.4,P.roof,1);
+    B(-23.08,5.5,WEST_Z,.28,11,4.45,P.dark,1);
+    for(const side of [-1,1]){
+      B(-20.3,5.5,WEST_Z+side*2.22,5.5,11,.24,P.steel,1);
+      B(-21.7,5.5,WEST_Z+side*1.90,.22,11,.22,P.amber,1);
+      for(let y=1;y<11;y+=1.5)B(-20.3,y,WEST_Z+side*2.03,5.15,.09,.13,P.dark,1);
+    }
+    B(shaftX,5.5,WEST_Z,.28,1.0,4.4,P.dark,1);
     // Archival media shelves; center path is always clear.
     for(const s of [-1,1])for(let z of [2.2,6.0,9.8]){
       B(s*3.35,7.7,z,1.2,3.4,2.95,P.steel,1);B(s*2.7,7.7,z,.05,3.1,2.72,P.black,1);
@@ -129,6 +203,22 @@
   }
   function door(){const b=mesh();b.box(0,1.57,0,1.52,3.14,.19,P.steel,1);b.box(0,1.57,0,1.28,2.84,.23,P.dark,1);for(let i=0;i<5;i++){b.box(0,.48+i*.51,0,1.18,.10,.29,P.steel,1);}b.box(0,.18,0,1.42,.17,.31,P.amber,2);b.box(0,2.63,0,.37,.25,.32,P.teal,3);return b.finish();}
   function lift(){const b=mesh();b.box(0,-.12,36,4.6,.25,7.50,P.steel,1);for(const s of [-1,1]){b.box(s*2.19,.8,36,.13,1.0,7.4,P.dark,1);b.box(s*2.15,1.31,36,.19,.17,7.32,P.amber,1);}b.box(0,1.1,39.55,4.33,1.2,.18,P.dark,1);for(let z=33;z<39;z+=.55)b.box(0,.018,z,4.36,.03,.055,P.dark,1);return b.finish();}
+  function tapeReel(){
+    const b=mesh(),point=(r,a)=>[r*Math.cos(a),r*Math.sin(a),0];
+    for(let i=0;i<24;i++){
+      const a=i*Math.PI/12,c=(i+1)*Math.PI/12;
+      b.quad(point(.29,a),point(.39,a),point(.39,c),point(.29,c),P.steel,[0,0,-1],1);
+      if(i%8<3)b.quad(point(.075,a),point(.29,a),point(.29,c),point(.075,c),P.cream,[0,0,-1],1);
+    }
+    b.box(0,0,-.028,.13,.13,.055,P.steel,1);b.box(0,0,-.06,.055,.055,.025,P.dark,1);
+    return b.finish();
+  }
+  function freightLift(){
+    const b=mesh();b.box(0,-.12,0,5.0,.24,3.95,P.steel,1);
+    for(const side of [-1,1]){b.box(0,.68,side*1.86,4.86,.92,.12,P.dark,1);b.box(0,1.23,side*1.86,4.86,.17,.19,P.amber,1);}
+    b.box(-2.4,.68,0,.12,1,3.8,P.dark,1);for(let i=0;i<10;i++)b.box(-2.14+i*.46,.014,0,.045,.025,3.69,P.dark,1);
+    return b.finish();
+  }
   function fanRing(){
     const b=mesh();
     for(let i=0;i<24;i++){const a=i*Math.PI/12,d=(i+1)*Math.PI/12;
@@ -184,7 +274,7 @@
   function create(canvas){
     const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
     const vs=sh(gl,gl.VERTEX_SHADER,V),fs=sh(gl,gl.FRAGMENT_SHADER,F),program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('link');
-    const parts=[world(),door(),lift(),fanRing(),fanBlades(),cameraHead(),servicePanel(),caseRecord(),echoCore()],data=new Float32Array(parts.reduce((n,p)=>n+p.length,0)),ranges=[];let off=0;
+    const parts=[world(),door(),lift(),fanRing(),fanBlades(),cameraHead(),servicePanel(),caseRecord(),echoCore(),freightLift(),tapeReel()],data=new Float32Array(parts.reduce((n,p)=>n+p.length,0)),ranges=[];let off=0;
     for(const part of parts){data.set(part,off);ranges.push([off/10,part.length/10]);off+=part.length;}
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.useProgram(program);
     for(const [n,size,offset] of [['aPos',3,0],['aColor',3,12],['aNormal',3,24],['aMat',1,36]]){const loc=gl.getAttribLocation(program,n);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,40,offset);}
@@ -197,10 +287,12 @@
       gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
       gl.uniformMatrix4fv(loc.uVP,false,vp(scene.eye,scene.yaw,scene.pitch||0,w/h));gl.uniform3fv(loc.eye,scene.eye);gl.uniform1f(loc.tick,scene.time||0);gl.uniform1f(loc.relay,scene.relay?1:0);
       const mode=[0,1,2,3,4].includes(scene.mode)?scene.mode:0;gl.uniform1f(loc.facility,mode);
-      part(0,0,0,0);part(2,0,scene.lift,0);
+      part(0,0,0,0);part(2,0,scene.lift,0);part(9,-20.15,scene.auxLift||0,20.8);
       if(mode>0)part(mode===4?8:7,1.40,7.31,1.8);
       for(const [i,z,y] of [[0,12,0],[1,32,0],[2,32,6],[3,14,6]]){const open=scene.gates[i]||0;for(const s of [-1,1])part(1,s*(.77+open*1.58),y,z);}
+      for(const [i,x,y] of [[4,-6.14,0],[5,-5.14,6],[6,-17.55,0],[7,-17.55,6]]){const open=scene.gates[i]||0;for(const side of [-1,1])part(1,x,y,20.8+side*(.77+open*1.58),Math.PI/2,2);}
       for(const x of [-3.4,3.4]){part(3,x,3.65,23.30);part(4,x,3.65,23.30,(scene.time||0)*[1,.24,.55,1,1][mode]*(x<0?1.65:-1.45),1);}
+      for(const x of [-14.5,-12,-9.5])for(const side of [-1,1])part(10,x+side*.48,8.08,24.54,(scene.time||0)*(side<0?.62:-.52)*[1,.22,.55,1,1][mode]+x,1);
       CAMERAS.forEach((c,i)=>part(5,c.eye[0],c.eye[1]+.30,c.eye[2],scene.cameraAngles[i],2));
       TERMINALS.forEach(c=>part(6,...c.pos,c.yaw,2,scene.notes.includes(c.key)));
       return gl.getError()===gl.NO_ERROR;

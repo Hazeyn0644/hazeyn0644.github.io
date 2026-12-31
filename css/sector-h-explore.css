@@ -96,3 +96,27 @@ html[data-sector-motion=off] .ef-portal i{transition:none}
 .explore-service-signal{display:none;position:absolute;top:calc(50% + 17px);left:50%;translate:-50% 0;padding:3px 5px;background:#112018db;border:1px solid #9ebc80;color:#d0efb3;font:700 .66rem var(--mono);white-space:nowrap}
 [data-service-aligned=true] .explore-service-signal{display:block}
 [data-service-aligned=true] .explore-reticle{border-color:#c6e6a8;box-shadow:0 0 8px #b6dc8f88}
+
+/* BM12 / optional west side loop */
+.west-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 8px 8px;padding:7px;border:1px solid #907751;background:#302c20}
+.west-branch[hidden],.west-record[hidden]{display:none}
+.west-branch .sh-button{font-size:.75rem;text-transform:none;min-height:38px}
+.west-branch span{font-size:.69rem;color:#d0c4a6;flex:1 1 140px;overflow-wrap:anywhere}
+.west-map{margin:11px 0 0;padding:8px;border:1px dashed #94845d;background:#2b3024}
+.west-map-header{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:7px;font-size:.73rem;color:#e9d2aa}
+#west-route-status{font:700 .62rem var(--mono);color:#d1b18a}
+.west-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;position:relative}
+.west-track::before,.west-track::after{content:"";position:absolute;background:#8f8058}
+.west-track::before{top:25%;bottom:25%;width:2px;right:25%}
+.west-track::after{height:2px;left:20%;right:20%;top:25%;box-shadow:0 0 0 transparent}
+.west-track .explore-node{min-height:52px}
+.west-track .explore-node:nth-child(3)::after{content:"";position:absolute;left:100%;top:50%;width:7px;height:2px;background:#8f8058;pointer-events:none}
+#west-route-hint{line-height:1.45}
+.west-record{margin:0 10px 10px;padding:11px 12px;border:1px solid #b39562;background:#302d22;color:#f3e4c2}
+.west-record code{font:.7rem var(--mono);color:#efc68a}.west-record h4{margin:5px 0;color:#f2deb0;font-size:.92rem}.west-record p{margin:0;font:.76rem/1.55 var(--mono);overflow-wrap:anywhere}
+#west-complete{color:#c3e6b2;margin-top:8px}
+[data-location=workshop] .ef-equipment{background:#624c34;border-color:#c7a168}
+[data-location=signal] .ef-equipment{background:repeating-linear-gradient(0deg,#233e42 0 19%,#6ba7ad 20% 26%,#182d31 27% 34%)}
+[data-location^=aux] .ef-equipment{visibility:hidden}
+[data-location^=aux] .ef-wall{background:repeating-linear-gradient(0deg,#55645a 0 12%,#202a25 13% 17%)}
+@media(max-width:500px){.west-record{margin:0 8px 8px}.west-branch .sh-button{width:100%}}

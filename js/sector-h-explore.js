@@ -51,7 +51,7 @@
     "reportTitle": "Tesisin hafızası",
     "reportText": "Dört kayıt da bulundu. Bir tesisin hafızası makinelerden değil, geride bırakılan izlerden oluşur. H-017 saha araştırması tamamlandı.",
     "reset": "Saha kaydını sıfırla",
-    "resetConfirm": "Sadece saha keşfi, personel günlükleri ve bakım arşivi sıfırlansın mı?",
+    "resetConfirm": "Sadece saha keşfi, personel günlükleri, bakım ve batı hattı kayıtları sıfırlansın mı?",
     "yes": "Evet",
     "no": "Vazgeç",
     "fiction": "Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.",
@@ -139,7 +139,7 @@
     "reportTitle": "The facility's memory",
     "reportText": "All four records recovered. A facility's memory lives not in its machines, but in the traces left behind. H-017 field survey complete.",
     "reset": "Reset field survey",
-    "resetConfirm": "Reset only field exploration, staff journals and the maintenance archive?",
+    "resetConfirm": "Reset only field exploration, staff journals, maintenance and west route records?",
     "yes": "Yes",
     "no": "Cancel",
     "fiction": "Original fictional facility. Movement takes place between connected stations; no real equipment is accessed.",
@@ -227,7 +227,7 @@
     "reportTitle": "施設の記憶",
     "reportText": "4件すべての記録を回収した。施設の記憶は機械ではなく、残された痕跡に宿る。H-017 現地調査完了。",
     "reset": "現地調査をリセット",
-    "resetConfirm": "現地調査・職員日誌・整備アーカイブだけをリセットしますか？",
+    "resetConfirm": "現地調査・職員日誌・整備記録・西側ルートの記録だけをリセットしますか？",
     "yes": "はい",
     "no": "キャンセル",
     "fiction": "独自の架空施設です。移動は接続された地点間で行い、実際の機器にはアクセスしません。",
@@ -308,29 +308,37 @@
   const serviceKey={dock:'Dock',hall:'Hall',gallery:'Gallery',vault:'Vault'};
   const KEY='hazeyn-sector-h-field-survey-v1';
   const ORDER=['dock','hall','lift0','lift1','gallery','vault'],LOGS=['dock','hall','gallery','vault'];
+  const EXP=window.SectorHExpansion,WEST=EXP.route,EXTRA=EXP.notes;
+  const WEST_GATE=[4,6,-1,7,5];
+  const isWest=k=>Object.hasOwn(EXP.nodes,k);
+  function linked(a,b){return [ORDER,WEST].some(route=>route.includes(a)&&route.includes(b)&&Math.abs(route.indexOf(a)-route.indexOf(b))===1);}
+  function edgeFor(a,b){const route=[a,b].some(isWest)?WEST:ORDER,i=Math.min(route.indexOf(a),route.indexOf(b));return {gate:(route===WEST?WEST_GATE:[0,1,-1,2,3])[i],lifting:i===2,west:route===WEST};}
   const NODES={
     dock:{code:'D-01',deck:0,pos:[0,1.78,5.2],yaw:0},
     hall:{code:'M-04',deck:0,pos:[0,1.78,19.0],yaw:0},
     lift0:{code:'L-01',deck:0,pos:[0,1.78,36.4],yaw:0},
     lift1:{code:'L-01',deck:1,pos:[0,7.78,36.4],yaw:Math.PI},
     gallery:{code:'O-12',deck:1,pos:[0,7.78,24.0],yaw:Math.PI},
-    vault:{code:'M-08',deck:1,pos:[0,7.78,6.8],yaw:Math.PI}
+    vault:{code:'M-08',deck:1,pos:[0,7.78,6.8],yaw:Math.PI},...EXP.nodes
   };
-  const fresh=()=>({location:'dock',logs:[],visited:['dock'],maintenance:[],report:false});
+  const fresh=()=>({location:'dock',logs:[],visited:['dock'],maintenance:[],westNotes:[],report:false});
   function read(){const s=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||typeof v!=='object')return s;
     if(Array.isArray(v.logs))s.logs=[...new Set(v.logs.filter(x=>LOGS.includes(x)))];
-    if(ORDER.includes(v.location)&&(ORDER.indexOf(v.location)<2||s.logs.includes('hall')))s.location=v.location;
-    if(Array.isArray(v.visited))s.visited=[...new Set(['dock',...v.visited.filter(x=>ORDER.includes(x)),s.location])];
+    if(Object.hasOwn(NODES,v.location)&&(['dock','hall'].includes(v.location)||s.logs.includes('hall')))s.location=v.location;
+    if(Array.isArray(v.visited))s.visited=[...new Set(['dock',...v.visited.filter(x=>Object.hasOwn(NODES,x)),s.location])];
     if(Array.isArray(v.maintenance))s.maintenance=[...new Set(v.maintenance.filter(x=>LOGS.includes(x)))];
+    if(Array.isArray(v.westNotes)&&s.logs.includes('hall'))s.westNotes=[...new Set(v.westNotes.filter(x=>EXTRA.includes(x)))];
     s.report=s.logs.length===4&&v.report===true;
   }catch(error){}return s;}
   const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
   function create(options){
     const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),section=$('explore-section'),canvas=$('explore-canvas'),viewport=$('explore-viewport');
-    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,cameraIndex=0,cameraHeld=null,activeService=null,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
-    const t=k=>WORDS[lang][k]||SERVICE_WORDS[lang][k]||WORDS.tr[k]||SERVICE_WORDS.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
+    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,cameraIndex=0,cameraHeld=null,activeService=null,activeExtra=null,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
+    const t=k=>WORDS[lang][k]||SERVICE_WORDS[lang][k]||EXP.words[lang][k]||WORDS.tr[k]||SERVICE_WORDS.tr[k]||EXP.words.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
     const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){}};
-    const index=()=>ORDER.indexOf(state.location),degrees=()=>String(((Math.round(angle*180/Math.PI)%360)+360)%360).padStart(3,'0')+'°';
+    const route=()=>isWest(state.location)?WEST:ORDER,index=()=>route().indexOf(state.location);
+    const accessible=to=>linked(state.location,to)&&(['dock','hall'].includes(to)||state.logs.includes('hall'));
+    const degrees=()=>String(((Math.round(angle*180/Math.PI)%360)+360)%360).padStart(3,'0')+'°';
     function renderInvite(){ $('explore-invitation').hidden=false;label('explore-invite-status',state.logs.length===4?'inviteDone':'inviteDesc'); }
     function audioUI(){ $('explore-ambience').setAttribute('aria-pressed',String(audioPlaying));label('explore-ambience',audioPlaying?'ambienceOff':'ambienceOn');label('explore-audio-status',audioStatus); }
     function renderLog(){ $('explore-log-count').textContent=state.logs.length+' / 4';$('explore-log-progress').value=state.logs.length;
@@ -379,6 +387,20 @@
       $('explore-camera-hold').setAttribute('aria-pressed',String(cameraHeld!==null));
       section.dataset.feed=cameraIndex===0?'hall':'dock';
     }
+    function renderWest(){
+      const k=state.location,branch=k==='hall'?'workshop':k==='gallery'?'signal':null,open=state.logs.includes('hall'),busy=!!travel||cam;
+      $('west-branch').hidden=!branch;
+      $('west-branch-button').disabled=!branch||!open||busy;
+      $('west-branch-button').textContent=t('westBranch')+(branch?' · '+NODES[branch].code:'');
+      label('west-branch-hint',open?'westOpen':'westHint');
+      $('west-route-status').textContent=open?'LINK / OK':'LOCKED';
+      label('west-route-hint',open?'westOpen':'westHint');
+      $('west-count').textContent=state.westNotes.length+' / 2';
+      $('west-complete').hidden=state.westNotes.length!==2;
+      all('[data-west-note]').forEach(b=>{const key=b.dataset.westNote,found=state.westNotes.includes(key);b.disabled=!found;b.setAttribute('aria-pressed',String(found&&activeExtra===key));b.querySelector('i').textContent=found?'✓':'—';});
+      $('west-record').hidden=!activeExtra;
+      if(activeExtra){$('west-record-id').textContent='WEST-0'+(EXTRA.indexOf(activeExtra)+1)+' / '+NODES[activeExtra].code;label('west-record-title',activeExtra+'NoteTitle');label('west-record-text',activeExtra+'Note');}
+    }
     function renderUI(){
       const k=state.location,n=NODES[k],busy=!!travel;
       section.dataset.location=k;section.dataset.moving=String(busy);section.dataset.camera=String(cam);
@@ -387,29 +409,40 @@
       $('explore-hud-angle').textContent=cam?'CCTV':degrees();$('explore-look-status').textContent=cam?camera().code:t('look')+' '+degrees();
       $('explore-map-floor').textContent='L-'+n.deck;
       label('explore-object-heading',k+'Object');label('explore-object-info',k+'Info');if(cam)$('explore-feedback').textContent=camera().code+' · '+t(renderer?'cameraLive':'cameraMap');else label('explore-feedback',feedback);
-      $('explore-prev').disabled=busy||cam||index()===0;$('explore-next').disabled=busy||cam||index()===ORDER.length-1;
-      label('explore-next-label',k==='lift0'?'up':'next');$('explore-prev').querySelector('span').textContent=t(k==='lift1'?'down':'prev');
-      $('explore-left').disabled=busy||cam;$('explore-right').disabled=busy||cam;$('explore-inspect').disabled=busy||cam||!LOGS.includes(k);label('explore-inspect-label',state.logs.includes(k)?'inspectAgain':'inspect');
+      const prev=route()[index()-1],next=route()[index()+1];
+      $('explore-prev').disabled=busy||cam||!prev;$('explore-next').disabled=busy||cam||!next;
+      // Keep the existing locked-main-route feedback on the forward button.
+      if(isWest(k)){$('explore-prev').disabled=busy||cam||!accessible(prev);$('explore-next').disabled=busy||cam||!accessible(next);}
+      label('explore-next-label',k==='lift0'||k==='aux0'?'up':k==='signal'?'westReturn':'next');$('explore-prev').querySelector('span').textContent=t(k==='lift1'||k==='aux1'?'down':k==='workshop'?'westReturn':'prev');
+      $('explore-left').disabled=busy||cam;$('explore-right').disabled=busy||cam;$('explore-inspect').disabled=busy||cam||!(LOGS.includes(k)||EXTRA.includes(k));label('explore-inspect-label',state.logs.includes(k)||state.westNotes.includes(k)?'inspectAgain':'inspect');
       $('explore-os-open').hidden=k!=='gallery'&&k!=='vault';$('explore-os-open').disabled=busy||cam;
       $('explore-camera').hidden=k!=='gallery';$('explore-camera').disabled=busy;$('explore-camera').setAttribute('aria-pressed',String(cam));label('explore-camera',cam?'cameraOff':'cameraOn');
-      all('[data-exp-node]').forEach(b=>{const id=b.dataset.expNode,i=ORDER.indexOf(id);b.disabled=busy||cam||Math.abs(i-index())!==1;b.dataset.visited=String(state.visited.includes(id));if(id===k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
+      all('[data-exp-node]').forEach(b=>{const id=b.dataset.expNode;b.disabled=busy||cam||!linked(k,id)||isWest(id)&&!state.logs.includes('hall');b.dataset.visited=String(state.visited.includes(id));if(id===k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
       $('explore-transition').hidden=!busy;
-      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();
-      if(window.SectorHWorld)window.SectorHWorld.field(options.getFacilityMode?options.getFacilityMode():'normal',lang,cam?(cameraIndex===0?'hall':'dock'):state.location);
+      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();renderWest();
+      if(window.SectorHWorld){
+        window.SectorHWorld.field(options.getFacilityMode?options.getFacilityMode():'normal',lang,cam?(cameraIndex===0?'hall':'dock'):state.location);
+        if(isWest(k)&&!cam)label('world-field-note',k.startsWith('aux')?'extraLiftWard':'extraWard');
+      }
     }
     function translate(next){lang=Object.hasOwn(WORDS,next)?next:'tr';all('[data-exp-text]').forEach(el=>el.textContent=t(el.dataset.expText));viewport.setAttribute('aria-label',t('viewport'));section.querySelector('.explore-controls').setAttribute('aria-label',t('controlLabel'));section.querySelector('.explore-log-buttons').setAttribute('aria-label',t('journal'));section.querySelector('.service-journal-list').setAttribute('aria-label',t('serviceJournal'));$('explore-travel-progress').setAttribute('aria-label',t('travel'));$('explore-log-progress').setAttribute('aria-label',t('journalProgress'));renderUI();}
     function init(){if(renderer||renderFailed)return;try{renderer=window.SectorHExploreRenderer&&window.SectorHExploreRenderer.create(canvas);}catch(error){renderer=null;}if(!renderer){renderFailed=true;feedback='fallback';}section.dataset.renderer=renderer?'webgl':'fallback';renderUI();}
     function viewAngle(now){return turning?turning.from+(angle-turning.from)*smooth(clamp((now-turning.start)/240)):angle;}
     function scene(now){
-      const n=NODES[state.location],lift=n.deck*6;let eye=n.pos.slice(),yaw=viewAngle(now),platform=lift,gates=[0,0,0,0],pitch=-.025;
+      const n=NODES[state.location],lift=n.deck*6;let eye=n.pos.slice(),yaw=viewAngle(now),platform=lift,auxPlatform=lift,gates=[0,0,0,0,0,0,0,0],pitch=-.025;
       if(travel){const from=NODES[travel.from],to=NODES[travel.to],p=clamp((now-travel.start)/travel.duration),q=smooth((p-.13)/.74);
-        eye=from.pos.map((v,i)=>v+(to.pos[i]-v)*q);const target=travel.targetAngle,delta=Math.atan2(Math.sin(target-travel.fromAngle),Math.cos(target-travel.fromAngle));yaw=travel.fromAngle+delta*smooth(travel.lifting?p:(p-.78)/.22);
-        if(travel.lifting)platform=from.deck*6+(to.deck-from.deck)*6*q;
+        eye=from.pos.map((v,i)=>v+(to.pos[i]-v)*q);
+        if(travel.via){
+          // Align to the side doorway before crossing, rather than passing through a rack or wall.
+          const a=from.pos,b=to.pos,m=travel.via,d1=Math.hypot(...a.map((v,i)=>v-m[i])),d2=Math.hypot(...b.map((v,i)=>v-m[i])),split=d1/(d1+d2);
+          eye=q<split?a.map((v,i)=>v+(m[i]-v)*q/split):m.map((v,i)=>v+(b[i]-v)*(q-split)/(1-split));
+        }const target=travel.targetAngle,delta=Math.atan2(Math.sin(target-travel.fromAngle),Math.cos(target-travel.fromAngle));yaw=travel.fromAngle+delta*smooth(travel.lifting?p:(p-.78)/.22);
+        if(travel.lifting){const y=from.deck*6+(to.deck-from.deck)*6*q;if(travel.west)auxPlatform=y;else platform=y;}
         if(travel.gate>=0)gates[travel.gate]=smooth(p/.15)*smooth((1-p)/.15);
       }
       const time=cameraTime(now),cameraAngles=CAMERAS.map((_,i)=>cameraYaw(i,time));
       if(cam){const c=camera();eye=c.eye.slice();yaw=cameraDirection(now);cameraAngles[cameraIndex]=yaw;pitch=c.pitch;platform=6;}
-      return {eye,yaw,pitch,lift:platform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall'),mode:window.SectorHWorld?window.SectorHWorld.number(options.getFacilityMode?options.getFacilityMode():'normal'):0};
+      return {eye,yaw,pitch,lift:platform,auxLift:auxPlatform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall'),mode:window.SectorHWorld?window.SectorHWorld.number(options.getFacilityMode?options.getFacilityMode():'normal'):0};
     }
     function draw(now){if(!renderer||!visible)return;try{if(renderer.draw(scene(now)))return;}catch(error){}renderer.dispose();renderer=null;renderFailed=true;section.dataset.renderer='fallback';feedback='fallback';renderUI();}
     function endMove(){if(!travel)return;state.location=travel.to;angle=NODES[state.location].yaw;travel=null;if(!state.visited.includes(state.location))state.visited.push(state.location);feedback='arrived';save();renderUI();}
@@ -422,20 +455,23 @@
     }
     function redraw(){if(!visible||document.hidden)return;draw(performance.now());if(((options.motion&&renderer)||travel)&&!raf)raf=requestAnimationFrame(frame);}
     function move(to){
-      if(!visible||travel||cam||!ORDER.includes(to)||Math.abs(ORDER.indexOf(to)-index())!==1)return;
-      if(state.location==='hall'&&to==='lift0'&&!state.logs.includes('hall')){feedback='locked';renderUI();return;}
-      const edge=Math.min(index(),ORDER.indexOf(to)),lifting=edge===2,gate=[0,1,-1,2,3][edge];
-      const from=NODES[state.location],target=NODES[to],direction=target.pos[2]>=from.pos[2]?0:Math.PI;
+      if(!visible||travel||cam||!Object.hasOwn(NODES,to)||!linked(state.location,to))return;
+      if(!accessible(to)){feedback='locked';renderUI();return;}
+      const {lifting,gate,west}=edgeFor(state.location,to);
+      const from=NODES[state.location],target=NODES[to],direction=west?Math.atan2(from.pos[0]-target.pos[0],target.pos[2]-from.pos[2]):target.pos[2]>=from.pos[2]?0:Math.PI;
+      const via=west&&!lifting&&from.pos[2]!==target.pos[2]?(isWest(state.location)?[target.pos[0],target.pos[1],from.pos[2]]:[from.pos[0],from.pos[1],target.pos[2]]):null;
       // Begin by looking along the passage; end oriented toward the next facility segment.
-      turning=null;activeService=null;if(!lifting)angle=direction;
-      travel={from:state.location,to,start:performance.now(),duration:lifting?2200:1350,lifting,gate,fromAngle:angle,targetAngle:target.yaw};
+      turning=null;activeService=null;activeExtra=null;if(!lifting)angle=direction;
+      travel={from:state.location,to,start:performance.now(),duration:lifting?2200:west?1950:1350,lifting,gate,west,via,fromAngle:angle,targetAngle:target.yaw};
       feedback=lifting?'liftMoving':'doorMoving';viewport.focus({preventScroll:true});label('explore-transition-label',feedback);$('explore-travel-progress').value=0;
       if(!options.motion){endMove();redraw();return;}
       renderUI();redraw();
     }
-    function adjacent(delta){const to=ORDER[index()+delta];if(to)move(to);}
+    function adjacent(delta){const to=route()[index()+delta];if(to)move(to);}
     function turn(delta){if(!visible||travel||cam)return;const now=performance.now(),from=viewAngle(now);angle+=delta*Math.PI/4;turning=options.motion?{from,start:now}:null;renderUI();redraw();}
-    function inspect(){const k=state.location;if(!visible||travel||cam||!LOGS.includes(k))return;const discovered=!state.logs.includes(k);if(discovered){state.logs.push(k);save();}activeLog=k;feedback=discovered?'found':'readAgain';renderUI();redraw();}
+    function inspect(){const k=state.location;if(!visible||travel||cam)return;
+      if(EXTRA.includes(k)){const fresh=!state.westNotes.includes(k);if(fresh){state.westNotes.push(k);save();}activeExtra=k;feedback=fresh?'extraFound':'extraAgain';renderUI();redraw();$('west-record').focus({preventScroll:true});return;}
+      if(!LOGS.includes(k))return;const discovered=!state.logs.includes(k);if(discovered){state.logs.push(k);save();}activeLog=k;feedback=discovered?'found':'readAgain';renderUI();redraw();}
     function stopAudio(next){audioToken++;audioPlaying=false;if(media)media.pause();audioStatus=next||'audioOff';audioUI();}
     function toggleAudio(){
       if(!visible||document.hidden)return;if(audioPlaying){stopAudio();return;}
@@ -452,9 +488,11 @@
       if(visible){cam=false;init();renderUI();redraw();}
       else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;cameraHeld=null;stopAudio();$('explore-reset-confirm').hidden=true;}
     }
-    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;cameraHeld=null;cameraIndex=0;activeService=null;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
+    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;cameraHeld=null;cameraIndex=0;activeService=null;activeExtra=null;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
     $('explore-enter').addEventListener('click',options.onEnter);$('explore-exit').addEventListener('click',options.onExit);
     $('explore-prev').addEventListener('click',()=>adjacent(-1));$('explore-next').addEventListener('click',()=>adjacent(1));$('explore-left').addEventListener('click',()=>turn(-1));$('explore-right').addEventListener('click',()=>turn(1));$('explore-inspect').addEventListener('click',inspect);
+    $('west-branch-button').addEventListener('click',()=>move(state.location==='hall'?'workshop':state.location==='gallery'?'signal':''));
+    all('[data-west-note]').forEach(b=>b.addEventListener('click',()=>{if(state.westNotes.includes(b.dataset.westNote)){activeExtra=b.dataset.westNote;renderWest();$('west-record').focus({preventScroll:true});$('west-record').scrollIntoView({block:'nearest',behavior:'instant'});}}));
     all('[data-exp-node]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.expNode)));
     all('[data-exp-log]').forEach(b=>b.addEventListener('click',()=>{if(state.logs.includes(b.dataset.expLog)){activeLog=b.dataset.expLog;renderLog();$('explore-log-reader').focus({preventScroll:true});$('explore-log-reader').scrollIntoView({block:'nearest',behavior:'instant'});}}));
     $('explore-report-btn').addEventListener('click',()=>{if(state.logs.length!==4)return;reportOpen=!reportOpen;if(reportOpen){state.report=true;save();}renderLog();});
