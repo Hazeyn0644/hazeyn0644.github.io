@@ -30,7 +30,7 @@
     "audioOn": "Ortam sesi açık.",
     "audioOff": "Ortam sesi kapalı.",
     "audioError": "Ses oynatılamıyor.",
-    "audioZero": "Ses seviyesi sıfır. Girişte ses seviyesini ayarla.",
+    "audioZero": "Tesis ses seviyesi sıfır. Ortak ses kontrolünü kullan.",
     "map": "Tesis planı",
     "lower": "Servis katı",
     "upper": "Gözlem katı",
@@ -118,7 +118,7 @@
     "audioOn": "Ambience on.",
     "audioOff": "Ambience off.",
     "audioError": "Audio unavailable.",
-    "audioZero": "Volume is zero. Change the volume at the entrance.",
+    "audioZero": "Facility volume is zero. Use the master volume control.",
     "map": "Facility plan",
     "lower": "Service deck",
     "upper": "Observation deck",
@@ -206,7 +206,7 @@
     "audioOn": "環境音オン。",
     "audioOff": "環境音オフ。",
     "audioError": "音声を再生できません。",
-    "audioZero": "音量がゼロです。入口で音量を調整してください。",
+    "audioZero": "施設の音量がゼロです。共通の音量調整を使用してください。",
     "map": "施設マップ",
     "lower": "整備階",
     "upper": "観測階",
@@ -287,7 +287,7 @@
   const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
   function create(options){
     const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),section=$('explore-section'),canvas=$('explore-canvas'),viewport=$('explore-viewport');
-    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,angle=NODES[state.location].yaw,cam=false,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
+    let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
     const t=k=>WORDS[lang][k]||WORDS.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
     const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){}};
     const index=()=>ORDER.indexOf(state.location),degrees=()=>String(Math.round((angle*180/Math.PI+3600)%360)).padStart(3,'0')+'°';
@@ -319,8 +319,9 @@
     }
     function translate(next){lang=Object.hasOwn(WORDS,next)?next:'tr';all('[data-exp-text]').forEach(el=>el.textContent=t(el.dataset.expText));viewport.setAttribute('aria-label',t('viewport'));section.querySelector('.explore-controls').setAttribute('aria-label',t('controlLabel'));section.querySelector('.explore-log-buttons').setAttribute('aria-label',t('journal'));$('explore-travel-progress').setAttribute('aria-label',t('travel'));$('explore-log-progress').setAttribute('aria-label',t('journalProgress'));renderUI();}
     function init(){if(renderer||renderFailed)return;try{renderer=window.SectorHExploreRenderer&&window.SectorHExploreRenderer.create(canvas);}catch(error){renderer=null;}if(!renderer){renderFailed=true;feedback='fallback';}section.dataset.renderer=renderer?'webgl':'fallback';renderUI();}
+    function viewAngle(now){return turning?turning.from+(angle-turning.from)*smooth(clamp((now-turning.start)/240)):angle;}
     function scene(now){
-      const n=NODES[state.location],lift=n.deck*6;let eye=n.pos.slice(),yaw=angle,platform=lift,gates=[0,0,0,0],pitch=-.025;
+      const n=NODES[state.location],lift=n.deck*6;let eye=n.pos.slice(),yaw=viewAngle(now),platform=lift,gates=[0,0,0,0],pitch=-.025;
       if(travel){const from=NODES[travel.from],to=NODES[travel.to],p=clamp((now-travel.start)/travel.duration),q=smooth((p-.13)/.74);
         eye=from.pos.map((v,i)=>v+(to.pos[i]-v)*q);const target=travel.targetAngle,delta=Math.atan2(Math.sin(target-travel.fromAngle),Math.cos(target-travel.fromAngle));yaw=travel.fromAngle+delta*smooth(travel.lifting?p:(p-.78)/.22);
         if(travel.lifting)platform=from.deck*6+(to.deck-from.deck)*6*q;
@@ -333,6 +334,7 @@
     function endMove(){if(!travel)return;state.location=travel.to;angle=NODES[state.location].yaw;travel=null;if(!state.visited.includes(state.location))state.visited.push(state.location);feedback='arrived';save();renderUI();}
     function frame(now){
       raf=0;if(!visible||document.hidden)return;
+      if(turning&&now-turning.start>=240)turning=null;
       if(travel){const p=clamp((now-travel.start)/travel.duration);$('explore-travel-progress').value=Math.round(p*100);if(p>=1)endMove();}
       if(now-lastFrame>=40||!travel&&!options.motion){draw(now);lastFrame=now;}
       if(options.motion||travel)raf=requestAnimationFrame(frame);
@@ -344,14 +346,14 @@
       const edge=Math.min(index(),ORDER.indexOf(to)),lifting=edge===2,gate=[0,1,-1,2,3][edge];
       const from=NODES[state.location],target=NODES[to],direction=target.pos[2]>=from.pos[2]?0:Math.PI;
       // Begin by looking along the passage; end oriented toward the next facility segment.
-      if(!lifting)angle=direction;
+      turning=null;if(!lifting)angle=direction;
       travel={from:state.location,to,start:performance.now(),duration:lifting?2200:1350,lifting,gate,fromAngle:angle,targetAngle:target.yaw};
       feedback=lifting?'liftMoving':'doorMoving';viewport.focus({preventScroll:true});label('explore-transition-label',feedback);$('explore-travel-progress').value=0;
       if(!options.motion){endMove();redraw();return;}
       renderUI();redraw();
     }
     function adjacent(delta){const to=ORDER[index()+delta];if(to)move(to);}
-    function turn(delta){if(!visible||travel||cam)return;angle+=delta*Math.PI/4;renderUI();redraw();}
+    function turn(delta){if(!visible||travel||cam)return;const now=performance.now(),from=viewAngle(now);angle+=delta*Math.PI/4;turning=options.motion?{from,start:now}:null;renderUI();redraw();}
     function inspect(){const k=state.location;if(!visible||travel||cam||!LOGS.includes(k))return;const discovered=!state.logs.includes(k);if(discovered){state.logs.push(k);save();}activeLog=k;feedback=discovered?'found':'readAgain';renderUI();redraw();}
     function stopAudio(next){audioToken++;audioPlaying=false;if(media)media.pause();audioStatus=next||'audioOff';audioUI();}
     function toggleAudio(){
@@ -364,10 +366,10 @@
     function toggleCamera(){if(travel||state.location!=='gallery')return;cam=!cam;renderUI();redraw();}
     function setVisible(value){
       visible=!!value;section.hidden=!visible;
-      if(visible){angle=NODES[state.location].yaw;cam=false;init();renderUI();redraw();}
-      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;cam=false;stopAudio();$('explore-reset-confirm').hidden=true;}
+      if(visible){cam=false;init();renderUI();redraw();}
+      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;stopAudio();$('explore-reset-confirm').hidden=true;}
     }
-    function reset(){if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
+    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
     $('explore-enter').addEventListener('click',options.onEnter);$('explore-exit').addEventListener('click',options.onExit);
     $('explore-prev').addEventListener('click',()=>adjacent(-1));$('explore-next').addEventListener('click',()=>adjacent(1));$('explore-left').addEventListener('click',()=>turn(-1));$('explore-right').addEventListener('click',()=>turn(1));$('explore-inspect').addEventListener('click',inspect);
     all('[data-exp-node]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.expNode)));
@@ -379,7 +381,7 @@
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer=null;renderFailed=true;section.dataset.renderer='fallback';feedback='fallback';renderUI();});
     canvas.addEventListener('webglcontextrestored',()=>{renderFailed=false;if(visible){init();redraw();}});
     window.addEventListener('resize',redraw);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;stopAudio();if(travel){travel=null;feedback='arrived';renderUI();}}else redraw();});window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0;stopAudio();});window.addEventListener('pageshow',()=>{if(visible)redraw();});
-    translate(lang);return {translate,setVisible,getRecord:()=>({count:state.logs.length})};
+    translate(lang);return {setVolume(v){if(media)media.volume=v/100*.35;if(audioPlaying){audioStatus=v===0?'audioZero':'audioOn';audioUI();}else if(v>0&&audioStatus==='audioZero'){audioStatus='audioOff';audioUI();}},translate,setVisible,getRecord:()=>({count:state.logs.length})};
   }
   window.SectorHExplore={create};
 })();

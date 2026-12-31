@@ -180,7 +180,7 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM8)
+## Sector H — Half-Life Hayran Bölümü (BM9)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -208,3 +208,6 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 - BM8 — **The Last Transmission:** Araştırma terminalindeki TX-98 davetinden açılan özgün kapanış bölümü. Canvas 2D ile çizilmiş aktarım odası; 12,8 saniyelik atlanabilir, düşük hareket tercihine duyarlı sinematik sekans ve üç kanallı referans eşleştirme konsolu. İsteğe bağlı özgün, yapay zekâ ile oluşturulmuş mekanik ortam sesi `assets/audio/sector-h/h17-last-transmission.mp3`; giriş ses seviyesini kullanır, varsayılan sessizdir. Oyun müziği ve oyun sesleri kullanılmadı.
 - Üç farklı final: **Silent Archive** her zaman erişilebilir; **Open Signal** dört laboratuvar görevi ve en az bir olay sonucu; **Time Capsule** dört saha günlüğü ve iki korunmuş H/OS proje dosyasını gerektirir. Tüm BM4–BM7 kayıtları ve H-00 keşfi tamamlanmışsa kartta ek H-00 mührü gösterilir. Kilitler mevcut yerel kayıtların salt okunur anlık görüntüsüne dayanır; yeni aktarım başlatarak güncellenebilir.
 - Her sonuç üç dilli epilog, tekrar görüntülenebilir aktarım günlüğü ve indirilebilir 1000×560 PNG personel kartı üretir. Kart gerçek personel kimliği değildir. `hazeyn-sector-h-finale-v1` sadece final sonuçlarını saklar; onaylı sıfırlama diğer görevleri veya portal tercihlerini değiştirmez. Sahne, ses ve kart tarayıcıda yerel çalışır; gerçek ağ/cihaz/tesis işlemi yoktur.
+
+- BM9 — **Director’s Cut:** Ortak prosedürel WebGL malzeme katmanı (beton derzleri, yüzey aşınması, fırçalanmış metal ve açılı yansımalar), ek menfez/vida geometrisi ve bölgesel aydınlatma; TX-98 aktarım odasında önbelleğe alınan ince Canvas dokusu ve servis detayları. Yeni görsel veya ses dosyası eklenmedi.
+- BM9: Tüm sahnelerde tek ortak tesis ses seviyesi ve sessize al/geri aç kontrolü; etkin sesin seviyesi anında güncellenir, kaynak başına oynatma tercihi ayrı kalır. Değişen bölüm adı ve kısa, tıklamaları engellemeyen özgün kapı geçişi TR/EN/JA destekler. Hareket kapalıysa geçiş yoktur. Saha kamerası 45° dönüşte kısa yumuşatma kullanır ve H/OS dönüşünde yönü korur; yerel kayıt şemaları değişmemiştir.

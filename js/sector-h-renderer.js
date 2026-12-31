@@ -14,29 +14,23 @@
     '}'
   ].join('\n');
   var FRAGMENT = [
-    'precision mediump float;',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
     'uniform vec3 uEye;uniform float uTime;uniform float uCabin;',
     'varying vec3 vPosition;varying vec3 vColor;varying vec3 vNormal;varying float vMaterial;varying float vDistance;',
-    'float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,39.425)))*43758.5453);}',
+    window.SectorHMaterials.source,
     'void main(){',
     ' vec3 n=normalize(vNormal);vec3 p=vPosition;',
-    ' float grain=0.89+hash(floor(p*18.0))*0.14;',
-    ' if(vMaterial<0.5){',
-    '  vec2 uv=abs(n.y)>0.6?p.xz:(abs(n.x)>0.6?p.zy:p.xy);',
-    '  vec2 tile=fract(uv*vec2(0.48,0.92));',
-    '  float seam=step(0.022,tile.x)*step(0.025,tile.y);',
-    '  grain*=mix(0.69,1.0,seam)*(0.92+0.12*hash(floor(p*1.3)));',
-    ' }else if(vMaterial<1.5){grain=0.92+hash(floor(p*vec3(9.0,80.0,9.0)))*0.12;}',
+    ' float grain=hSurface(p,n,vMaterial,vDistance);',
     ' float hall=smoothstep(38.0,42.0,p.z)*(1.0-smoothstep(63.0,67.0,p.z));',
     ' float lampZ=floor((p.z+5.0)/4.0+0.5)*4.0-5.0;',
-    ' vec3 lamp=vec3(0.0,mix(4.35,7.65,hall),lampZ)-p;',
+    ' vec3 lamp=vec3(0.0,mix(mix(4.1,4.65,smoothstep(65.0,68.0,p.z)),7.72,hall),lampZ)-p;',
     ' float diff=max(dot(n,normalize(lamp)),0.0);',
-    ' float lampLight=diff*(0.78/(1.0+0.056*dot(lamp,lamp)));',
+    ' float lampLight=diff*(1.05/(1.0+0.078*dot(lamp,lamp)));',
     ' vec3 head=uEye+vec3(0.0,-0.2,1.0)-p;',
     ' float cone=clamp((p.z-uEye.z)/3.0,0.0,1.0);',
     ' float headLight=cone*max(dot(n,normalize(head)),0.0)*0.48/(1.0+dot(head,head)*0.035);',
     ' vec3 cool=mix(vec3(1.04,0.94,0.76),vec3(0.76,1.08,1.06),hall);',
-    ' vec3 shade=vColor*grain*(vec3(0.53,0.54,0.51)+cool*lampLight+vec3(1.0,0.93,0.74)*headLight);',
+    ' vec3 shade=vColor*grain*(vec3(0.44,0.48,0.44)+cool*lampLight+vec3(1.0,0.93,0.74)*headLight)+cool*hReflect(n,lamp,uEye-p,vMaterial);',
     ' if(uCabin>0.5){shade=vColor*grain*(0.77+0.19*max(n.y,0.0));}',
     ' if(vMaterial>2.5){shade=vColor*(vMaterial>3.5?(0.86+0.14*sin(uTime*2.2)):1.06);}',
     ' float fog=uCabin>0.5?0.0:clamp((vDistance-16.0)/68.0,0.0,0.93);',
@@ -153,6 +147,10 @@
           box(side*(half-.04),.26,z,.12,.20,3.82,p.safety,2);
           box(side*(half-.43),height-.44,z,.32,.32,3.88,p.oxide,1);
           box(side*(half-.43),height-.44,z,.43,.43,.19,p.steel,1);
+          // Recessed service vent and its four fasteners; use existing geometric budget.
+          box(side*(half-.045),1.67,z+1.18,.09,.63,.96,p.dark,1);
+          for(var v=0;v<5;v++)box(side*(half-.105),1.43+v*.105,z+1.18,.028,.035,.78,p.steel,1);
+          for(var bolt of [-1,1])for(var endBolt of [-1,1])box(side*(half-.103),1.67+bolt*.26,z+1.18+endBolt*.40,.03,.045,.045,p.rail,1);
         });
         box(0,height-.2,z,half*2-.2,.22,.28,p.steel,1);
         box(0,height-.37,z,.82,.18,1.7,p.dark,1);

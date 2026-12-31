@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="css/sector-h-incident.css">
   <link rel="stylesheet" href="css/sector-h-explore.css">
   <link rel="stylesheet" href="css/sector-h-os.css">
+  <link rel="stylesheet" href="css/sector-h-director.css">
+  <script src="js/sector-h-materials.js" defer></script>
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
@@ -19,6 +21,7 @@
   <script src="js/sector-h-os.js" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
   <script src="js/sector-h-finale.js" defer></script>
+  <script src="js/sector-h-director.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -35,6 +38,11 @@
     <a class="facility-exit" href="cafe.html#sector-h-clue"><span aria-hidden="true">↖</span> <span data-sh-text="exit">Portala dön</span></a>
   </header>
   <main id="facility-main">
+    <div id="director-strip" class="director-strip" hidden>
+      <div class="director-location"><strong id="director-chapter">Personel ulaşımı</strong><code id="director-code">H-17 / TRANSIT</code></div>
+      <div class="director-volume"><label for="sector-audio-volume" id="director-volume-label">Tesis ses seviyesi</label><input type="range" id="sector-audio-volume" min="0" max="100" value="55" step="5"><output id="sector-audio-value" for="sector-audio-volume">55%</output><button type="button" id="director-mute" class="sh-button" aria-pressed="false">Sessize al</button></div>
+    </div>
+    <div id="director-cut" class="director-cut" aria-hidden="true"><div class="director-cut-card"><code id="director-cut-code"></code><strong id="director-cut-name"></strong></div></div>
     <section id="transit" class="transit-section" aria-labelledby="transit-heading">
       <div class="status-strip"><span class="online-light" aria-hidden="true"></span><span data-sh-text="transitOnline">ULAŞIM AĞI ÇEVRİMİÇİ</span><span class="status-code">H-17 / TRANSIT</span></div>
       <div class="transit-display">
@@ -76,7 +84,6 @@
         </div>
         <div class="pa-controls">
           <button type="button" id="sector-audio-toggle" class="sh-button" aria-pressed="false"><span aria-hidden="true" class="pa-icon">♪</span><span id="sector-audio-label">Ses: Kapalı</span></button>
-          <div class="pa-volume"><label for="sector-audio-volume" data-sh-text="paVolume">Ses seviyesi</label><input type="range" id="sector-audio-volume" min="0" max="100" value="55" step="5"><output id="sector-audio-value" for="sector-audio-volume">55%</output></div>
           <span id="sector-audio-status" role="status">Sessiz mod</span>
         </div>
       </div>
@@ -519,7 +526,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM8</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM9</span></footer>
   </main>
 </body>
 </html>

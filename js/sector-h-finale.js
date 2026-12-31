@@ -25,7 +25,7 @@ const WORDS={
     "soundEnabled": "Ses etkin. Sekans başladığında çalacak.",
     "soundPlaying": "Özgün ortam sesi oynatılıyor.",
     "soundError": "Ses oynatılamadı; yazılı anonslarla devam edebilirsin.",
-    "soundQuiet": "Giriş ses seviyesi sıfır; sekans sessiz ilerliyor.",
+    "soundQuiet": "Tesis ses seviyesi sıfır; sekans sessiz ilerliyor.",
     "skip": "Sekansı atla",
     "start": "Son aktarımı başlat",
     "restart": "Yeni aktarım",
@@ -106,7 +106,7 @@ const WORDS={
     "soundEnabled": "Sound enabled. Plays when the sequence starts.",
     "soundPlaying": "Original ambience playing.",
     "soundError": "Audio unavailable; continue with the captions.",
-    "soundQuiet": "Transit volume is zero; the sequence stays silent.",
+    "soundQuiet": "Facility volume is zero; the sequence stays silent.",
     "skip": "Skip sequence",
     "start": "Start final transmission",
     "restart": "New transmission",
@@ -187,7 +187,7 @@ const WORDS={
     "soundEnabled": "音声オン。シーケンス開始時に再生。",
     "soundPlaying": "オリジナル環境音を再生中。",
     "soundError": "音声を再生できません。字幕で続行できます。",
-    "soundQuiet": "入口の音量がゼロのため無音で進行。",
+    "soundQuiet": "施設の音量がゼロのため無音で進行。",
     "skip": "スキップ",
     "start": "最終送信を開始",
     "restart": "新しい送信",
@@ -253,6 +253,15 @@ function cleanRecord(v){v=v&&typeof v==='object'?v:{};return {labs:bounded(v.lab
 function eligible(k,r){return k==='local'||(k==='relay'&&r.labs===4&&r.incident>=1)||(k==='capsule'&&r.field===4&&r.os===2);}
 function master(r){return r.labs===4&&r.incident===2&&r.field===4&&r.os===2&&r.annex;}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));let out={};if(v&&typeof v==='object')for(const k of ROUTES){if(own(v,k)&&v[k]&&typeof v[k]==='object'){const r=cleanRecord(v[k]);if(eligible(k,r))out[k]=r;}}return out;}catch(e){return {};}}
+// A small deterministic, cached material pattern; not a downloaded texture.
+const chamberPatterns=new WeakMap();
+function chamberGrain(ctx){
+  if(chamberPatterns.has(ctx))return chamberPatterns.get(ctx);
+  const surface=document.createElement('canvas');surface.width=128;surface.height=128;
+  const c=surface.getContext('2d'),data=c.createImageData(128,128);let seed=27198;
+  for(let i=0;i<data.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=seed>>>24;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=30;}
+  c.putImageData(data,0,0);const pattern=ctx.createPattern(surface,'repeat');chamberPatterns.set(ctx,pattern);return pattern;
+}
 function drawChamber(canvas,p,stage){
   const ctx=canvas.getContext('2d');if(!ctx)return;
   const w=960,h=460,done=stage==='result'||stage==='choice',warm=stage==='running',shift=warm?Math.sin(p*Math.PI)*18:0;
@@ -290,6 +299,9 @@ function drawChamber(canvas,p,stage){
   for(let i=0;i<6;i++){rect(329+i*54,155,42,140,'#53604b');line(333+i*54,159,333+i*54,290,'#778268',1);}
   rect(390,144,180,169,'#202f26');rect(400,153,160,155,'#35493a');line(480,155,480,305,'#14221a',3);
   rect(420,169,120,105,'#193026');rect(432,181,96,81,'#293e30');rect(440,188,80,6,glow);ctx.font='bold 15px monospace';ctx.textAlign='center';ctx.fillStyle='#bcccac';ctx.fillText('TX-98',480,228);
+  // Joint plates, countersunk fasteners, and the maintenance labels of the relay.
+  for(const x of [320,640])for(const y of [149,304]){rect(x-4,y-4,8,8,'#1d2a20');rect(x-2,y-2,4,4,'#a4ac8e');}
+  for(const x of [342,590]){rect(x,242,29,41,'#202e23');for(let k=0;k<6;k++)rect(x+3,247+k*5,23,2,'#83917a');}
   // Foreground transmitter platform, layered fins + cylinder and indicator ring.
   ctx.save();ctx.translate(0,shift*.15);
   poly([[298,344],[662,344],[721,386],[239,386]],'#4b5846','#101e15');poly([[239,386],[721,386],[721,409],[239,409]],'#26372a','#748267');
@@ -306,6 +318,8 @@ function drawChamber(canvas,p,stage){
   ctx.restore();
   // A subdued caution beacon and two readable physical displays, not rapid flashes.
   for(const x of [326,634]){rect(x-10,114,20,9,'#233328');rect(x-7,109,14,8,glow);radial(x,113,35,warm?'#eeb26736':'#a2c98a24');}
+  radial(275,155,200,'#91b7aa12');radial(685,155,200,'#dab27114');
+  const grain=chamberGrain(ctx);if(grain){ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle=grain;ctx.fillRect(0,0,w,h);ctx.restore();}
   const vignette=ctx.createRadialGradient(480,220,150,480,220,560);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#030905bd');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
 }
 function create(options){
@@ -347,7 +361,7 @@ function create(options){
     const volume=Math.max(0,Math.min(1,(options.getVolume()??55)/100));if(!volume){soundKey='soundQuiet';renderAudio();return;}
     if(!media)media=new Audio('assets/audio/sector-h/h17-last-transmission.mp3');
     const token=++audioToken;media.volume=volume;try{media.currentTime=Math.min(MAX/1000,offset/1000);}catch(e){/* early load */}
-    media.play().then(()=>{if(token!==audioToken)return;soundKey='soundPlaying';renderAudio();}).catch(()=>{if(token!==audioToken)return;soundKey='soundError';renderAudio();});
+    media.play().then(()=>{if(token!==audioToken)return;soundKey=options.getVolume()===0?'soundQuiet':'soundPlaying';renderAudio();}).catch(()=>{if(token!==audioToken)return;soundKey='soundError';renderAudio();});
   }
   function setCaption(k){if(caption!==k){caption=k;label('final-caption',k);}}
   function renderStage(){
@@ -431,7 +445,7 @@ function create(options){
   window.addEventListener('pagehide',()=>{cancelFrame();stopAudio();});
   window.addEventListener('pageshow',e=>{if(e.persisted&&visible&&stage==='running')completeSequence(false);});
   translate(lang);$('final-invitation').hidden=false;
-  return {translate,setVisible,refresh};
+  return {setVolume(v){if(media)media.volume=v/100;if(!sound||paused||stage!=='running')return;if(media&&!media.paused){soundKey=v===0?'soundQuiet':'soundPlaying';renderAudio();}else if(v>0&&soundKey==='soundQuiet')playAudio(elapsed);},translate,setVisible,refresh};
 }
 window.SectorHFinale={create};
 })();

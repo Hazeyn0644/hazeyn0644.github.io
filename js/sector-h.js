@@ -70,11 +70,16 @@
   var sectors=['a','b','c','x'],visited=new Set(),phase='ready',announcement='readyMessage',status='ready',selected='a';
   try{var saved=JSON.parse(read('hazeyn-sector-h-visits'));if(Array.isArray(saved))saved.filter(function(x){return sectors.includes(x);}).forEach(function(x){visited.add(x);});}catch(error){/* ignore malformed */}
   var renderer=null,animationFrame=0,start=0,currentProgress=0,diagnosed=false,duration=19000,contextFailed=false,suspendedAt=0;
-  var labController=null,incidentController=null,exploreController=null,osController=null,finalController=null,osReturn='terminal',audioController=null,audioState=null,paKey='paReady';
+  var labController=null,incidentController=null,exploreController=null,osController=null,finalController=null,osReturn='terminal',audioController=null,directorController=null,audioState=null,paKey='paReady';
   var PA_CUES=[{from:.0,to:6.8,key:'paDeparture'},{from:6.8,to:10.5,key:'paExchange'},{from:10.5,to:15,key:'paDocking'},{from:15,to:19,key:'paGate'}];
   function renderAudioState(state){
     if(!state)return;
+    var changed=!audioState||audioState.volume!==state.volume;
     audioState=state;root.dataset.sectorAudio=state.status;
+    if(changed){
+      if(directorController)directorController.setVolume(state.volume);
+      [incidentController,exploreController,finalController].forEach(function(c){if(c)c.setVolume(state.volume);});
+    }
     $('sector-audio-toggle').setAttribute('aria-pressed',String(state.enabled));
     label('sector-audio-label',state.enabled?'paOn':'paOff');
     $('sector-audio-volume').value=state.volume;
@@ -115,7 +120,7 @@
     root.lang=lang;
     document.querySelectorAll('[data-sh-text]').forEach(function(el){el.textContent=t(el.dataset.shText);});
     document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.shLang===lang));});
-    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);if(labController)labController.translate(lang);if(incidentController)incidentController.translate(lang);if(exploreController)exploreController.translate(lang);if(osController)osController.translate(lang);if(finalController)finalController.translate(lang);
+    syncStatus();label('pa-caption',paKey);renderAudioState(audioState);if(labController)labController.translate(lang);if(incidentController)incidentController.translate(lang);if(exploreController)exploreController.translate(lang);if(osController)osController.translate(lang);if(finalController)finalController.translate(lang);if(directorController)directorController.translate(lang);
   }
   function setPhase(next){
     phase=next;root.dataset.sectorPhase=next;
@@ -128,6 +133,7 @@
     if(exploreController)exploreController.setVisible(next==='explore');
     if(osController)osController.setVisible(next==='os',osReturn);
     if(finalController){finalController.setVisible(next==='final');if(next==='terminal')finalController.refresh();}
+    if(directorController)directorController.enter(next);
   }
   function fallback(){
     if(renderer){renderer.dispose();renderer=null;}
@@ -189,7 +195,7 @@
     if(animationFrame)cancelAnimationFrame(animationFrame);
     animationFrame=0;suspendedAt=0;currentProgress=0;status='ready';announcement='readyMessage';
     if(audioController)audioController.stop();
-    setPhase('ready');syncPA(0);syncRoute(0,false);syncClock(0);syncStatus();render(0,true);
+    setPhase('ready');if(!renderer&&!contextFailed)initRenderer();syncPA(0);syncRoute(0,false);syncClock(0);syncStatus();render(0,true);
     $('transit-heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
   document.querySelectorAll('[data-sh-lang]').forEach(function(btn){btn.disabled=false;btn.addEventListener('click',function(){lang=btn.dataset.shLang;write('hazeyn-language',lang);translate();});});
@@ -202,7 +208,7 @@
   $('replay-transit').addEventListener('click',replay);
   $('diagnostic-button').addEventListener('click',function(){diagnosed=true;$('diagnostic-result').hidden=false;diagnostic();});
   canvas.addEventListener('webglcontextlost',function(event){event.preventDefault();contextFailed=true;fallback();});
-  canvas.addEventListener('webglcontextrestored',function(){contextFailed=false;initRenderer();});
+  canvas.addEventListener('webglcontextrestored',function(){contextFailed=false;if(phase==='ready'||phase==='running')initRenderer();});
   window.addEventListener('resize',function(){if(phase==='ready')render(currentProgress,true);});
   window.addEventListener('pagehide',function(){if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;if(audioController)audioController.stop();});
   window.addEventListener('pageshow',function(event){if(event.persisted&&phase==='running'){replay();}});
@@ -215,7 +221,7 @@
     audioController=window.SectorHAudio.create(renderAudioState);
     $('transit-audio').hidden=false;
     $('sector-audio-toggle').addEventListener('click',function(){audioController.toggle(currentProgress*duration/1000);});
-    $('sector-audio-volume').addEventListener('input',function(){audioController.setVolume(this.value,currentProgress*duration/1000);});
+    directorController=window.SectorHDirector.create({lang:lang,motion:motion,onVolume:function(v){audioController.setVolume(v,currentProgress*duration/1000);}});
     audioController.report();
   }
   function openIncident(){

@@ -3,17 +3,14 @@
   'use strict';
   const V='attribute vec3 aPos;attribute vec3 aColor;attribute vec3 aNormal;attribute float aMat;uniform mat4 uVP;uniform vec3 uOffset;varying vec3 p,c,n;varying float mat,depth;void main(){p=aPos+uOffset;c=aColor;n=aNormal;mat=aMat;gl_Position=uVP*vec4(p,1.0);depth=gl_Position.w;}';
   const F=[
-    'precision mediump float;varying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay;',
-    'float hash(vec3 q){return fract(sin(dot(q,vec3(12.9898,78.233,39.425)))*43758.5453);}',
-    'void main(){vec3 normal=normalize(n);float grain=0.94+0.12*hash(floor(p*18.0));',
-    'vec2 uv=abs(normal.y)>.6?p.xz:(abs(normal.x)>.6?p.zy:p.xy);',
-    'if(mat<.5){vec2 t=fract(uv*vec2(.5,1.0));grain*=mix(.69,1.0,step(.018,t.x)*step(.024,t.y));}',
-    'if(mat>.5&&mat<1.5)grain*=.93+.14*hash(floor(p*vec3(12.0,65.0,12.0)));',
-    'float deck=p.y>6.1?6.0:0.0;float z=4.0+floor((p.z-4.0)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;',
-    'float ceiling=max(dot(normal,normalize(lp)),0.0)*1.2/(1.0+.06*dot(lp,lp));',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay;',
+    window.SectorHMaterials.source,
+    'void main(){vec3 normal=normalize(n);float grain=hSurface(p,normal,mat,depth);',
+    'float deck=p.y>5.85?6.0:0.0;float origin=p.z<12.0?3.0:(deck>0.0?17.0:15.0);float z=origin+floor((p.z-origin)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;',
+    'float ceiling=max(dot(normal,normalize(lp)),0.0)*1.35/(1.0+.085*dot(lp,lp));',
     'vec3 ep=eye-p;float local=max(dot(normal,normalize(ep)),0.0)*.18/(1.0+.025*dot(ep,ep));',
-    'vec3 light=vec3(.48,.50,.46)+ceiling*vec3(.95,1.03,.82)+local;',
-    'vec3 color=c*grain*light;',
+    'vec3 lamp=mix(vec3(1.08,.93,.73),vec3(.75,1.06,1.02),smoothstep(4.0,12.0,p.z));vec3 light=vec3(.45,.49,.45)+ceiling*lamp+local;',
+    'vec3 color=c*grain*light+lamp*hReflect(normal,lp,eye-p,mat);',
     'if(mat>2.5){color=c*(mat>4.5?mix(.38,1.12,relay):mat>3.5?.81+.19*sin(tick*1.5+p.z*.3):1.12);}',
     'float fog=clamp((depth-10.0)/48.0,0.0,.82);gl_FragColor=vec4(mix(color,vec3(.075,.10,.082),fog),1.0);}'
   ].join('\n');
@@ -49,7 +46,12 @@
         B(s*(half-.08),base+.2,mid,.13,.33,d,P.dark,1);
         B(s*(half-.08),base+1.02,mid,.12,.16,d,P.amber,2);
         B(s*(half-.26),base+4.22,mid,.30,.31,d,P.teal,1);
-        for(let z=start+2;z<end;z+=4){B(s*(half-.18),base+2.42,z,.34,4.8,.36,P.steel,1);B(s*(half-.26),base+4.22,z,.44,.45,.22,P.dark,1);}
+        for(let z=start+2;z<end;z+=4){
+          B(s*(half-.18),base+2.42,z,.34,4.8,.36,P.steel,1);B(s*(half-.26),base+4.22,z,.44,.45,.22,P.dark,1);
+          B(s*(half-.045),base+2.1,z+1.2,.09,.74,1.08,P.dark,1);
+          for(let k=0;k<6;k++)B(s*(half-.105),base+1.81+k*.11,z+1.2,.035,.04,.91,P.steel,1);
+          for(const y of [-.30,.30])for(const dz of [-.46,.46])B(s*(half-.108),base+2.1+y,z+1.2+dz,.035,.05,.05,P.cream,1);
+        }
       }
       for(let z=start+3;z<end;z+=5){B(0,base+4.65,z,half*2-.2,.16,.32,P.steel,1);B(0,base+4.48,z,1.42,.13,.64,P.dark,1);B(0,base+4.38,z,1.2,.06,.45,P.cream,3);}
       for(const s of [-1,1])B(s*1.49,base+.025,mid,.07,.02,d,P.amber,2);
