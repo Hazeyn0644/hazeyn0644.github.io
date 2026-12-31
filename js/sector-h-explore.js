@@ -51,7 +51,7 @@
     "reportTitle": "Tesisin hafızası",
     "reportText": "Dört kayıt da bulundu. Bir tesisin hafızası makinelerden değil, geride bırakılan izlerden oluşur. H-017 saha araştırması tamamlandı.",
     "reset": "Saha kaydını sıfırla",
-    "resetConfirm": "Sadece saha keşfi, personel günlükleri, bakım ve batı hattı kayıtları sıfırlansın mı?",
+    "resetConfirm": "Sadece saha keşfi, personel günlükleri, bakım, batı hattı ve ekipman kayıtları sıfırlansın mı?",
     "yes": "Evet",
     "no": "Vazgeç",
     "fiction": "Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.",
@@ -139,7 +139,7 @@
     "reportTitle": "The facility's memory",
     "reportText": "All four records recovered. A facility's memory lives not in its machines, but in the traces left behind. H-017 field survey complete.",
     "reset": "Reset field survey",
-    "resetConfirm": "Reset only field exploration, staff journals, maintenance and west route records?",
+    "resetConfirm": "Reset only field exploration, staff journals, maintenance, west route and equipment records?",
     "yes": "Yes",
     "no": "Cancel",
     "fiction": "Original fictional facility. Movement takes place between connected stations; no real equipment is accessed.",
@@ -227,7 +227,7 @@
     "reportTitle": "施設の記憶",
     "reportText": "4件すべての記録を回収した。施設の記憶は機械ではなく、残された痕跡に宿る。H-017 現地調査完了。",
     "reset": "現地調査をリセット",
-    "resetConfirm": "現地調査・職員日誌・整備記録・西側ルートの記録だけをリセットしますか？",
+    "resetConfirm": "現地調査・職員日誌・整備記録・西側ルート・装置試験の記録だけをリセットしますか？",
     "yes": "はい",
     "no": "キャンセル",
     "fiction": "独自の架空施設です。移動は接続された地点間で行い、実際の機器にはアクセスしません。",
@@ -321,13 +321,14 @@
     gallery:{code:'O-12',deck:1,pos:[0,7.78,24.0],yaw:Math.PI},
     vault:{code:'M-08',deck:1,pos:[0,7.78,6.8],yaw:Math.PI},...EXP.nodes
   };
-  const fresh=()=>({location:'dock',logs:[],visited:['dock'],maintenance:[],westNotes:[],report:false});
+  const fresh=()=>({location:'dock',logs:[],visited:['dock'],maintenance:[],westNotes:[],equipment:[],report:false});
   function read(){const s=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||typeof v!=='object')return s;
     if(Array.isArray(v.logs))s.logs=[...new Set(v.logs.filter(x=>LOGS.includes(x)))];
     if(Object.hasOwn(NODES,v.location)&&(['dock','hall'].includes(v.location)||s.logs.includes('hall')))s.location=v.location;
     if(Array.isArray(v.visited))s.visited=[...new Set(['dock',...v.visited.filter(x=>Object.hasOwn(NODES,x)),s.location])];
     if(Array.isArray(v.maintenance))s.maintenance=[...new Set(v.maintenance.filter(x=>LOGS.includes(x)))];
     if(Array.isArray(v.westNotes)&&s.logs.includes('hall'))s.westNotes=[...new Set(v.westNotes.filter(x=>EXTRA.includes(x)))];
+    if(Array.isArray(v.equipment))s.equipment=[...new Set(v.equipment.filter(k=>window.SectorHEquipment.DEVICES.includes(k)&&(k==='relay'||s.logs.includes('hall'))))];
     s.report=s.logs.length===4&&v.report===true;
   }catch(error){}return s;}
   const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
@@ -336,6 +337,7 @@
     let state=read(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',visible=false,renderer=null,renderFailed=false,raf=0,lastFrame=0,travel=null,turning=null,angle=NODES[state.location].yaw,cam=false,cameraIndex=0,cameraHeld=null,activeService=null,activeExtra=null,activeLog=state.logs.at(-1)||null,feedback='arrived',reportOpen=state.report,media=null,audioPlaying=false,audioStatus='audioOff',audioToken=0;
     const t=k=>WORDS[lang][k]||SERVICE_WORDS[lang][k]||EXP.words[lang][k]||WORDS.tr[k]||SERVICE_WORDS.tr[k]||EXP.words.tr[k]||k,label=(id,k)=>{$(id).textContent=t(k);};
     const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){}};
+    const equipment=window.SectorHEquipment.create({lang,motion:options.motion,getCompleted:()=>state.equipment,complete:key=>{if(!state.equipment.includes(key)){state.equipment.push(key);save();}},onChange:()=>redraw()});
     const route=()=>isWest(state.location)?WEST:ORDER,index=()=>route().indexOf(state.location);
     const accessible=to=>linked(state.location,to)&&(['dock','hall'].includes(to)||state.logs.includes('hall'));
     const degrees=()=>String(((Math.round(angle*180/Math.PI)%360)+360)%360).padStart(3,'0')+'°';
@@ -419,7 +421,7 @@
       $('explore-camera').hidden=k!=='gallery';$('explore-camera').disabled=busy;$('explore-camera').setAttribute('aria-pressed',String(cam));label('explore-camera',cam?'cameraOff':'cameraOn');
       all('[data-exp-node]').forEach(b=>{const id=b.dataset.expNode;b.disabled=busy||cam||!linked(k,id)||isWest(id)&&!state.logs.includes('hall');b.dataset.visited=String(state.visited.includes(id));if(id===k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
       $('explore-transition').hidden=!busy;
-      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();renderWest();
+      $('explore-renderer-label').textContent=renderer?'WEBGL / LIVE':'SCHEMATIC';renderLog();audioUI();renderService();renderCamera();renderWest();equipment.setContext(k,visible&&!busy&&!cam,lang);
       if(window.SectorHWorld){
         window.SectorHWorld.field(options.getFacilityMode?options.getFacilityMode():'normal',lang,cam?(cameraIndex===0?'hall':'dock'):state.location);
         if(isWest(k)&&!cam)label('world-field-note',k.startsWith('aux')?'extraLiftWard':'extraWard');
@@ -442,7 +444,7 @@
       }
       const time=cameraTime(now),cameraAngles=CAMERAS.map((_,i)=>cameraYaw(i,time));
       if(cam){const c=camera();eye=c.eye.slice();yaw=cameraDirection(now);cameraAngles[cameraIndex]=yaw;pitch=c.pitch;platform=6;}
-      return {eye,yaw,pitch,lift:platform,auxLift:auxPlatform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall'),mode:window.SectorHWorld?window.SectorHWorld.number(options.getFacilityMode?options.getFacilityMode():'normal'):0};
+      return {...equipment.getScene(),eye,yaw,pitch,lift:platform,auxLift:auxPlatform,gates,time,cameraAngles,notes:state.maintenance,relay:state.logs.includes('hall'),mode:window.SectorHWorld?window.SectorHWorld.number(options.getFacilityMode?options.getFacilityMode():'normal'):0};
     }
     function draw(now){if(!renderer||!visible)return;try{if(renderer.draw(scene(now)))return;}catch(error){}renderer.dispose();renderer=null;renderFailed=true;section.dataset.renderer='fallback';feedback='fallback';renderUI();}
     function endMove(){if(!travel)return;state.location=travel.to;angle=NODES[state.location].yaw;travel=null;if(!state.visited.includes(state.location))state.visited.push(state.location);feedback='arrived';save();renderUI();}
@@ -486,9 +488,9 @@
     function setVisible(value){
       visible=!!value;section.hidden=!visible;
       if(visible){cam=false;init();renderUI();redraw();}
-      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;cameraHeld=null;stopAudio();$('explore-reset-confirm').hidden=true;}
+      else{if(raf)cancelAnimationFrame(raf);raf=0;travel=null;turning=null;cam=false;cameraHeld=null;equipment.hide();stopAudio();$('explore-reset-confirm').hidden=true;}
     }
-    function reset(){turning=null;if(travel)travel=null;state=fresh();angle=NODES.dock.yaw;cam=false;cameraHeld=null;cameraIndex=0;activeService=null;activeExtra=null;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
+    function reset(){turning=null;if(travel)travel=null;state=fresh();equipment.reset();angle=NODES.dock.yaw;cam=false;cameraHeld=null;cameraIndex=0;activeService=null;activeExtra=null;activeLog=null;reportOpen=false;feedback='resetDone';save();$('explore-reset-confirm').hidden=true;renderUI();redraw();viewport.focus({preventScroll:true});}
     $('explore-enter').addEventListener('click',options.onEnter);$('explore-exit').addEventListener('click',options.onExit);
     $('explore-prev').addEventListener('click',()=>adjacent(-1));$('explore-next').addEventListener('click',()=>adjacent(1));$('explore-left').addEventListener('click',()=>turn(-1));$('explore-right').addEventListener('click',()=>turn(1));$('explore-inspect').addEventListener('click',inspect);
     $('west-branch-button').addEventListener('click',()=>move(state.location==='hall'?'workshop':state.location==='gallery'?'signal':''));

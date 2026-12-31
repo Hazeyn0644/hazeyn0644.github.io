@@ -3,7 +3,7 @@
   'use strict';
   const V='attribute vec3 aPos;attribute vec3 aColor;attribute vec3 aNormal;attribute float aMat;uniform mat4 uVP;uniform vec3 uOffset;uniform vec2 uSpin;uniform float uAxis;varying vec3 p,c,n;varying float mat,depth;void main(){vec3 q=aPos;vec3 r=aNormal;mat2 m=mat2(uSpin.x,uSpin.y,-uSpin.y,uSpin.x);if(uAxis>.5&&uAxis<1.5){q.xy=m*q.xy;r.xy=m*r.xy;}else if(uAxis>1.5){q.xz=m*q.xz;r.xz=m*r.xz;}p=q+uOffset;c=aColor;n=r;mat=aMat;gl_Position=uVP*vec4(p,1.0);depth=gl_Position.w;}';
   const F=[
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay,panelFound,facility;',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 p,c,n;varying float mat,depth;uniform vec3 eye;uniform float tick,relay,panelFound,facility;uniform vec3 scopeSettings;',
     window.SectorHMaterials.source,
     'void main(){vec3 normal=normalize(n);float grain=hSurface(p,normal,mat,depth);',
     'float deck=p.y>5.85?6.0:0.0;float origin=p.z<12.0?3.0:(deck>0.0?17.0:15.0);float z=origin+floor((p.z-origin)/5.0+.5)*5.0;vec3 lp=vec3(0.0,deck+4.4,z)-p;if(p.x<-5.6){float lx=-9.0+floor((p.x+9.0)/5.0+.5)*5.0;lp=vec3(lx,deck+4.4,20.8)-p;}',
@@ -21,6 +21,7 @@
     'if(mat>6.5&&mat<7.5){color=mix(vec3(.99,.64,.22),vec3(.41,.91,.55),panelFound);}',
     'if(mat>7.5&&mat<9.5){color=signal*(mat<8.5?(facility==1.0?.94+.06*sin(tick*.6):.95):.78);}',
     'if(mat>9.5){color=mix(vec3(.98,.93,.72),signal,facility==1.0?.76:facility==2.0?.66:facility==4.0&&deck>0.0?.62:.14);}',
+    'if(mat>10.5&&mat<11.5){float u=clamp(.5-(p.x+12.1)/1.22,0.0,1.0);float v=(p.y-2.04)/.72;float s=scopeSettings.z+scopeSettings.y*sin(u*6.2831853*scopeSettings.x);float trace=1.0-smoothstep(.018,.035,abs(v-s*.10));float gx=1.0-smoothstep(.02,.07,abs(fract(u*8.0)-.5));float gy=1.0-smoothstep(.02,.07,abs(fract((v+.5)*6.0)-.5));color=vec3(.035,.11,.075)+max(gx,gy)*vec3(.065,.11,.07)+vec3(.45,.85,.29)*trace*.9;}',
     'vec3 beacon=vec3(3.6,3.85,23.5)-p;float amber=max(dot(normal,normalize(beacon)),0.0)*(.14+.055*sin(tick*.8))/(1.0+.20*dot(beacon,beacon));',
     'if(mat<2.5)color+=c*vec3(1.0,.56,.17)*amber;',
     'float fog=clamp((depth-10.0)/48.0,0.0,.82);gl_FragColor=vec4(mix(color,fogTint,fog),1.0);}'
@@ -157,8 +158,8 @@
     // P-06: a workbench with original oscilloscopes, patch boards, drawers and cable drums.
     B(-12,.62,24.88,6.4,1.2,1.48,P.dark,1);B(-12,1.28,24.88,6.6,.18,1.58,P.steel,1);
     for(const x of [-14.3,-12.1,-9.9]){
-      B(x,1.94,25.19,1.58,1.02,.73,P.dark,1);B(x,2.04,24.785,1.22,.72,.045,P.black,1);
-      for(let i=0;i<12;i++){
+      B(x,1.94,25.19,1.58,1.02,.73,P.dark,1);B(x,2.04,24.785,1.22,.72,.045,P.black,x===-12.1?11:1);
+      if(x!==-12.1)for(let i=0;i<12;i++){
         const y=2.03+Math.sin(i*.9+x)*.20;
         B(x-.53+i*.096,y,24.755,.09,.045,.027,P.green,9);
       }
@@ -278,7 +279,7 @@
     for(const part of parts){data.set(part,off);ranges.push([off/10,part.length/10]);off+=part.length;}
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.useProgram(program);
     for(const [n,size,offset] of [['aPos',3,0],['aColor',3,12],['aNormal',3,24],['aMat',1,36]]){const loc=gl.getAttribLocation(program,n);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,40,offset);}
-    const loc={};for(const n of ['uVP','uOffset','uSpin','uAxis','eye','tick','relay','panelFound','facility'])loc[n]=gl.getUniformLocation(program,n);
+    const loc={};for(const n of ['uVP','uOffset','uSpin','uAxis','eye','tick','relay','panelFound','facility','scopeSettings'])loc[n]=gl.getUniformLocation(program,n);
     gl.enable(gl.DEPTH_TEST);gl.clearColor(.075,.1,.082,1);
     function part(i,x,y,z,angle=0,axis=0,found=false){gl.uniform3f(loc.uOffset,x,y,z);gl.uniform2f(loc.uSpin,Math.cos(angle),Math.sin(angle));gl.uniform1f(loc.uAxis,axis);gl.uniform1f(loc.panelFound,found?1:0);gl.drawArrays(gl.TRIANGLES,...ranges[i]);}
     function draw(scene){
@@ -286,13 +287,13 @@
       const w=Math.round(Math.min(900,Math.max(280,r.width))),h=Math.round(w*r.height/r.width);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
       gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
       gl.uniformMatrix4fv(loc.uVP,false,vp(scene.eye,scene.yaw,scene.pitch||0,w/h));gl.uniform3fv(loc.eye,scene.eye);gl.uniform1f(loc.tick,scene.time||0);gl.uniform1f(loc.relay,scene.relay?1:0);
-      const mode=[0,1,2,3,4].includes(scene.mode)?scene.mode:0;gl.uniform1f(loc.facility,mode);
+      const mode=[0,1,2,3,4].includes(scene.mode)?scene.mode:0;gl.uniform1f(loc.facility,mode);gl.uniform3fv(loc.scopeSettings,scene.scope||[1,1,0]);
       part(0,0,0,0);part(2,0,scene.lift,0);part(9,-20.15,scene.auxLift||0,20.8);
       if(mode>0)part(mode===4?8:7,1.40,7.31,1.8);
       for(const [i,z,y] of [[0,12,0],[1,32,0],[2,32,6],[3,14,6]]){const open=scene.gates[i]||0;for(const s of [-1,1])part(1,s*(.77+open*1.58),y,z);}
       for(const [i,x,y] of [[4,-6.14,0],[5,-5.14,6],[6,-17.55,0],[7,-17.55,6]]){const open=scene.gates[i]||0;for(const side of [-1,1])part(1,x,y,20.8+side*(.77+open*1.58),Math.PI/2,2);}
       for(const x of [-3.4,3.4]){part(3,x,3.65,23.30);part(4,x,3.65,23.30,(scene.time||0)*[1,.24,.55,1,1][mode]*(x<0?1.65:-1.45),1);}
-      for(const x of [-14.5,-12,-9.5])for(const side of [-1,1])part(10,x+side*.48,8.08,24.54,(scene.time||0)*(side<0?.62:-.52)*[1,.22,.55,1,1][mode]+x,1);
+      for(const x of [-14.5,-12,-9.5])for(const side of [-1,1])part(10,x+side*.48,8.08,24.54,(scene.tapeActive?(scene.tapePosition||0)*1.8:(scene.time||0)*[1,.22,.55,1,1][mode])*(side<0?.62:-.52)+x,1);
       CAMERAS.forEach((c,i)=>part(5,c.eye[0],c.eye[1]+.30,c.eye[2],scene.cameraAngles[i],2));
       TERMINALS.forEach(c=>part(6,...c.pos,c.yaw,2,scene.notes.includes(c.key)));
       return gl.getError()===gl.NO_ERROR;

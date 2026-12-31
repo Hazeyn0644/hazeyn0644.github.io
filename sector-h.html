@@ -12,15 +12,17 @@
   <link rel="stylesheet" href="css/sector-h-os.css">
   <link rel="stylesheet" href="css/sector-h-director.css">
   <link rel="stylesheet" href="css/sector-h-world.css">
+  <link rel="stylesheet" href="css/sector-h-equipment.css">
   <script src="js/sector-h-world.js?v=bm12" defer></script>
   <script src="js/sector-h-materials.js" defer></script>
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
   <script src="js/sector-h-incident.js?v=bm11" defer></script>
-  <script src="js/sector-h-explore-renderer.js?v=bm12r2" defer></script>
+  <script src="js/sector-h-explore-renderer.js?v=bm13" defer></script>
   <script src="js/sector-h-expansion.js?v=bm12r2" defer></script>
-  <script src="js/sector-h-explore.js?v=bm12" defer></script>
+  <script src="js/sector-h-equipment.js" defer></script>
+  <script src="js/sector-h-explore.js?v=bm13" defer></script>
   <script src="js/sector-h-os.js" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
   <script src="js/sector-h-finale.js" defer></script>
@@ -372,6 +374,65 @@
             <button class="sh-button" id="explore-feed" type="button">CAM D-01</button>
             <button class="sh-button" id="explore-camera-hold" type="button" aria-pressed="false">Görüşü sabitle</button>
           </div>
+          <div id="equipment-launch" class="equipment-launch" hidden>
+            <div><strong data-eq-text="equipment">Araştırma ekipmanı</strong><span id="equipment-code"></span></div>
+            <button type="button" class="sh-button" id="equipment-open" aria-controls="equipment-panel" aria-expanded="false" data-eq-text="open">Cihazı aç</button>
+          </div>
+          <section id="equipment-panel" class="equipment-panel" aria-labelledby="equipment-title" hidden>
+            <header class="equipment-header">
+              <div><p data-eq-text="optional">Yerel eğitim simülasyonu · İsteğe bağlı</p><h4 id="equipment-title" tabindex="-1">Araştırma ekipmanı</h4></div>
+              <span id="equipment-status">BEKLEMEDE</span>
+              <button type="button" class="sh-button equipment-close" id="equipment-close" data-eq-text="close">Cihazı kapat</button>
+            </header>
+            <div class="equipment-body" data-eq-device="relay" hidden>
+              <p class="equipment-brief" data-eq-text="relayDesc">İki sanal test fanını dengele. Referans: A %60, B %40.</p>
+              <div class="instrument-display">
+                <div class="instrument-top"><code>FLOW / DUAL</code><span data-eq-text="relayTarget">Hedef: 100 / +20</span></div>
+                <canvas id="eq-relay-canvas" width="600" height="200" role="img" aria-label="İki sanal fanın test akışı"></canvas>
+                <div class="instrument-readouts">
+                  <div><span data-eq-text="airflow">Toplam test akışı</span><output id="eq-flow">60</output></div>
+                  <div><span data-eq-text="balance">A − B farkı</span><output id="eq-balance">0</output></div>
+                </div>
+              </div>
+              <div class="equipment-controls equipment-controls-two">
+                <div class="equipment-slider"><div><label for="eq-fan-a" data-eq-text="fanA">Test fanı A</label><output for="eq-fan-a" id="eq-fan-a-value">30%</output></div><input type="range" id="eq-fan-a" min="0" max="100" step="10" value="30"></div>
+                <div class="equipment-slider"><div><label for="eq-fan-b" data-eq-text="fanB">Test fanı B</label><output for="eq-fan-b" id="eq-fan-b-value">30%</output></div><input type="range" id="eq-fan-b" min="0" max="100" step="10" value="30"></div>
+              </div>
+              <div class="equipment-actions"><button type="button" class="sh-button sh-primary" id="eq-relay-verify" data-eq-text="verify">Doğrula</button><button type="button" class="sh-button" id="eq-relay-reset" data-eq-text="defaults">Kontrolleri sıfırla</button></div>
+              <p id="eq-relay-feedback" class="equipment-feedback" role="status" data-eq-text="idle">Testi tamamlamak için kontrolleri kullan.</p>
+            </div>
+            <div class="equipment-body" data-eq-device="scope" hidden>
+              <p class="equipment-brief" data-eq-text="scopeDesc">Referans dalgasıyla örnek sinyali eşleştir.</p>
+              <div class="instrument-display">
+                <div class="instrument-top"><code>CH1 / REF-17</code><span>1 s / WINDOW</span></div>
+                <canvas id="eq-scope-canvas" width="600" height="225" role="img" aria-label="Referans ve ayarlanabilir dalga izleri"></canvas>
+                <div class="instrument-legend"><span><i class="trace-line" aria-hidden="true"></i><span data-eq-text="trace">Canlı iz</span></span><span><i class="reference-line" aria-hidden="true"></i><span data-eq-text="reference">Referans</span></span></div>
+              </div>
+              <div class="equipment-controls">
+                <div class="equipment-slider"><div><label for="eq-hz" data-eq-text="frequency">Frekans</label><output for="eq-hz" id="eq-hz-value">1.0 Hz</output></div><input type="range" id="eq-hz" min="1" max="5" step=".5" value="1"></div>
+                <div class="equipment-slider"><div><label for="eq-amp" data-eq-text="amplitude">Genlik</label><output for="eq-amp" id="eq-amp-value">1.0 V</output></div><input type="range" id="eq-amp" min=".5" max="4" step=".5" value="1"></div>
+                <div class="equipment-slider"><div><label for="eq-offset" data-eq-text="offset">DC ofset</label><output for="eq-offset" id="eq-offset-value">0.0 V</output></div><input type="range" id="eq-offset" min="-1" max="1" step=".5" value="0"></div>
+              </div>
+              <div class="equipment-actions"><button type="button" class="sh-button sh-primary" id="eq-scope-verify" data-eq-text="verify">Doğrula</button><button type="button" class="sh-button" id="eq-hold" aria-pressed="false" data-eq-text="freeze">Taramayı durdur</button><button type="button" class="sh-button" id="eq-scope-reset" data-eq-text="defaults">Kontrolleri sıfırla</button></div>
+              <p id="eq-scope-feedback" class="equipment-feedback" role="status" data-eq-text="idle">Testi tamamlamak için kontrolleri kullan.</p>
+            </div>
+            <div class="equipment-body" data-eq-device="tape" hidden>
+              <p class="equipment-brief" data-eq-text="tapeDesc">REF-17 örneğini yakala ve doğrula.</p>
+              <div class="equipment-select"><label for="eq-tape-select" data-eq-text="tapeSelect">Bant seç</label><select id="eq-tape-select"><option value="a" data-eq-text="tapeA">T-17A · Vardiya örneği</option><option value="b" selected data-eq-text="tapeB">T-17B · Karşılaştırma</option><option value="c" data-eq-text="tapeC">T-17C · Yankı</option></select></div>
+              <div class="instrument-display">
+                <div class="instrument-top"><code id="eq-transport-state">DURDU</code><output id="eq-time" aria-live="off">00:00 / 00:12</output></div>
+                <canvas id="eq-tape-canvas" width="600" height="200" role="img" aria-label="Seçili bandın sinyal izi"></canvas>
+                <p class="tape-metadata" id="eq-tape-metadata">T-17B</p>
+                <div class="equipment-slider tape-seek"><div><label for="eq-position" data-eq-text="seek">Bant konumu</label><span data-eq-text="marker">Referans işareti: 00:06</span></div><input type="range" id="eq-position" min="0" max="12" step=".25" value="0"></div>
+                <div class="transport-actions">
+                  <button type="button" class="sh-button" id="eq-rewind" data-eq-text="rewind">Başa sar</button><button type="button" class="sh-button" id="eq-back" data-eq-text="back2">−2 sn</button><button type="button" class="sh-button sh-primary" id="eq-play" aria-pressed="false" data-eq-text="play">Oynat</button><button type="button" class="sh-button" id="eq-forward" data-eq-text="forward2">+2 sn</button>
+                </div>
+              </div>
+              <p id="eq-sample" class="equipment-sample" data-eq-text="captureEmpty">Henüz örnek yakalanmadı.</p>
+              <div class="equipment-actions"><button type="button" class="sh-button" id="eq-capture" data-eq-text="capture">Örneği yakala</button><button type="button" class="sh-button sh-primary" id="eq-tape-verify" data-eq-text="verify">Doğrula</button><button type="button" class="sh-button" id="eq-tape-reset" data-eq-text="defaults">Kontrolleri sıfırla</button></div>
+              <p id="eq-tape-feedback" class="equipment-feedback" role="status" data-eq-text="idle">Testi tamamlamak için kontrolleri kullan.</p>
+            </div>
+          </section>
           <div class="explore-object"><div class="explore-object-icon" aria-hidden="true">▣</div><div><strong id="explore-object-heading"></strong><p id="explore-object-info"></p><p id="explore-feedback" class="explore-feedback" role="status"></p></div></div>
             <div class="explore-log-reader" id="explore-log-reader" tabindex="-1" aria-live="polite"><b id="explore-log-id">LOG / STANDBY</b><p id="explore-log-content" data-exp-text="logEmpty">İlk personel kaydını bulduğunda burada okuyabilirsin.</p></div>
           <section id="explore-service" class="explore-service" aria-labelledby="explore-service-heading" hidden>
@@ -427,8 +488,20 @@
             <button class="sh-button sh-primary" type="button" id="explore-report-btn" hidden aria-expanded="false" data-exp-text="reportOpen">Saha kaydını aç</button>
             <div class="explore-report" id="explore-report" hidden><span>H-017 / SURVEY OK</span><h4 data-exp-text="reportTitle">Tesisin hafızası</h4><p data-exp-text="reportText">Dört kayıt da bulundu. Bir tesisin hafızası makinelerden değil, geride bırakılan izlerden oluşur. H-017 saha araştırması tamamlandı.</p></div>
             <button type="button" class="explore-reset-btn" id="explore-reset" data-exp-text="reset">Saha kaydını sıfırla</button>
-            <div class="explore-reset-confirm" id="explore-reset-confirm" hidden><p data-exp-text="resetConfirm">Sadece saha keşfi, personel günlükleri, bakım ve batı hattı kayıtları sıfırlansın mı?</p><button class="sh-button" id="explore-reset-yes" type="button" data-exp-text="yes">Evet</button><button class="sh-button" id="explore-reset-no" type="button" data-exp-text="no">Vazgeç</button></div>
+            <div class="explore-reset-confirm" id="explore-reset-confirm" hidden><p data-exp-text="resetConfirm">Sadece saha keşfi, personel günlükleri, bakım, batı hattı ve ekipman kayıtları sıfırlansın mı?</p><button class="sh-button" id="explore-reset-yes" type="button" data-exp-text="yes">Evet</button><button class="sh-button" id="explore-reset-no" type="button" data-exp-text="no">Vazgeç</button></div>
           </div>
+          <details id="equipment-journal" class="explore-service-journal equipment-journal">
+            <summary><span data-eq-text="journal">Ekipman testleri</span><strong id="equipment-count">0 / 3</strong></summary>
+            <div class="service-journal-body">
+              <p data-eq-text="journalHint">Üç isteğe bağlı cihaz testi. Ana görevler ve final koşulları değişmez.</p>
+              <div class="equipment-results">
+                <div data-eq-result="relay"><code>M-04</code><span data-eq-text="relay">Soğutma test konsolu</span><strong>BEKLEMEDE</strong></div>
+                <div data-eq-result="scope"><code>P-06</code><span data-eq-text="scope">Osiloskop OSC-17</span><strong>BEKLEMEDE</strong></div>
+                <div data-eq-result="tape"><code>S-09</code><span data-eq-text="tape">Manyetik bant kayıt cihazı</span><strong>BEKLEMEDE</strong></div>
+              </div>
+              <p id="equipment-complete" hidden data-eq-text="complete">Üç cihaz testi tamamlandı. H-17 ekipman kaydı korundu.</p>
+            </div>
+          </details>
           <details id="west-journal" class="explore-service-journal">
             <summary><span data-exp-text="extraJournal">Batı hattı kayıtları</span><strong id="west-count">0 / 2</strong></summary>
             <div class="service-journal-body">
@@ -592,7 +665,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM12</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM13</span></footer>
   </main>
 </body>
 </html>
