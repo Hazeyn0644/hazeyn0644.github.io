@@ -182,7 +182,7 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 
 ## Sector H — Half-Life Hayran Bölümü (BM6)
 
-`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js` ve `js/sector-h.js` ile çalışır.
+`sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js` ve `js/sector-h.js` ile çalışır.
 
 - Özgün, prosedürel düşük poligonlu WebGL modeli; harici oyun dosyası, harita, doku, oyun logosu veya motor bulunmaz. WebGL kullanılamadığında CSS görseliyle giriş çalışır.
 - 19 saniyelik isteğe bağlı transit bölümü; özgün taşıyıcı kabini, hareketli erişim kapısı, dönen türbinler, prosedürel malzemeler ve ışıklar. Rota göstergesi, atlama, hareket tercihi ve hedef terminal.
@@ -198,3 +198,8 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 - BM6: Dört özgün personel günlüğü, hepsini bulunca açılan saha raporu, klavye ve dokunmatik kontrol, TR/EN/JA. Yerel ilerleme `hazeyn-sector-h-field-survey-v1` anahtarında tutulur; BM4/BM5'e dokunmadan sıfırlanır. WebGL yoksa şematik görünümde tüm keşif ve günlük kontrolleri çalışmaya devam eder. Hareket kapalıysa durak değişimi anında gerçekleşir; sayfa gizlendiğinde görüntü döngüsü ve ses durur.
 - BM6: İsteğe bağlı özgün havalandırma/makine ambiyansı `assets/audio/sector-h/h17-field-ambience.mp3`; yapay zekâ ile oluşturulmuş, döngü dikişi için çapraz geçişli ve 11,4 saniyeye düzenlenmiş, yalnızca kullanıcı tıklamasıyla çalar; odadan ayrılırken durur.
 - Geliştirme ana daldan ayrı yürütülür.
+
+- BM7: **H/OS 98 (WS-017)** — özgün 1998 araştırma iş istasyonu. Araştırma terminalinden, gözlem kontrol odasından veya manyetik arşivden açılır. İlk girişte kısa önyükleme (atlanabilir); hareket tercihi kapalıysa doğrudan masaüstüne geçilir.
+- Çalışma alanı, sanal H: dosya yöneticisi, H-SHELL komut satırı ve kayıt monitörü; tek etkin pencere, küçült/kapat ve görev çubuğundan geri çağırma. Dosya yöneticisi ve H-SHELL aynı salt okunur sanal diski paylaşır. Komutlar: help, dir/ls, cd, type/cat, open, status, verify, ver, whoami, cls/clear. Gerçek dosya, cihaz, ağ veya kabuk erişimi yoktur.
+- STAFF ve SYS dizinlerindeki iki bakım belgesini inceleyerek gizli arşiv mührü açılır. H/OS okuma/mühür durumu, `hazeyn-sector-h-os-v1` anahtarında yerel olarak saklanır. Sıfırlama yalnızca H/OS kayıtlarını etkiler; BM4–BM6 ilerlemesi salt okunur izlenir. TR/EN/JA metinleri ve açık pencere durumu dil geçişlerinde korunur.
+- Kagurnel ve KaguraLinux proje hatıraları özgün kurgusal arşiv metinleridir. Kagurnel kaynakları gerçekten kurtarılmış değildir; sanal dosyalar gerçek proje dosyaları değildir.

@@ -9,12 +9,14 @@
   <link rel="stylesheet" href="css/sector-h-labs.css">
   <link rel="stylesheet" href="css/sector-h-incident.css">
   <link rel="stylesheet" href="css/sector-h-explore.css">
+  <link rel="stylesheet" href="css/sector-h-os.css">
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js" defer></script>
   <script src="js/sector-h-incident.js" defer></script>
   <script src="js/sector-h-explore-renderer.js" defer></script>
   <script src="js/sector-h-explore.js" defer></script>
+  <script src="js/sector-h-os.js" defer></script>
   <script src="js/sector-h.js" defer></script>
 </head>
 <body>
@@ -100,6 +102,11 @@
         <span class="explore-invite-icon" aria-hidden="true">⦿</span>
         <div><h3 id="explore-invitation-heading" data-exp-text="inviteTitle">H-17 / Saha keşfi</h3><p id="explore-invite-status" data-exp-text="inviteDesc">Servis katlarını gez, ekipmanı incele ve unutulmuş personel günlüklerini bul.</p></div>
         <button type="button" class="sh-button sh-primary" id="explore-enter" data-exp-text="enter">Tesisi keşfet</button>
+      </section>
+      <section id="os-invitation" class="os-invitation" hidden aria-labelledby="os-invite-heading">
+        <span class="os-invite-mark" aria-hidden="true">H/</span>
+        <div><h3 id="os-invite-heading">H/OS 98 · WS-017</h3><p data-os-text="invite">Yerel iş istasyonuna bağlan; dosyaları, personel kayıtlarını ve araştırma kataloğunu incele.</p></div>
+        <button class="sh-button" type="button" id="os-enter" data-os-text="enter">İş istasyonunu aç</button>
       </section>
       <div class="facility-layout">
         <aside class="facility-map" aria-labelledby="map-heading">
@@ -332,7 +339,7 @@
           <div class="explore-view-footer"><span data-exp-text="keyHint">Klavye: W/S ilerle/geri · ←/→ bak · E incele (görünüm odaktayken)</span><span id="explore-look-status" role="status"></span></div>
           <div class="explore-object"><div class="explore-object-icon" aria-hidden="true">▣</div><div><strong id="explore-object-heading"></strong><p id="explore-object-info"></p><p id="explore-feedback" class="explore-feedback" role="status"></p></div></div>
             <div class="explore-log-reader" id="explore-log-reader" tabindex="-1" aria-live="polite"><b id="explore-log-id">LOG / STANDBY</b><p id="explore-log-content" data-exp-text="logEmpty">İlk personel kaydını bulduğunda burada okuyabilirsin.</p></div>
-          <div class="explore-aux"><button class="sh-button" type="button" id="explore-camera" hidden aria-pressed="false" data-exp-text="cameraOn">Güvenlik kamerasına bağlan</button><button class="sh-button" type="button" id="explore-ambience" hidden aria-pressed="false" data-exp-text="ambienceOn">Ortam sesini aç</button><span id="explore-audio-status" role="status"></span></div>
+          <div class="explore-aux"><button class="sh-button" type="button" id="explore-os-open" hidden data-os-text="enter">İş istasyonunu aç</button><button class="sh-button" type="button" id="explore-camera" hidden aria-pressed="false" data-exp-text="cameraOn">Güvenlik kamerasına bağlan</button><button class="sh-button" type="button" id="explore-ambience" hidden aria-pressed="false" data-exp-text="ambienceOn">Ortam sesini aç</button><span id="explore-audio-status" role="status"></span></div>
         </section>
         <aside class="explore-side" aria-labelledby="explore-map-heading">
           <div class="panel-title"><h3 id="explore-map-heading" data-exp-text="map">Tesis planı</h3><span id="explore-map-floor">L-0</span></div>
@@ -370,7 +377,80 @@
       </div>
       <p class="explore-disclaimer" data-exp-text="fiction">Özgün kurgusal tesis. Hareket bağlantılı duraklar arasında gerçekleşir; gerçek cihazlara erişilmez.</p>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM6</span></footer>
+    <section class="hos-section" id="os-section" hidden aria-labelledby="os-title">
+      <div class="status-strip hos-status"><span class="online-light" aria-hidden="true"></span><span data-os-text="stationStatus">YEREL İŞ İSTASYONU</span><span class="status-code">WS-017 / H-17</span></div>
+      <div class="hos-header">
+        <div class="hos-identity"><div class="hos-logo" aria-hidden="true">H<span>/</span></div><div><p class="terminal-kicker">SECTOR H COMPUTING DIVISION</p><h2 id="os-title" tabindex="-1">H/OS <span>98</span></h2><p data-os-text="subtitle">Araştırma iş istasyonu · Build 9817</p></div></div>
+        <button class="sh-button" id="os-exit" type="button" data-os-text="back">Araştırma arşivine dön</button>
+      </div>
+      <div id="os-boot" class="hos-boot" hidden>
+        <div class="hos-boot-mark" aria-hidden="true">H/OS</div>
+        <p>WORKSTATION 017 / BUILD 9817</p>
+        <ul id="os-boot-lines"><li data-os-text="bootMem">Sanal bellek denetimi</li><li data-os-text="bootDisk">H: arşiv diski bağlanıyor</li><li data-os-text="bootSession">H-017 yerel oturumu</li></ul>
+        <progress id="os-boot-progress" value="0" max="3" aria-label="Önyükleme ilerlemesi"></progress>
+        <button type="button" class="hos-btn" id="os-skip-boot" data-os-text="skipBoot">Masaüstüne geç</button>
+      </div>
+      <div class="hos-shell" id="os-desktop">
+        <div class="hos-session"><div><span class="hos-led" aria-hidden="true"></span><b>H-017</b> <span data-os-text="guest">Ziyaretçi oturumu</span></div><span class="hos-mono">H:\ · LOCAL / OFFLINE</span></div>
+        <div class="hos-desktop">
+          <nav class="hos-launcher" aria-label="Uygulamalar">
+            <button class="hos-app" type="button" data-os-app="home" aria-pressed="true"><span class="hos-glyph hos-glyph-home" aria-hidden="true"><i></i></span><span data-os-text="home">Çalışma alanı</span></button>
+            <button class="hos-app" type="button" data-os-app="files" aria-pressed="false"><span class="hos-glyph hos-glyph-folder" aria-hidden="true"><i></i></span><span data-os-text="files">Dosyalar</span></button>
+            <button class="hos-app" type="button" data-os-app="cli" aria-pressed="false"><span class="hos-glyph hos-glyph-cli" aria-hidden="true">&gt;_</span><span data-os-text="cli">Komut satırı</span></button>
+            <button class="hos-app" type="button" data-os-app="archive" aria-pressed="false"><span class="hos-glyph hos-glyph-archive" aria-hidden="true"><i></i><i></i><i></i></span><span data-os-text="archive">Kayıt monitörü</span></button>
+          </nav>
+          <div id="os-wallpaper" class="hos-wallpaper" hidden><div class="hos-wall-logo" aria-hidden="true">H/</div><strong>H/OS 98</strong><p data-os-text="selectApp">Bir uygulama seç.</p></div>
+          <section class="hos-window" id="os-window" aria-labelledby="os-window-title">
+            <header class="hos-titlebar"><div><span class="hos-title-indicator" aria-hidden="true"></span><h3 id="os-window-title" tabindex="-1">Çalışma alanı</h3></div><div class="hos-window-actions"><button aria-label="Küçült" class="hos-window-button" id="os-minimize" type="button">−</button><button aria-label="Kapat" class="hos-window-button" id="os-close" type="button">×</button></div></header>
+            <div class="hos-window-content">
+              <section data-os-panel="home" class="hos-panel hos-home">
+                <div class="hos-welcome"><div class="hos-welcome-logo" aria-hidden="true">H<span>/</span><small>98</small></div><div><h4 data-os-text="welcome">Hoş geldin, H-017.</h4><p data-os-text="welcomeDesc">Arşiv ortamı kullanıma hazır. Personel dosyalarını oku, bakım komutlarını dene ve yerel kayıtları koru.</p></div></div>
+                <div class="hos-home-actions">
+                  <button type="button" class="hos-home-action" data-os-launch="files"><span class="hos-glyph hos-glyph-folder" aria-hidden="true"><i></i></span><span><b data-os-text="files">Dosyalar</b><small data-os-text="filesDesc">H: diskini incele</small></span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="hos-home-action" data-os-launch="cli"><span class="hos-glyph hos-glyph-cli" aria-hidden="true">&gt;_</span><span><b data-os-text="cli">Komut satırı</b><small data-os-text="cliDesc">Yerel H-SHELL komutları</small></span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="hos-home-action" data-os-launch="archive"><span class="hos-glyph hos-glyph-archive" aria-hidden="true"><i></i><i></i><i></i></span><span><b data-os-text="archive">Kayıt monitörü</b><small data-os-text="archiveDesc">Araştırma ilerlemesi ve kurtarma</small></span><span aria-hidden="true">›</span></button>
+                </div>
+                <div class="hos-system"><h4 data-os-text="system">Sistem bilgisi</h4><dl><div><dt data-os-text="kernel">Çekirdek</dt><dd>H-KERNEL 0.98</dd></div><div><dt data-os-text="memory">Bellek</dt><dd>32 MiB / SIM</dd></div><div><dt data-os-text="disk">Disk</dt><dd>H: / HFS-98 / SIM</dd></div><div><dt data-os-text="network">Bağlantı</dt><dd data-os-text="offline">Yerel / ağ yok</dd></div></dl></div>
+                <div class="hos-note"><b data-os-text="noteTitle">Bakım notu</b><p data-os-text="noteDesc">PUBLIC içindeki START.TXT dosyasından başla. Gerçek bilgisayarında hiçbir değişiklik yapılmaz.</p><button class="hos-btn" type="button" id="os-start-file">START.TXT →</button></div>
+              </section>
+              <section data-os-panel="files" class="hos-panel hos-files" hidden aria-label="Dosya yöneticisi">
+                <div class="hos-file-toolbar"><button class="hos-btn" id="os-file-back" type="button" data-os-text="fileBack">‹ Geri</button><button class="hos-btn" id="os-file-up" type="button" data-os-text="fileUp">↑ Üst dizin</button><span class="hos-path" id="os-path">H:\</span></div>
+                <div class="hos-file-grid"><nav class="hos-folder-tree" aria-label="Dizinler"><b data-os-text="diskTree">H: / DİZİNLER</b><button type="button" data-os-folder="/">▣ H:</button><button type="button" data-os-folder="/PUBLIC">▸ PUBLIC</button><button type="button" data-os-folder="/STAFF">▸ STAFF</button><button type="button" data-os-folder="/SYS">▸ SYS</button><button type="button" data-os-folder="/ARCHIVE">▸ ARCHIVE</button><button type="button" id="os-sealed-tree" data-os-folder="/ARCHIVE/SEALED">▸ SEALED</button></nav>
+                  <div class="hos-file-list-wrap"><div class="hos-file-col"><span data-os-text="filename">Ad</span><span data-os-text="filetype">Tür</span></div><div id="os-file-list" class="hos-file-list"></div></div>
+                </div>
+                <article class="hos-reader" id="os-file-reader" hidden aria-labelledby="os-file-name"><div class="hos-reader-head"><h4 id="os-file-name" tabindex="-1"></h4><button type="button" class="hos-btn" id="os-file-close" data-os-text="closeFile">Kapat</button></div><pre id="os-file-content" tabindex="0"></pre></article>
+                <p class="hos-file-status" id="os-file-status" role="status"></p>
+              </section>
+              <section data-os-panel="cli" class="hos-panel hos-cli" hidden aria-label="Komut satırı">
+                <div class="hos-terminal-header"><span>H-SHELL / 0.98</span><span data-os-text="offline">Yerel / ağ yok</span></div>
+                <div id="os-cli-output" class="hos-cli-output" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+                <form class="hos-cli-form" id="os-cli-form"><label for="os-cli-input" id="os-cli-prompt">H:\&gt;</label><input id="os-cli-input" type="text" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="help" aria-label="Komut"><button class="hos-btn" type="submit" data-os-text="run">Çalıştır</button></form>
+                <div class="hos-cli-shortcuts"><button type="button" class="hos-btn" data-os-command="help">help</button><button type="button" class="hos-btn" data-os-command="dir">dir</button><button type="button" class="hos-btn" data-os-command="status">status</button><button type="button" class="hos-btn" data-os-command="cd ..">cd ..</button><button type="button" class="hos-btn" data-os-command="cls">cls</button></div>
+                <p class="hos-cli-hint" data-os-text="cliHint">Yalnızca bu simülasyonun komutları çalışır. Geçmiş için ↑/↓ tuşlarını kullan.</p>
+              </section>
+              <section data-os-panel="archive" class="hos-panel hos-archive" hidden aria-label="Kayıt monitörü">
+                <div class="hos-monitor-header"><div><span>H-017 / LOCAL INDEX</span><h4 data-os-text="monitorTitle">Araştırma kayıtları</h4></div><button class="hos-btn" type="button" id="os-refresh" data-os-text="refresh">Yenile</button></div>
+                <div class="hos-meter-list">
+                  <div><b data-os-text="research">Laboratuvar görevleri</b><strong id="os-research-count">0 / 4</strong><progress id="os-research-progress" max="4" value="0" aria-label="Laboratuvar görevleri"></progress></div>
+                  <div><b data-os-text="incidents">Olay sonuçları</b><strong id="os-incident-count">0 / 2</strong><progress id="os-incident-progress" max="2" value="0" aria-label="Olay sonuçları"></progress></div>
+                  <div><b data-os-text="fieldLogs">Saha günlükleri</b><strong id="os-field-count">0 / 4</strong><progress id="os-field-progress" max="4" value="0" aria-label="Saha günlükleri"></progress></div>
+                </div>
+                <p id="os-annex-status" class="hos-annex-status" role="status"></p>
+                <div class="hos-recovery"><div class="hos-recovery-title"><span aria-hidden="true">▣</span><div><h4 data-os-text="recovery">Mühürlü arşiv</h4><p id="os-recovery-status" data-os-text="sealed">KİLİTLİ / SEALED</p></div></div><p data-os-text="recoveryDesc">İki yerel bakım kaydını oku. Parçaları birleştirerek kurgusal arşiv mührünü doğrula.</p><div class="hos-clues"><span id="os-clue-staff">STAFF/SHIFT17.LOG · —</span><span id="os-clue-sys">SYS/RECOVERY.INI · —</span></div>
+                  <form class="hos-code-form" id="os-code-form"><label for="os-code" data-os-text="codeLabel">Kurtarma ifadesi</label><div><input id="os-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXX"><button class="hos-btn hos-accent" type="submit" data-os-text="verify">Doğrula</button></div></form>
+                  <p id="os-code-feedback" role="status"></p><button class="hos-btn hos-accent" type="button" id="os-open-sealed" hidden data-os-text="openSealed">Mühürlü dosyaları aç</button>
+                  <p id="os-secret-count" class="hos-secret-count" hidden></p><p id="os-secret-finish" class="hos-secret-finish" hidden data-os-text="secretFinish">Arşiv koruma kaydı tamamlandı. İki proje hatırası da okundu.</p>
+                </div>
+                <button type="button" class="hos-reset" id="os-reset" data-os-text="reset">H/OS keşif kaydını sıfırla</button><div id="os-reset-confirm" class="hos-reset-confirm" hidden><p data-os-text="resetConfirm">Yalnızca H/OS keşfi ve sanal mühür sıfırlansın mı?</p><button class="hos-btn" type="button" id="os-reset-yes" data-os-text="yes">Evet</button><button class="hos-btn" type="button" id="os-reset-no" data-os-text="no">Vazgeç</button></div>
+              </section>
+            </div>
+          </section>
+        </div>
+        <div class="hos-taskbar"><button class="hos-task-home" type="button" id="os-show-desktop" data-os-text="desktop">Masaüstü</button><div id="os-task-list" class="hos-tasks" aria-label="Açık uygulamalar"><button type="button" data-os-task="home" aria-pressed="true" data-os-text="home">Çalışma alanı</button><button type="button" data-os-task="files" hidden data-os-text="files">Dosyalar</button><button type="button" data-os-task="cli" hidden data-os-text="cli">Komut satırı</button><button type="button" data-os-task="archive" hidden data-os-text="archive">Kayıt monitörü</button></div><span class="hos-tray">● H-017</span></div>
+      </div>
+      <p class="hos-disclaimer" data-os-text="fiction">H/OS 98 özgün bir tarayıcı simülasyonudur. Sanal dosyalar gerçek cihazınızda bulunmaz; gerçek komutlar çalıştırılmaz.</p>
+    </section>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM7</span></footer>
   </main>
 </body>
 </html>

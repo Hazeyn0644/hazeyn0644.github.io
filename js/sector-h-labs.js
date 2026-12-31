@@ -237,7 +237,7 @@
       }
       var drift=run?time*2:0;trace(3,drift+.75,22,'#7ab78b');trace(1.5+v.a*.25,drift+v.b*.25,38-v.c*2,locked?'#cbeac1':'#edb46e');
     }
-    translate(lang);return {select:select,translate:translate};
+    translate(lang);return {select:select,translate:translate,getRecord:function(){return {count:completed.size};}};
   }
   window.SectorHLabs={create:create};
 })();

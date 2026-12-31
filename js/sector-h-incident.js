@@ -468,7 +468,7 @@
     $('incident-sound').hidden=false;$('incident-sound-status').hidden=false;
     document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stopSound();});
     window.addEventListener('pagehide',function(){if(playing)stopSound();});
-    translate(lang);return {translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;}};
+    translate(lang);return {translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;},getRecord:function(){return {count:state.endings.length,annex:state.annex};}};
   }
   window.SectorHIncident={create:create};
 })();
