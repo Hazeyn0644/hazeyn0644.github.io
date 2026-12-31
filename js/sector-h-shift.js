@@ -47,7 +47,7 @@
     const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
     let state=load(),lang=Object.hasOwn(WORDS,options.lang)?options.lang:'tr',phase='ready',expanded=false,confirming=false;
     const t=k=>WORDS[lang][k]||WORDS.tr[k]||k, write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;}, set=(id,k)=>write(id,t(k)), fmt=(k,vars)=>t(k).replace(/\{(\w+)\}/g,(_,key)=>vars[key]||'—');
-    const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){/* session only */}};
+    const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){/* session only */}options.onStatusChange?.();};
     const status=()=>{const raw=options.getRecord()||{};return {evidence:clean(raw),location:Object.hasOwn(codes,raw.location)?raw.location:'dock',cam:raw.cam===true,busy:raw.busy===true};};
     function assignment(r){
       const lab=LABS.find(k=>!r.labs.includes(k));if(lab)return {phase:'terminal',group:'lab',sector:lab,key:'labNext',vars:{code:lab.toUpperCase()}};
@@ -109,7 +109,7 @@
     $('shift-reset-no').addEventListener('click',()=>{confirming=false;render();$('shift-reset').focus();});
     $('shift-reset-yes').addEventListener('click',()=>{state={accepted:false,alias:'',report:null};confirming=false;$('shift-alias').value='';save();if(phase!=='terminal')expanded=false;render();if(phase==='terminal')$('shift-alias').focus();else $('director-strip').querySelector('input').focus({preventScroll:true});});
     translate(lang);
-    return {translate,update:render,enter(next){phase=next;expanded=false;confirming=false;render();}};
+    return {translate,update:render,isSealed:()=>!!state.report,enter(next){phase=next;expanded=false;confirming=false;render();}};
   }
   window.SectorHShift={create};
 })();

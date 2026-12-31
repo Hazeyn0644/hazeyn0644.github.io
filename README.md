@@ -180,7 +180,7 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM14)
+## Sector H — Half-Life Hayran Bölümü (BM15)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -233,3 +233,6 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 - BM14 — **The Research Shift / SHIFT-17:** isteğe bağlı personel görev kartı, 6 görev grubu ve 17 zorunlu kanıt. Dört laboratuvar referansı, bir olay sonucu, dört personel günlüğü, iki batı hattı notu ve üç cihaz mührü, iki H/OS SEALED dosyası ve bir TX-98 sonucu. Önceden kazanılmış kayıtlar sayılır; grup sırası zorunlu değildir. Bakım kayıtları, ikinci olay sonucu, H-00 ve ek final sonuçları bonus kanıtlardır.
 - Vardiya kartı mevcut denetleyicilerin doğrulanmış kayıtlarını salt okunur olarak takip eder. Araştırma terminalindeki görev düğmesi uygun bölüme yönlendirir; saha rotasında bağlı bir sonraki durağı gösterir, ışınlanma veya yeni geçiş kilidi yoktur. Mobil kart kapatılabilir. Türkçe, İngilizce, Japonca ve düşük hareket tercihi korunur.
 - Yerel `hazeyn-sector-h-shift-v1` kaydı yalnızca isteğe bağlı en fazla 32 karakterlik rumuzu, kabul durumunu ve mühürlenmiş raporun kanıt anlık görüntüsünü saklar. Mühür 17/17 koşulunda kullanıcı tarafından oluşturulur; rapor seçili dilde UTF-8/BOM metin dosyası olarak indirilebilir. Gerçek personel kimliği veya kriptografik imza değildir. Görevler daha sonra sıfırlansa bile tarihsel rapor korunur. Vardiyayı sıfırlamak diğer kayıtları silmez. Yeni görsel, ses veya harici bağımlılık yoktur.
+
+- BM15 — **Environmental Storytelling:** on durağa özgü, tesisin beş olay durumuna ve mühürlü vardiya raporuna tepki veren metin anons hattı. Altı ana odada ayrı, salt okunur duvar terminalleri: yerel kayıt veya eğitim mührü durumu ve özgün personel notları. Geçişte ve CCTV modunda yerel terminal kapatılır; şema modunda da çalışır. TR/EN/JA desteklenir.
+- Altı özgün prosedürel WebGL pano, ortam durumuyla değişen tarama göstergesi ve vardiya devir lambası eklenmiştir. Mühürlü rapor yeşil devir lambasıyla gösterilir; olay durumu ve erişim kuralları değişmez. Hareket kapalıyken raster sabittir. Yeni kayıt anahtarı, zorunlu görev, ses dosyası veya harici varlık eklenmemiştir.

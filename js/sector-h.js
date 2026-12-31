@@ -76,6 +76,7 @@
     facilityMode=window.SectorHWorld?window.SectorHWorld.normalize(next):'normal';
     if(window.SectorHWorld)window.SectorHWorld.global(facilityMode,lang);
     updateShift();
+    if(exploreController)exploreController.refreshEnvironment();
   }
   var PA_CUES=[{from:.0,to:6.8,key:'paDeparture'},{from:6.8,to:10.5,key:'paExchange'},{from:10.5,to:15,key:'paDocking'},{from:15,to:19,key:'paGate'}];
   function renderAudioState(state){
@@ -246,7 +247,7 @@
     if(phase!=='explore')return;
     setPhase('terminal');selectSector(selected);$('explore-enter').focus({preventScroll:true});$('explore-invitation').scrollIntoView({block:'nearest',behavior:'instant'});
   }
-  if(window.SectorHExplore)exploreController=window.SectorHExplore.create({lang:lang,motion:motion,audioReady:true,onUpdate:updateShift,onExit:leaveExplore,onEnter:openExplore,getFacilityMode:function(){return facilityMode;},getVolume:function(){return audioState?audioState.volume:55;}});
+  if(window.SectorHExplore)exploreController=window.SectorHExplore.create({lang:lang,motion:motion,audioReady:true,onUpdate:updateShift,isShiftSealed:function(){return !!(shiftController&&shiftController.isSealed());},onExit:leaveExplore,onEnter:openExplore,getFacilityMode:function(){return facilityMode;},getVolume:function(){return audioState?audioState.volume:55;}});
   if(window.SectorHIncident)incidentController=window.SectorHIncident.create({lang:lang,motion:motion,onExit:leaveIncident,onEnter:openIncident,onModeChange:syncFacilityMode,getVolume:function(){return audioState?audioState.volume:55;}});
   if(window.SectorHLabs)labController=window.SectorHLabs.create({lang:lang,motion:motion,onProgress:function(count){if(incidentController)incidentController.setUnlocked(count===4);updateShift();}});
   function openOS(){
@@ -277,7 +278,7 @@
     return {labs:labs.count,incident:inc.count,annex:inc.annex,field:field.count,os:os.count};
   }});
   function updateShift(){if(shiftController)shiftController.update();}
-  if(window.SectorHShift)shiftController=window.SectorHShift.create({lang:lang,getRecord:function(){
+  if(window.SectorHShift)shiftController=window.SectorHShift.create({lang:lang,onStatusChange:function(){if(exploreController)exploreController.refreshEnvironment();},getRecord:function(){
     var labs=labController?labController.getRecord():{},inc=incidentController?incidentController.getRecord():{},field=exploreController?exploreController.getRecord():{},os=osController?osController.getRecord():{},final=finalController?finalController.getRecord():{};
     return {labs:labs.completed,endings:inc.endings,annex:inc.annex,logs:field.logs,west:field.west,equipment:field.equipment,maintenance:field.maintenance,location:field.location,cam:field.cam,busy:field.busy,files:os.files,finals:final.routes,mode:facilityMode};
   },navigate:function(a){

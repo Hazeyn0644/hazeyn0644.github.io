@@ -19,17 +19,19 @@
   <script src="js/sector-h-audio.js" defer></script>
   <script src="js/sector-h-labs.js?v=bm14" defer></script>
   <script src="js/sector-h-incident.js?v=bm14" defer></script>
-  <script src="js/sector-h-explore-renderer.js?v=bm13" defer></script>
+  <script src="js/sector-h-explore-renderer.js?v=bm15" defer></script>
   <script src="js/sector-h-expansion.js?v=bm12r2" defer></script>
   <script src="js/sector-h-equipment.js" defer></script>
-  <script src="js/sector-h-explore.js?v=bm14" defer></script>
+  <link rel="stylesheet" href="css/sector-h-environment.css">
+  <script src="js/sector-h-environment.js?v=bm15" defer></script>
+  <script src="js/sector-h-explore.js?v=bm15" defer></script>
   <script src="js/sector-h-os.js?v=bm14" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
   <script src="js/sector-h-finale.js?v=bm14" defer></script>
   <script src="js/sector-h-director.js" defer></script>
   <link rel="stylesheet" href="css/sector-h-shift.css">
-  <script src="js/sector-h-shift.js?v=bm14" defer></script>
-  <script src="js/sector-h.js?v=bm14" defer></script>
+  <script src="js/sector-h-shift.js?v=bm15" defer></script>
+  <script src="js/sector-h.js?v=bm15" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#facility-main" data-sh-text="skipMain">İçeriğe atla</a>
@@ -422,6 +424,18 @@
             <dl><div><dt id="world-light-label">Aydınlatma</dt><dd id="world-light">Normal</dd></div><div><dt id="world-archive-label">Arşiv hattı</dt><dd id="world-archive">Çevrimiçi</dd></div><div><dt id="world-cooling-label">Havalandırma</dt><dd id="world-cooling">Normal devir</dd></div></dl>
             <p id="world-field-note"></p>
           </section>
+          <section class="field-environment" id="field-environment" hidden aria-labelledby="env-pa-label" data-sealed="false">
+            <div class="env-top"><span class="env-pa-label"><i class="env-pa-lamp" aria-hidden="true"></i><span id="env-pa-label">Tesis anons hattı</span></span><code id="env-code">PA / H-17</code></div>
+            <p class="env-pa-message" id="env-pa-message" role="status"></p>
+            <div class="env-actions"><span class="env-handover"><i class="env-handover-lamp" aria-hidden="true"></i><span id="env-handover"></span></span><button class="sh-button" type="button" id="env-open" aria-controls="env-terminal" aria-expanded="false" hidden>Duvar terminalini aç</button></div>
+            <section class="env-terminal" id="env-terminal" aria-labelledby="env-title" hidden>
+              <header class="env-terminal-head"><div><code id="env-subtitle">D-01</code><h4 id="env-title" tabindex="-1">Yerel bilgi terminali</h4></div></header>
+              <div class="env-terminal-nav"><button class="sh-button" type="button" id="env-status-btn" aria-pressed="true" aria-controls="env-status-view">Durum</button><button class="sh-button" type="button" id="env-memo-btn" aria-pressed="false" aria-controls="env-memo-view">Personel notu</button></div>
+              <div class="env-screen" id="env-status-view"><div class="env-readout"><span id="env-readout-label"></span><strong id="env-readout-value"></strong></div><p id="env-line"></p></div>
+              <div class="env-screen" id="env-memo-view" hidden><code id="env-memo-author"></code><p id="env-memo-text"></p></div>
+              <small class="env-readonly" id="env-readonly">Salt okunur · Kurgusal tesis verisi</small>
+            </section>
+          </section>
           <div id="explore-camera-tools" class="explore-camera-tools" hidden>
             <div><strong id="explore-camera-label">CAM M-04</strong><span id="explore-camera-state" role="status"></span></div>
             <button class="sh-button" id="explore-feed" type="button">CAM D-01</button>
@@ -718,7 +732,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM14</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM15</span></footer>
   </main>
 </body>
 </html>
