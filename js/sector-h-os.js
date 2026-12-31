@@ -323,7 +323,7 @@
     const blocked=p=>secret(p)&&!state.unlocked;
     const record=()=>{const r=options.getRecord();return {research:Math.max(0,Math.min(4,Number(r.research)||0)),incidents:Math.max(0,Math.min(2,Number(r.incidents)||0)),fieldLogs:Math.max(0,Math.min(4,Number(r.field)||0)),annex:r.annex===true};};
     const children=p=>DIRS.filter(d=>d!=='/'&&parent(d)===p).concat(Object.keys(FILES).filter(f=>parent(f)===p&&!blocked(f)));
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){/* session only */}}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){/* session only */}options.onUpdate?.();}
     function readFile(p){if(!state.read.includes(p)){state.read.push(p);save();}}
     function fileText(p){
       const key=FILES[p],r=record();
@@ -477,7 +477,7 @@
     $('os-reset-no').addEventListener('click',()=>{$('os-reset-confirm').hidden=true;$('os-reset').focus();});
     $('os-reset-yes').addEventListener('click',reset);
     logs=[{lines:[msg('shellWelcome')]}];translate(lang);$('os-invitation').hidden=false;
-    return {translate,setVisible,getRecord:()=>({count:state.unlocked?state.read.filter(secret).length:0})};
+    return {translate,setVisible,getRecord:()=>({count:state.unlocked?state.read.filter(secret).length:0,files:state.unlocked?state.read.filter(secret):[]})};
   }
   window.SectorHOS={create};
 })();

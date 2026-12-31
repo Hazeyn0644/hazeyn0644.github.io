@@ -475,7 +475,7 @@
     $('incident-sound').hidden=false;$('incident-sound-status').hidden=false;
     document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stopSound();});
     window.addEventListener('pagehide',function(){if(playing)stopSound();});
-    translate(lang);notifyMode();return {setVolume:function(v){if(media)media.volume=v/100;if(playing){soundState=v===0?'audioQuiet':'audioPlaying';renderAudio();}else if(v>0&&soundState==='audioQuiet'){soundState='audioReady';renderAudio();}},translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;},getRecord:function(){return {count:state.endings.length,annex:state.annex};}};
+    translate(lang);notifyMode();return {setVolume:function(v){if(media)media.volume=v/100;if(playing){soundState=v===0?'audioQuiet':'audioPlaying';renderAudio();}else if(v>0&&soundState==='audioQuiet'){soundState='audioReady';renderAudio();}},translate:translate,setVisible:setVisible,setUnlocked:setUnlocked,isUnlocked:function(){return unlocked;},getRecord:function(){return {count:state.endings.length,annex:state.annex,endings:state.endings.slice()};}};
   }
   window.SectorHIncident={create:create};
 })();

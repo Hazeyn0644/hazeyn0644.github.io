@@ -17,17 +17,19 @@
   <script src="js/sector-h-materials.js" defer></script>
   <script src="js/sector-h-renderer.js" defer></script>
   <script src="js/sector-h-audio.js" defer></script>
-  <script src="js/sector-h-labs.js" defer></script>
-  <script src="js/sector-h-incident.js?v=bm11" defer></script>
+  <script src="js/sector-h-labs.js?v=bm14" defer></script>
+  <script src="js/sector-h-incident.js?v=bm14" defer></script>
   <script src="js/sector-h-explore-renderer.js?v=bm13" defer></script>
   <script src="js/sector-h-expansion.js?v=bm12r2" defer></script>
   <script src="js/sector-h-equipment.js" defer></script>
-  <script src="js/sector-h-explore.js?v=bm13" defer></script>
-  <script src="js/sector-h-os.js" defer></script>
+  <script src="js/sector-h-explore.js?v=bm14" defer></script>
+  <script src="js/sector-h-os.js?v=bm14" defer></script>
   <link rel="stylesheet" href="css/sector-h-finale.css">
-  <script src="js/sector-h-finale.js" defer></script>
+  <script src="js/sector-h-finale.js?v=bm14" defer></script>
   <script src="js/sector-h-director.js" defer></script>
-  <script src="js/sector-h.js?v=bm11" defer></script>
+  <link rel="stylesheet" href="css/sector-h-shift.css">
+  <script src="js/sector-h-shift.js?v=bm14" defer></script>
+  <script src="js/sector-h.js?v=bm14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#facility-main" data-sh-text="skipMain">İçeriğe atla</a>
@@ -48,6 +50,57 @@
       <div class="director-volume"><label for="sector-audio-volume" id="director-volume-label">Tesis ses seviyesi</label><input type="range" id="sector-audio-volume" min="0" max="100" value="55" step="5"><output id="sector-audio-value" for="sector-audio-volume">55%</output><button type="button" id="director-mute" class="sh-button" aria-pressed="false">Sessize al</button></div>
     </div>
     <div id="director-cut" class="director-cut" aria-hidden="true"><div class="director-cut-card"><code id="director-cut-code"></code><strong id="director-cut-name"></strong></div></div>
+    <section id="shift-desk" class="shift-desk" hidden aria-labelledby="shift-strip-title">
+      <div class="shift-strip">
+        <div class="shift-id-mark" aria-hidden="true">H<span>17</span></div>
+        <div class="shift-strip-content"><strong id="shift-strip-title">Araştırma vardiyası</strong><span id="shift-strip-status">H-017 için isteğe bağlı çalışma emri</span></div>
+        <button class="sh-button" type="button" id="shift-toggle" aria-controls="shift-panel" aria-expanded="false">Vardiya kartı</button>
+      </div>
+      <div class="shift-panel" id="shift-panel" hidden>
+        <header class="shift-panel-header"><div><p class="terminal-kicker">H-017 / SHIFT-17</p><h2 id="shift-heading" tabindex="-1" data-shift-text="card">PERSONEL GÖREV KARTI</h2></div><span class="shift-personnel-tag">SECTOR H</span></header>
+        <div id="shift-enrol" class="shift-enrol">
+          <p data-shift-text="intro">Tesisin kayıtlarını ve cihazlarını tek bir araştırma dosyasında birleştir. Önceki tamamlanmış görevler sayılır.</p>
+          <label for="shift-alias" data-shift-text="alias">Operatör rumuzu (isteğe bağlı)</label><input id="shift-alias" autocomplete="off" maxlength="32" type="text" placeholder="H-017">
+          <p class="shift-small" data-shift-text="local">Rumuz ve vardiya kaydı yalnızca bu tarayıcıda kalır.</p>
+          <button type="button" class="sh-button sh-primary" id="shift-accept" data-shift-text="enrol">Vardiyayı kabul et</button>
+        </div>
+        <div id="shift-work" hidden>
+          <div class="shift-dashboard">
+            <div class="shift-person"><span data-shift-text="person">Operatör</span><strong id="shift-person">H-017</strong></div>
+            <div><span data-shift-text="stages">Görev grupları</span><output id="shift-count">0 / 6</output></div>
+            <div><span data-shift-text="checks">Kanıtlar</span><output id="shift-evidence">0 / 17</output></div>
+            <progress id="shift-progress" max="17" value="0" aria-label="Kanıtlar"></progress>
+          </div>
+          <section class="shift-assignment" aria-labelledby="shift-current-heading">
+            <h3 id="shift-current-heading" data-shift-text="current">Sıradaki çalışma</h3>
+            <p id="shift-next" role="status" aria-live="polite"></p>
+            <p id="shift-return-hint" class="shift-small" hidden data-shift-text="return">Araştırma arşivine dön.</p>
+            <div class="shift-actions"><button class="sh-button sh-primary" type="button" id="shift-go" data-shift-text="route" hidden>Görev konumuna geç</button><button class="sh-button" type="button" id="shift-continue" data-shift-text="compact">Kartı kapatıp çalışmaya devam et</button></div>
+          </section>
+          <ol class="shift-task-list" aria-label="SHIFT-17">
+                <li id="shift-task-lab" data-state="pending"><div class="shift-task-top"><code>A / B / C / X</code><output>0 / 4</output></div><strong data-shift-text="lab">Laboratuvar referansları</strong><p data-shift-text="labInfo">Dört araştırma görevi.</p><span class="shift-result">BEKLEMEDE</span></li>
+                <li id="shift-task-inc" data-state="pending"><div class="shift-task-top"><code>H-17 / CTRL</code><output>0 / 1</output></div><strong data-shift-text="inc">Olay çözümü</strong><p data-shift-text="incInfo">En az bir arşiv kararı.</p><span class="shift-result">BEKLEMEDE</span></li>
+                <li id="shift-task-field" data-state="pending"><div class="shift-task-top"><code>D-01 / M-08</code><output>0 / 4</output></div><strong data-shift-text="field">Personel günlükleri</strong><p data-shift-text="fieldInfo">Dört personel günlüğü.</p><span class="shift-result">BEKLEMEDE</span></li>
+                <li id="shift-task-west" data-state="pending"><div class="shift-task-top"><code>M-04 / P-06 / S-09</code><output>0 / 5</output></div><strong data-shift-text="west">Batı hattı ve ekipmanlar</strong><p data-shift-text="westInfo">İki not, üç cihaz mührü.</p><span class="shift-result">BEKLEMEDE</span></li>
+                <li id="shift-task-os" data-state="pending"><div class="shift-task-top"><code>WS-017</code><output>0 / 2</output></div><strong data-shift-text="os">H/OS arşiv mühürleri</strong><p data-shift-text="osInfo">İki SEALED proje dosyası.</p><span class="shift-result">BEKLEMEDE</span></li>
+                <li id="shift-task-final" data-state="pending"><div class="shift-task-top"><code>TX-98</code><output>0 / 1</output></div><strong data-shift-text="final">Son aktarım</strong><p data-shift-text="finalInfo">Bir aktarım sonucu.</p><span class="shift-result">BEKLEMEDE</span></li>
+          </ol>
+          <section class="shift-bonus" aria-labelledby="shift-bonus-heading">
+            <h3 id="shift-bonus-heading" data-shift-text="bonus">Ek arşiv kanıtları</h3>
+            <dl><div><dt data-shift-text="maintenance">Bakım kayıtları</dt><dd id="shift-maintenance">0 / 4</dd></div><div><dt data-shift-text="allEndings">Olay sonuçları</dt><dd id="shift-endings">0 / 2</dd></div><div><dt data-shift-text="annex">H-00 kaydı</dt><dd id="shift-annex">Yok</dd></div><div><dt data-shift-text="finals">Aktarım sonuçları</dt><dd id="shift-finals">0 / 3</dd></div></dl>
+          </section>
+          <section id="shift-seal-box" class="shift-seal-box" hidden>
+            <p data-shift-text="sealHint">Mevcut kanıtların bir anlık kopyasını arşivle.</p><button type="button" class="sh-button sh-primary" id="shift-seal" data-shift-text="seal">Vardiya raporunu mühürle</button>
+          </section>
+          <section id="shift-report" class="shift-report" hidden aria-labelledby="shift-report-heading">
+            <h3 id="shift-report-heading" tabindex="-1" data-shift-text="report">Arşivlenmiş vardiya raporu</h3><p class="shift-small" data-shift-text="historical">Rapor mühürlendiği andaki durumu gösterir.</p><pre id="shift-report-text"></pre><button type="button" class="sh-button sh-primary" id="shift-download" data-shift-text="download">Raporu indir (.txt)</button>
+          </section>
+          <div class="shift-reset"><button type="button" class="sh-button" id="shift-reset" data-shift-text="reset">Yalnızca vardiya kartını sıfırla</button>
+            <div id="shift-reset-confirm" hidden><p data-shift-text="confirm">Vardiya kartı ve mühürlü rapor silinsin mi?</p><div class="shift-actions"><button class="sh-button" type="button" id="shift-reset-yes" data-shift-text="yes">Evet, sıfırla</button><button class="sh-button" type="button" id="shift-reset-no" data-shift-text="cancel">Vazgeç</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="transit" class="transit-section" aria-labelledby="transit-heading">
       <div class="status-strip"><span class="online-light" aria-hidden="true"></span><span data-sh-text="transitOnline">ULAŞIM AĞI ÇEVRİMİÇİ</span><span class="status-code">H-17 / TRANSIT</span></div>
       <div class="transit-display">
@@ -665,7 +718,7 @@
         <p class="final-fiction" data-fin-text="fiction">Özgün kurgusal senaryo. Gerçek bir tesis, acil durum, ağ veya veri aktarımı değildir.</p>
       </div>
     </section>
-    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM13</span></footer>
+    <footer class="facility-footer"><span data-sh-text="disclaimer">Bağımsız, ticari olmayan Half-Life hayran projesi. Özgün Sector H tasarımı; Valve veya Sierra ile bağlantılı değildir.</span><span>HAZEYN.NET / BM14</span></footer>
   </main>
 </body>
 </html>
