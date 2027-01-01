@@ -14,7 +14,10 @@
     'else if(facility==2.0){lamp=vec3(.65,1.02,1.30);ambient=vec3(.33,.45,.49);signal=vec3(.39,.91,1.0);fogTint=vec3(.065,.12,.15);}',
     'else if(facility==3.0){lamp*=vec3(1.12,1.12,.83);ambient=vec3(.51,.54,.43);signal=vec3(.81,1.0,.50);}',
     'else if(facility==4.0){if(deck>0.0){lamp=vec3(.57,1.02,1.39);ambient=vec3(.34,.45,.54);signal=vec3(.38,.78,1.0);fogTint=vec3(.065,.105,.17);}}',
-    'vec3 light=ambient+ceiling*lamp+local;',
+    // BM16 — location-specific warm/cool lighting and gentle equipment spill.
+    'vec3 roomLamp=vec3(1.0);vec3 panel=vec3(-2.75,2.58,11.55);if(p.x<-5.6){roomLamp=deck>0.0?vec3(.78,.97,1.13):vec3(1.15,1.05,.85);panel=vec3(-15.57,deck+3.23,25.68);}else if(deck>0.0){roomLamp=p.z<14.0?vec3(.98,1.04,.84):vec3(.82,1.05,1.07);panel=p.z<14.0?vec3(2.70,8.71,.54):vec3(-3.25,8.65,14.54);}else if(p.z>12.0){roomLamp=vec3(.86,1.08,1.02);panel=vec3(3.65,2.62,31.51);}',
+    'if(facility==0.0||facility==3.0||facility==4.0&&deck<1.0){lamp*=roomLamp;ambient*=mix(vec3(1.0),roomLamp,.24);}',
+    'vec3 pl=panel-p;float panelSpill=max(dot(normal,normalize(pl)),0.0)*.29/(1.0+.5*dot(pl,pl));vec3 light=ambient+ceiling*lamp+local+signal*panelSpill;',
     'vec3 color=c*grain*light+lamp*hReflect(normal,lp,eye-p,mat);',
     'if(mat>2.5){color=c*(mat>4.5?mix(.38,1.12,relay):mat>3.5?.81+.19*sin(tick*1.5+p.z*.3):1.12);}',
     'if(mat>5.5&&mat<6.5){color=c*(.78+.22*sin(tick*.8+p.x*.4));}',
@@ -217,6 +220,12 @@
     infoPanel(-2.75,2.58,11.73,-1);infoPanel(3.65,2.62,31.74,-1);
     infoPanel(-15.57,3.21,25.92,-1);infoPanel(-15.57,9.24,25.92,-1);
     infoPanel(-3.25,8.65,14.27,1);infoPanel(2.70,8.71,.27,1);
+    // Shaft level markers: fixed, visible above the moving platform.
+    for(const y of [3.64,9.64]){
+      B(0,y,39.74,1.36,.34,.16,P.dark,1);B(0,y,39.63,1.14,.14,.065,P.green,8);
+      B(-22.81,y,20.8,.16,.34,1.36,P.dark,1);B(-22.69,y,20.8,.065,.14,1.14,P.green,8);
+    }
+
     return b.finish();
   }
   function door(){const b=mesh();b.box(0,1.57,0,1.52,3.14,.19,P.steel,1);b.box(0,1.57,0,1.28,2.84,.23,P.dark,1);for(let i=0;i<5;i++){b.box(0,.48+i*.51,0,1.18,.10,.29,P.steel,1);}b.box(0,.18,0,1.42,.17,.31,P.amber,2);b.box(0,2.63,0,.37,.25,.32,P.teal,3);return b.finish();}

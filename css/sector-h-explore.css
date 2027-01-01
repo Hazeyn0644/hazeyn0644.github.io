@@ -120,3 +120,14 @@ html[data-sector-motion=off] .ef-portal i{transition:none}
 [data-location^=aux] .ef-equipment{visibility:hidden}
 [data-location^=aux] .ef-wall{background:repeating-linear-gradient(0deg,#55645a 0 12%,#202a25 13% 17%)}
 @media(max-width:500px){.west-record{margin:0 8px 8px}.west-branch .sh-button{width:100%}}
+
+/* BM16: restrained CRT view and a clearer in-world transit status. */
+.explore-scanlines{background:repeating-linear-gradient(0deg,#111a151f 0 1px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 48%,#07110969 100%);box-shadow:inset 0 0 16px #0006}
+#explore-section[data-camera=true] .explore-scanlines{background:repeating-linear-gradient(0deg,#080e0a33 0 1px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 37%,#07110993 100%)}
+.explore-transition{box-shadow:0 4px 20px #0508058c,inset 0 1px #d6b67535;border-left:3px solid #cbb16f;z-index:2}
+#explore-transition-code{display:block;font-size:.68rem;color:#d4cfb6;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+#explore-section[data-lifting=true] .explore-transition{border-left-color:#9eb9bb;background:#101b1de8}
+#explore-section[data-lifting=true] #explore-transition-code{color:#b8d5d0}
+html:not([data-sector-motion=off]) #explore-section[data-moving=true] .explore-transition{animation:field-transit-panel .22s ease-out both}
+@keyframes field-transit-panel{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#explore-section .explore-transition{animation:none!important}}

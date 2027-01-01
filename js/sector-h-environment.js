@@ -47,10 +47,25 @@
       }
     }
   };
-  function create(){
+  // Captions correspond to the short English PA recordings; the full situation bulletin remains text.
+  const voiceWords={
+    tr:{on:'Sesli anonsu aç',off:'Sesli anonsu kapat',ready:'İngilizce anons · Varışta oynatılır',playing:'PA · Yayında',starting:'PA · Bağlanıyor',muted:'PA · Ana ses seviyesi sıfır',error:'Sesli anons oynatılamadı',disabled:'',captions:{dock:'Aktarım istasyonu. Ziyaretçi kaydı açık.',hall:'Makine salonu. Soğutma panoları incelemeye hazır.',workshop:'Prototip atölyesi. Ölçüm cihazları eğitim modunda.',signal:'Sinyal kayıt odası. Bant arşivi okumaya hazır.',gallery:'Gözlem birimi. İki kamera hattı kullanılabilir.',vault:'Medya arşivi. Koruma kayıtları kullanılabilir.',lift:'Servis asansörü. Yerel durak göstergesini takip edin.'}},
+    en:{on:'Enable voice PA',off:'Disable voice PA',ready:'English PA · Plays on arrival',playing:'PA · On air',starting:'PA · Connecting',muted:'PA · Master volume is zero',error:'Voice PA could not play',disabled:'',captions:{dock:'Transfer station. Visitor registry is open.',hall:'Machine hall. Cooling panels are ready for inspection.',workshop:'Prototype workshop. Instruments are in training mode.',signal:'Signal recording room. Tape archive ready for reading.',gallery:'Observation unit. Two camera feeds are available.',vault:'Media archive. Preservation records are available.',lift:'Service lift. Follow the local stop indicator.'}},
+    ja:{on:'音声放送をオン',off:'音声放送をオフ',ready:'英語放送・到着時に再生',playing:'PA · 放送中',starting:'PA · 接続中',muted:'PA · 共通音量がゼロ',error:'音声放送を再生できません',disabled:'',captions:{dock:'移送駅です。訪問者登録は利用可能です。',hall:'機械室です。冷却制御盤の点検が可能です。',workshop:'試作工房です。測定器は訓練モードです。',signal:'信号記録室です。テープ記録を読み取れます。',gallery:'観測区画です。二つのカメラ回線を利用できます。',vault:'媒体保管室です。保存記録を利用できます。',lift:'整備用昇降機です。停留所表示に従ってください。'}}
+  };
+  function create(options){
     const $=id=>document.getElementById(id),write=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
     const root=$('field-environment'),panel=$('env-terminal'),launch=$('env-open'),status=$('env-status-btn'),memo=$('env-memo-btn');
-    let context=null,opened=false,view='status';
+    let context=null,opened=false,view='status',voice={voiceEnabled:false,voiceStatus:'off',cue:null};
+    function renderVoice(){
+      if(!context)return;const l=voiceWords[context.lang]||voiceWords.tr,b=$('env-voice');
+      write('env-voice',voice.voiceEnabled?l.off:l.on);b.setAttribute('aria-pressed',String(voice.voiceEnabled));
+      const status=voice.voiceStatus==='off'?l.disabled:l[voice.voiceStatus]||l.ready;
+      write('env-voice-status',status);$('env-voice-status').hidden=!status;
+      root.dataset.voice=voice.voiceStatus;
+      const caption=voice.voiceStatus==='playing'&&voice.cue?l.captions[voice.cue]||'':'';
+      write('env-voice-caption',caption);$('env-voice-caption').hidden=!caption;
+    }
     function render(){
       if(!context)return;
       const c=context,l=words[c.lang]||words.tr,room=l.rooms[c.location],mode=modes.indexOf(c.mode),m=mode<0?0:mode;
@@ -58,6 +73,7 @@
       write('env-pa-label',l.pa);write('env-code','PA / '+(codes[c.location]||'H-17'));
       write('env-pa-message',c.busy?l.transit:c.cam?l.camera:l.arrival[c.location]+' '+l.mode[m]);
       write('env-handover',c.sealed?l.sealed:l.unsealed);
+      renderVoice();
       const available=c.visible&&!c.busy&&!c.cam&&!!room;
       launch.hidden=!available;launch.setAttribute('aria-expanded',String(available&&opened));write('env-open',opened&&available?l.close:l.open);
       panel.hidden=!available||!opened;
@@ -70,10 +86,11 @@
       write('env-line',l.mode[m]);write('env-memo-author',room[1]);write('env-memo-text',room[2]);
     }
     function close(focus=false){opened=false;view='status';render();if(focus&&!launch.hidden)launch.focus({preventScroll:true});}
+    $('env-voice').addEventListener('click',()=>options.onVoice());
     launch.addEventListener('click',()=>{if(launch.hidden)return;if(opened){close(true);return;}opened=true;render();$('env-title').focus({preventScroll:true});});
     for(const [btn,v] of [[status,'status'],[memo,'memo']])btn.addEventListener('click',()=>{view=v;render();});
     panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true);}});
-    return {setContext(next){if(!context||next.location!==context.location||!next.visible||next.busy||next.cam){opened=false;view='status';}context=next;render();},hide(){if(context)context={...context,visible:false};close();}};
+    return {setVoice(next){voice=next;renderVoice();},setContext(next){if(!context||next.location!==context.location||!next.visible||next.busy||next.cam){opened=false;view='status';}context=next;render();},hide(){if(context)context={...context,visible:false};close();}};
   }
   window.SectorHEnvironment={create};
 })();

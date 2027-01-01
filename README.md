@@ -180,7 +180,7 @@ Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak �
 Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM15)
+## Sector H — Half-Life Hayran Bölümü (BM16)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -236,3 +236,8 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 
 - BM15 — **Environmental Storytelling:** on durağa özgü, tesisin beş olay durumuna ve mühürlü vardiya raporuna tepki veren metin anons hattı. Altı ana odada ayrı, salt okunur duvar terminalleri: yerel kayıt veya eğitim mührü durumu ve özgün personel notları. Geçişte ve CCTV modunda yerel terminal kapatılır; şema modunda da çalışır. TR/EN/JA desteklenir.
 - Altı özgün prosedürel WebGL pano, ortam durumuyla değişen tarama göstergesi ve vardiya devir lambası eklenmiştir. Mühürlü rapor yeşil devir lambasıyla gösterilir; olay durumu ve erişim kuralları değişmez. Hareket kapalıyken raster sabittir. Yeni kayıt anahtarı, zorunlu görev, ses dosyası veya harici varlık eklenmemiştir.
+
+- BM16 — **Immersion & Final Polish:** üç bölgesel, isteğe bağlı ortam sesi (aktarım hattı, makine/atölye, arşiv/gözlem). İki yeni özgün yapay zekâ üretimi döngü (`h17-machine-ambience.mp3`, `h17-archive-ambience.mp3`); hareket açıkken yumuşak çapraz geçiş, düşük hareket tercihinde doğrudan değişim.
+- BM16: yedi bağımsız özgün İngilizce saha anonsu (`h17-pa-*.mp3`) ve seçili dilde TR/EN/JA altyazı. Sesli anons ayrı düğmeyle etkinleştirilir, varışta çalar ve ortam sesini geçici olarak kısar. Hareket halinde veya CCTV görünümünde anons durur; ortak tesis ses seviyesi ve sessize alma her iki kaynağı kontrol eder. Saha bölümünden ayrılınca ya da sekme gizlenince sesler durur; yeniden açma kullanıcıya bağlıdır. Yeni yerel kayıt anahtarı yoktur. Oyun sesleri veya müziği kullanılmamıştır.
+- BM16: prosedürel bölgesel sıcak/soğuk aydınlatma, konsol ışık yayılımı, CRT tarama katmanı ve durak geçişi sırasında kaynak/hedef oda ve kat göstergesi. Düşük hareket ve WebGL'siz şema görünümü desteklenir; mevcut tesis koşulları, ilerleme kayıtları ve görevler korunur.
+- Doğrulama: yeni MP3'lerin çözülmesi, süre/seviye kontrolleri ve tarayıcı oynatma durumları; dinleyerek telaffuz ve ses kalitesini değerlendirme henüz yapılmadı.
