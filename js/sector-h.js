@@ -263,7 +263,7 @@
   }
   if(window.SectorHOS)osController=window.SectorHOS.create({lang:lang,motion:motion,onUpdate:updateShift,onEnter:openOS,onExit:leaveOS,getRecord:function(){
     var labs=labController?labController.getRecord():{},inc=incidentController?incidentController.getRecord():{},field=exploreController?exploreController.getRecord():{};
-    return {research:labs.count,incident:inc.count,annex:inc.annex,field:field.count};
+    return {research:labs.count,incidents:inc.count,annex:inc.annex,field:field.count};
   }});
   function openFinal(){
     if(phase!=='terminal'||!finalController)return;

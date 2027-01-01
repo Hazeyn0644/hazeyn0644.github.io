@@ -48,6 +48,7 @@ Hazeyn.net/
 │   └── audio/          # music/ (3 MP3 döngüsü) ve sfx/ (Glass Click)
 ├── .nojekyll           # GitHub Pages: ham statik dosyaları yayınla
 ├── .gitignore          # Yerel çalışma arşivini ve geçici dosyaları hariç tut
+├── yayin_linki.txt     # Zorunlu teslim bağlantıları
 └── README.md          # Proje dokümantasyonu
 ```
 
@@ -177,10 +178,10 @@ Teslim/yayın paketine yalnızca çalışan site dosyalarını (`*.html`, `css/`
 
 Bu depo, GitHub Pages üzerinde `main` dalının kök dizininden yayımlanacak şekilde hazırlanmıştır. Geliştirme sırasında aynı yerel Git çalışma kopyasını kullanın; değişiklikleri GitHub Desktop üzerinden commit ve push ile eşitleyin. Yerel `design/` arşivi Git tarafından izlenmez ve korunur.
 
-Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip --prefix=Hazeyn.net/ -o Hazeyn.net-teslim.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. Ders yönergesine göre isim ve varsa ek teslim belgelerini son aşamada kontrol edin.
+Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek için, son onaylı commit’i yerelden `git archive --format=zip -o Ad_Soyad_OgrenciNo_BTO125_Final.zip HEAD` komutuyla dışa aktarabilirsiniz. Arşiv `.git/` geçmişini ve izlenmeyen tasarım kaynaklarını içermez. 29 Aralık 2026 tarihli BTO125/BGT105 kılavuzuna göre arşiv kökünde doğrudan `index.html` ve `yayin_linki.txt` olmalıdır; arşiv **5.000.000 bayttan küçük** olmalı, dosya adındaki öğrenci bilgileri teslimden önce doldurulmalıdır. Cluss LMS teslim notuna iki canlı bağlantıyı da ekleyin. Son teslim 15 Ocak 2027, 23:59. GitHub Pages ana dalı ile ZIP aynı onaylı commit’ten hazırlanmalıdır. AI yardımcı araçlar olarak kullanılmıştır; öğrencinin tasarım kararları, kişisel içerik ve kısa sözlü kod doğrulamasına hazırlanması önemlidir.
 
 
-## Sector H — Half-Life Hayran Bölümü (BM16)
+## Sector H — Half-Life Hayran Bölümü (BM17)
 
 `sector-h.html` bağımsız bir hayran bölümü; Internet Café içindeki arşivlenmiş `transit-h17.htm` bağlantısından açılır. Ana portalın üç dönem temasından bağımsızdır. `css/sector-h.css`, `js/sector-h-renderer.js`, `js/sector-h-audio.js`, `css/sector-h-labs.css`, `js/sector-h-labs.js`, `css/sector-h-incident.css`, `js/sector-h-incident.js`, `css/sector-h-explore.css`, `js/sector-h-explore-renderer.js`, `js/sector-h-explore.js`, `css/sector-h-os.css`, `js/sector-h-os.js`, `css/sector-h-finale.css`, `js/sector-h-finale.js` ve `js/sector-h.js` ile çalışır.
 
@@ -241,3 +242,9 @@ Teslim günü yayımlanan sürümle birebir aynı kaynak ağacını arşivlemek 
 - BM16: yedi bağımsız özgün İngilizce saha anonsu (`h17-pa-*.mp3`) ve seçili dilde TR/EN/JA altyazı. Sesli anons ayrı düğmeyle etkinleştirilir, varışta çalar ve ortam sesini geçici olarak kısar. Hareket halinde veya CCTV görünümünde anons durur; ortak tesis ses seviyesi ve sessize alma her iki kaynağı kontrol eder. Saha bölümünden ayrılınca ya da sekme gizlenince sesler durur; yeniden açma kullanıcıya bağlıdır. Yeni yerel kayıt anahtarı yoktur. Oyun sesleri veya müziği kullanılmamıştır.
 - BM16: prosedürel bölgesel sıcak/soğuk aydınlatma, konsol ışık yayılımı, CRT tarama katmanı ve durak geçişi sırasında kaynak/hedef oda ve kat göstergesi. Düşük hareket ve WebGL'siz şema görünümü desteklenir; mevcut tesis koşulları, ilerleme kayıtları ve görevler korunur.
 - Doğrulama: yeni MP3'lerin çözülmesi, süre/seviye kontrolleri ve tarayıcı oynatma durumları; dinleyerek telaffuz ve ses kalitesini değerlendirme henüz yapılmadı.
+
+- BM17 — **Release Candidate:** H/OS kayıt monitöründeki olay sonucu sayacının veri anahtarı eşlemesi düzeltildi. Teslim kılavuzu için `yayin_linki.txt` eklendi; ZIP kök düzeni ve boyut sınırı belgelendi.
+
+- BM17 doğrulaması (1 Ocak 2027): ayrı tarayıcı kökeninde sıfır kayıtla 4/4 laboratuvar görevi, 2/2 olay sonucu ve H-00, 4/4 saha günlüğü, 2/2 batı notu, 3/3 ekipman mührü, 4/4 bakım kaydı, 2/2 H/OS proje dosyası, 3/3 final ve 17/17 vardiya kanıtı gerçek arayüz üzerinden tamamlandı. H-00 kartı ve vardiya TXT dışa aktarımı oluştu; PNG 1000×560 doğrulandı. Yenileme sonrası kayıtlar ve mühür korundu; saha sıfırlaması diğer sonuçları ve tarihsel raporu silmedi.
+- 320px Japonca görünümde yedi portal sayfası × üç tema (21 kombinasyon), Sector H tamamlanmış final/vardiya üç dilde, ayrıca H/OS, olay ve saha ekranları taşma olmadan çalıştı. Portalda müzik açıkken ana menü geçişi ve Café → Sector H bağlantısı doğrulandı. 8 HTML, 20 CSS, 28 JS dosyasında gömülü CSS/JS, olay özniteliği, kırık yerel referans veya yinelenen ID bulunmadı; JavaScript sözdizimi ve MP3 çözme denetimleri temiz. Testler beta dalında yapıldı; mevcut GitHub Pages ana portalı erişilebilir, BM17 henüz ana dalda yayınlanmadı.
+- BM17 performans incelemesi: sahadaki mevcut yaklaşık 25 FPS çizim sınırı, sabit WebGL tamponları, düşük hareket koşulu ve gizli sekmede çizimin durdurulması korundu. Ayrı cihazlarda FPS/CPU profili çıkarılmadı; performans artışı iddia edilmez. Teslim paketi oluşturulmadı.
