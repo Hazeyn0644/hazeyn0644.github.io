@@ -99,6 +99,7 @@ html.motion-on[data-theme="2007"] .hero-aero-fx {
   );
   pointer-events: none;
   will-change: transform, opacity;
+  opacity: 0;
 }
 
 .aero-bubble-1 { width: 22px; height: 22px; right: 14%; bottom: 10%; }
@@ -310,11 +311,21 @@ html.motion-on .hero-glass-sheen {
   animation: heroGlassSweep 11s ease-in-out infinite;
 }
 
-html.motion-on .aero-bubble-1 { animation: aeroBubbleFloat 8.5s ease-in-out infinite 0s; }
-html.motion-on .aero-bubble-2 { animation: aeroBubbleFloat 10.2s ease-in-out infinite 2.1s; }
-html.motion-on .aero-bubble-3 { animation: aeroBubbleFloat 11.8s ease-in-out infinite 4.2s; }
-html.motion-on .aero-bubble-4 { animation: aeroBubbleFloat 9.4s ease-in-out infinite 1.4s; }
-html.motion-on .aero-bubble-5 { animation: aeroBubbleFloat 10.8s ease-in-out infinite 6.0s; }
+html.motion-on .aero-bubble-1,
+html.motion-on .aero-bubble-2,
+html.motion-on .aero-bubble-3,
+html.motion-on .aero-bubble-4,
+html.motion-on .aero-bubble-5 {
+  animation-name: aeroBubbleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+html.motion-on .aero-bubble-1 { animation-duration: 18s; animation-delay: -2s; }
+html.motion-on .aero-bubble-2 { animation-duration: 22s; animation-delay: -7s; }
+html.motion-on .aero-bubble-3 { animation-duration: 25s; animation-delay: -12s; }
+html.motion-on .aero-bubble-4 { animation-duration: 20s; animation-delay: -5s; }
+html.motion-on .aero-bubble-5 { animation-duration: 23s; animation-delay: -16s; }
 
 /* ==========================================================================
    5. Kartlar — Hover Yükselmesi, Gölge ve İkon Mikro Animasyonları
@@ -461,7 +472,6 @@ html.motion-on .error-sprite {
 /* ==========================================================================
    10. Internet Café ve Retro Müze Mikro Etkileşimleri
    ========================================================================== */
-/* Internet Café */
 html.motion-on .cafe-sprite,
 html.motion-on .cafe-hero-sprite {
   transition: transform 0.28s ease;
@@ -481,7 +491,6 @@ html.motion-on .kaguchan-corner:hover .kaguchan-badge {
   box-shadow: 0 6px 14px rgba(79, 142, 33, 0.34);
 }
 
-/* Retro Müze — Cam Vitrin Parlaması */
 html.motion-on .device-frame::after {
   content: '';
   position: absolute;
@@ -577,6 +586,9 @@ html.motion-off *:active {
 html.motion-on .portal-page-enter {
   animation: hazeynPageEnter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  html.motion-on .portal-page-enter { animation: none; }
+  html.motion-on .portal-page-enter {
+    animation: none;
+  }
 }

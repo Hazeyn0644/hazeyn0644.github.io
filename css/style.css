@@ -2113,16 +2113,20 @@ button {
   }
 }
 
-/* Azaltılmış Hareket Tercihi */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html.motion-on .aero-bubble-1,
+  html.motion-on .aero-bubble-2,
+  html.motion-on .aero-bubble-3,
+  html.motion-on .aero-bubble-4,
+  html.motion-on .aero-bubble-5 {
+    animation-name: aeroBubbleFloat !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+  html.motion-on .aero-bubble-1 { animation-duration: 18s !important; animation-delay: -2s !important; }
+  html.motion-on .aero-bubble-2 { animation-duration: 22s !important; animation-delay: -7s !important; }
+  html.motion-on .aero-bubble-3 { animation-duration: 25s !important; animation-delay: -12s !important; }
+  html.motion-on .aero-bubble-4 { animation-duration: 20s !important; animation-delay: -5s !important; }
+  html.motion-on .aero-bubble-5 { animation-duration: 23s !important; animation-delay: -16s !important; }
 }
